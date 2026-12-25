@@ -74,23 +74,35 @@ def main() -> int:
     players,old=load_db(); before=len(players)
     state=old.get("sync_state") or {}
     league_index=int(state.get("next_league_index",0)) % len(LEAGUES)
-    page=int(state.get("next_page",1))
-    if page<1 or page>MAX_PAGES: page=1
+    raw_pages=state.get("league_pages") or {}
+    league_pages={league:int(raw_pages.get(league,1) or 0) for league in LEAGUES}
+    if not any(page>0 for page in league_pages.values()):
+        league_pages={league:1 for league in LEAGUES}
 
     session=requests.Session(); session.headers.update({"x-apisports-key":API_KEY})
-    used=0; errors=[]; processed=[]; completed=[]; next_index=league_index; next_page=page
-    # Spread the daily request budget across leagues. Each league's pages are
-    # resumed on later runs, so page 1-3 are all collected without exceeding
-    # the free-plan page cap or the configured daily request budget.
+    used=0; errors=[]; processed=[]; completed=[]
+    next_index=league_index
+    # Rotate between leagues on every request. Store a separate page cursor for
+    # each league so three daily calls cover three leagues instead of one.
     while used<MAX_REQUESTS:
-        league_id=LEAGUES[next_index]
+        chosen=None
+        for offset in range(len(LEAGUES)):
+            idx=(next_index+offset)%len(LEAGUES)
+            if league_pages[LEAGUES[idx]]>0:
+                chosen=idx
+                break
+        if chosen is None:
+            # All configured leagues have been scanned; begin a fresh refresh cycle.
+            league_pages={league:1 for league in LEAGUES}
+            chosen=next_index
+        league_id=LEAGUES[chosen]
+        page=league_pages[league_id]
         try:
-            payload=api_get(session,{"league":league_id,"season":SEASON,"page":next_page})
+            payload=api_get(session,{"league":league_id,"season":SEASON,"page":page})
             used+=1
         except (requests.RequestException,ValueError,ApiError) as exc:
-            errors.append(f"league {league_id}, page {next_page}: {exc}")
+            errors.append(f"league {league_id}, page {page}: {exc}")
             print(errors[-1],file=sys.stderr)
-            # Keep the exact cursor so the failed request can be retried.
             break
 
         for item in payload.get("response") or []:
@@ -102,14 +114,14 @@ def main() -> int:
         if league_id not in processed:
             processed.append(league_id)
         paging=payload.get("paging") or {}
-        current=int(paging.get("current") or next_page)
+        current=int(paging.get("current") or page)
         total=int(paging.get("total") or current)
-        if not payload.get("response") or current>=total or next_page>=MAX_PAGES:
+        if not payload.get("response") or current>=total or page>=MAX_PAGES:
+            league_pages[league_id]=0
             completed.append(league_id)
-            next_index=(next_index+1)%len(LEAGUES)
-            next_page=1
         else:
-            next_page=current+1
+            league_pages[league_id]=current+1
+        next_index=(chosen+1)%len(LEAGUES)
         if used<MAX_REQUESTS:
             time.sleep(1.1)
 
@@ -123,15 +135,15 @@ def main() -> int:
       "leagues_loaded":len(processed),"last_run_leagues":processed,
       "last_run_completed_leagues":completed,"requests_used":used,
       "players_count":len(players),"new_players_this_run":max(0,len(players)-before),
-      "sync_state":{"next_league_index":next_index,"next_league_id":LEAGUES[next_index],"next_page":next_page},
+      "sync_state":{"next_league_index":next_index,"next_league_id":LEAGUES[next_index],"league_pages":league_pages},
       "players":sorted(players.values(),key=lambda p:(p.get("name") or "").casefold()),
-      "limitations":["The daily request budget is spread across leagues; pages resume on later runs.",
+      "limitations":["The daily request budget is spread across leagues; each league's pages resume on later runs.",
        "At most three result pages are imported per league on the free plan.",
        "One player record per API-Football ID; league_stats retains separate competition seasons.",
        "This is not a complete Transfermarkt database; transfers, honours and full career histories are not imported."],
       "league_errors":errors}
     OUTPUT.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(f"Processed leagues {processed}; completed {completed}; {len(players)} unique players ({len(players)-before} new); {used} requests. Next: league {LEAGUES[next_index]}, page {next_page}.")
+    print(f"Processed leagues {processed}; completed {completed}; {len(players)} unique players ({len(players)-before} new); {used} requests. Next league: {LEAGUES[next_index]}.")
     return 0
 
 if __name__=="__main__": raise SystemExit(main())
