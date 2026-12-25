@@ -1,17 +1,33 @@
 {
   "source": "API-Football v3",
   "season": 2024,
-  "updated_at": "2026-12-25T19:33:29.122089+00:00",
+  "updated_at": "2026-12-25T19:37:05.861087+00:00",
   "leagues_requested": [
     "39",
     "140",
     "78",
     "135",
-    "61"
+    "61",
+    "2",
+    "3",
+    "848",
+    "88",
+    "94",
+    "144",
+    "203",
+    "179",
+    "71",
+    "128",
+    "253",
+    "262",
+    "307",
+    "40",
+    "45"
   ],
   "leagues_loaded": 4,
   "requests_used": 10,
   "players_count": 181,
+  "new_players_this_run": 0,
   "players": [
     {
       "id": 253,
@@ -44,7 +60,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 48,
+            "name": "West Ham",
+            "logo": "https://media.api-sports.io/football/teams/48.png"
+          },
+          "statistics": {
+            "appearances": 26,
+            "lineups": 25,
+            "minutes": 2260,
+            "position": "Goalkeeper",
+            "rating": "6.907692",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 83,
@@ -77,7 +119,57 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 533,
+            "name": "Villarreal",
+            "logo": "https://media.api-sports.io/football/teams/533.png"
+          },
+          "statistics": {
+            "appearances": 3,
+            "lineups": 3,
+            "minutes": 203,
+            "position": "Attacker",
+            "rating": "6.792000",
+            "goals": 2,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 45,
+            "name": "Everton",
+            "logo": "https://media.api-sports.io/football/teams/45.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Attacker",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 509,
@@ -110,7 +202,33 @@
         "assists": 2,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 21,
+            "lineups": 18,
+            "minutes": 1561,
+            "position": "Defender",
+            "rating": "7.184210",
+            "goals": 1,
+            "assists": 2,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 56,
@@ -143,7 +261,33 @@
         "assists": 7,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 530,
+            "name": "Atletico Madrid",
+            "logo": "https://media.api-sports.io/football/teams/530.png"
+          },
+          "statistics": {
+            "appearances": 38,
+            "lineups": 29,
+            "minutes": 2478,
+            "position": "Attacker",
+            "rating": "7.192105",
+            "goals": 8,
+            "assists": 7,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 726,
@@ -176,7 +320,33 @@
         "assists": 8,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 167,
+            "name": "1899 Hoffenheim",
+            "logo": "https://media.api-sports.io/football/teams/167.png"
+          },
+          "statistics": {
+            "appearances": 32,
+            "lineups": 32,
+            "minutes": 2782,
+            "position": "Attacker",
+            "rating": "7.168750",
+            "goals": 11,
+            "assists": 8,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 295,
@@ -209,7 +379,33 @@
         "assists": 2,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 41,
+            "name": "Southampton",
+            "logo": "https://media.api-sports.io/football/teams/41.png"
+          },
+          "statistics": {
+            "appearances": 14,
+            "lineups": 5,
+            "minutes": 357,
+            "position": "Midfielder",
+            "rating": "6.630769",
+            "goals": 0,
+            "assists": 2,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 616,
@@ -242,7 +438,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 57,
+            "name": "Ipswich",
+            "logo": "https://media.api-sports.io/football/teams/57.png"
+          },
+          "statistics": {
+            "appearances": 18,
+            "lineups": 18,
+            "minutes": 1620,
+            "position": "Goalkeeper",
+            "rating": "7.094444",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 399,
@@ -275,7 +497,33 @@
         "assists": 1,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 172,
+            "name": "VfB Stuttgart",
+            "logo": "https://media.api-sports.io/football/teams/172.png"
+          },
+          "statistics": {
+            "appearances": 34,
+            "lineups": 34,
+            "minutes": 3060,
+            "position": "Goalkeeper",
+            "rating": "6.917647",
+            "goals": 0,
+            "assists": 1,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 526,
@@ -308,7 +556,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 33,
+            "name": "Manchester United",
+            "logo": "https://media.api-sports.io/football/teams/33.png"
+          },
+          "statistics": {
+            "appearances": 34,
+            "lineups": 34,
+            "minutes": 3060,
+            "position": "Goalkeeper",
+            "rating": "6.900000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 289,
@@ -341,7 +615,33 @@
         "assists": 1,
         "yellow_cards": 3,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png"
+          },
+          "statistics": {
+            "appearances": 38,
+            "lineups": 34,
+            "minutes": 2492,
+            "position": "Defender",
+            "rating": "6.836363",
+            "goals": null,
+            "assists": 1,
+            "yellow_cards": 3,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 161,
@@ -374,7 +674,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 47,
+            "name": "Tottenham",
+            "logo": "https://media.api-sports.io/football/teams/47.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Goalkeeper",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 20,
@@ -407,7 +733,33 @@
         "assists": 1,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 547,
+            "name": "Girona",
+            "logo": "https://media.api-sports.io/football/teams/547.png"
+          },
+          "statistics": {
+            "appearances": 38,
+            "lineups": 23,
+            "minutes": 858,
+            "position": "Midfielder",
+            "rating": "7.038461",
+            "goals": null,
+            "assists": 1,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 155,
@@ -440,7 +792,33 @@
         "assists": 0,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 547,
+            "name": "Girona",
+            "logo": "https://media.api-sports.io/football/teams/547.png"
+          },
+          "statistics": {
+            "appearances": 23,
+            "lineups": 20,
+            "minutes": 1357,
+            "position": "Forward",
+            "rating": "6.600000",
+            "goals": 4,
+            "assists": 0,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 288,
@@ -473,7 +851,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 533,
+            "name": "Villarreal",
+            "logo": "https://media.api-sports.io/football/teams/533.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Defender",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 280,
@@ -506,7 +910,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png"
+          },
+          "statistics": {
+            "appearances": 28,
+            "lineups": 28,
+            "minutes": 2509,
+            "position": "Goalkeeper",
+            "rating": "7.110714",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 150,
@@ -539,7 +969,57 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 496,
+            "name": "Juventus",
+            "logo": "https://media.api-sports.io/football/teams/496.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 547,
+            "name": "Girona",
+            "logo": "https://media.api-sports.io/football/teams/547.png"
+          },
+          "statistics": {
+            "appearances": 15,
+            "lineups": 10,
+            "minutes": 942,
+            "position": "Midfielder",
+            "rating": "6.866666",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 95,
@@ -572,7 +1052,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 49,
+            "name": "Chelsea",
+            "logo": "https://media.api-sports.io/football/teams/49.png"
+          },
+          "statistics": {
+            "appearances": 22,
+            "lineups": 13,
+            "minutes": 333,
+            "position": "Defender",
+            "rating": "6.920000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 164,
@@ -605,7 +1111,33 @@
         "assists": 0,
         "yellow_cards": 5,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 47,
+            "name": "Tottenham",
+            "logo": "https://media.api-sports.io/football/teams/47.png"
+          },
+          "statistics": {
+            "appearances": 24,
+            "lineups": 18,
+            "minutes": 1330,
+            "position": "Defender",
+            "rating": "6.870588",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 98,
@@ -638,7 +1170,33 @@
         "assists": 2,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 173,
+            "name": "RB Leipzig",
+            "logo": "https://media.api-sports.io/football/teams/173.png"
+          },
+          "statistics": {
+            "appearances": 15,
+            "lineups": 10,
+            "minutes": 934,
+            "position": "Defender",
+            "rating": "6.933333",
+            "goals": 0,
+            "assists": 2,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 671,
@@ -671,7 +1229,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 533,
+            "name": "Villarreal",
+            "logo": "https://media.api-sports.io/football/teams/533.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Forward",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 55,
@@ -704,7 +1288,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 530,
+            "name": "Atletico Madrid",
+            "logo": "https://media.api-sports.io/football/teams/530.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Attacker",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 715,
@@ -737,7 +1347,33 @@
         "assists": 1,
         "yellow_cards": 5,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 173,
+            "name": "RB Leipzig",
+            "logo": "https://media.api-sports.io/football/teams/173.png"
+          },
+          "statistics": {
+            "appearances": 32,
+            "lineups": 23,
+            "minutes": 1623,
+            "position": "Midfielder",
+            "rating": "6.780645",
+            "goals": 2,
+            "assists": 1,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 614,
@@ -770,7 +1406,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 543,
+            "name": "Real Betis",
+            "logo": "https://media.api-sports.io/football/teams/543.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Goalkeeper",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 174,
@@ -803,7 +1465,33 @@
         "assists": 2,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 33,
+            "name": "Manchester United",
+            "logo": "https://media.api-sports.io/football/teams/33.png"
+          },
+          "statistics": {
+            "appearances": 35,
+            "lineups": 22,
+            "minutes": 1092,
+            "position": "Midfielder",
+            "rating": "6.936363",
+            "goals": 1,
+            "assists": 2,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 247,
@@ -836,7 +1524,33 @@
         "assists": 4,
         "yellow_cards": 5,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png"
+          },
+          "statistics": {
+            "appearances": 35,
+            "lineups": 28,
+            "minutes": 1945,
+            "position": "Attacker",
+            "rating": "7.220000",
+            "goals": 10,
+            "assists": 4,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 293,
@@ -869,7 +1583,33 @@
         "assists": 3,
         "yellow_cards": 3,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png"
+          },
+          "statistics": {
+            "appearances": 34,
+            "lineups": 28,
+            "minutes": 1735,
+            "position": "Midfielder",
+            "rating": "6.878125",
+            "goals": 3,
+            "assists": 3,
+            "yellow_cards": 3,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 281,
@@ -902,7 +1642,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png"
+          },
+          "statistics": {
+            "appearances": 10,
+            "lineups": 10,
+            "minutes": 900,
+            "position": "Goalkeeper",
+            "rating": "6.880000",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 133,
@@ -935,7 +1701,57 @@
         "assists": 1,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 529,
+            "name": "Barcelona",
+            "logo": "https://media.api-sports.io/football/teams/529.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Defender",
+            "rating": "7.100000",
+            "goals": 0,
+            "assists": 1,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 66,
+            "name": "Aston Villa",
+            "logo": "https://media.api-sports.io/football/teams/66.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Defender",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 85,
@@ -968,7 +1784,33 @@
         "assists": 0,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 492,
+            "name": "Napoli",
+            "logo": "https://media.api-sports.io/football/teams/492.png"
+          },
+          "statistics": {
+            "appearances": 38,
+            "lineups": 20,
+            "minutes": 238,
+            "position": "Attacker",
+            "rating": "6.556250",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 269,
@@ -1001,7 +1843,33 @@
         "assists": 2,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 49,
+            "name": "Chelsea",
+            "logo": "https://media.api-sports.io/football/teams/49.png"
+          },
+          "statistics": {
+            "appearances": 27,
+            "lineups": 9,
+            "minutes": 912,
+            "position": "Attacker",
+            "rating": "6.825925",
+            "goals": 3,
+            "assists": 2,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 17,
@@ -1034,7 +1902,33 @@
         "assists": 9,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 489,
+            "name": "AC Milan",
+            "logo": "https://media.api-sports.io/football/teams/489.png"
+          },
+          "statistics": {
+            "appearances": 34,
+            "lineups": 31,
+            "minutes": 2489,
+            "position": "Midfielder",
+            "rating": "7.244117",
+            "goals": 11,
+            "assists": 9,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 143,
@@ -1067,7 +1961,33 @@
         "assists": 2,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 542,
+            "name": "Alaves",
+            "logo": "https://media.api-sports.io/football/teams/542.png"
+          },
+          "statistics": {
+            "appearances": 14,
+            "lineups": 13,
+            "minutes": 1096,
+            "position": "Midfielder",
+            "rating": "7.157142",
+            "goals": 0,
+            "assists": 2,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 104,
@@ -1100,7 +2020,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 36,
+            "name": "Fulham",
+            "logo": "https://media.api-sports.io/football/teams/36.png"
+          },
+          "statistics": {
+            "appearances": 3,
+            "lineups": 1,
+            "minutes": 33,
+            "position": "Forward",
+            "rating": "6.600000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 190,
@@ -1133,7 +2079,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 42,
+            "name": "Arsenal",
+            "logo": "https://media.api-sports.io/football/teams/42.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Defender",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 505,
@@ -1166,7 +2138,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 541,
+            "name": "Real Madrid",
+            "logo": "https://media.api-sports.io/football/teams/541.png"
+          },
+          "statistics": {
+            "appearances": 12,
+            "lineups": 8,
+            "minutes": 316,
+            "position": "Defender",
+            "rating": "6.714285",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 172,
@@ -1199,7 +2197,57 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 895,
+            "name": "Como",
+            "logo": "https://media.api-sports.io/football/teams/895.png"
+          },
+          "statistics": {
+            "appearances": 10,
+            "lineups": 5,
+            "minutes": 10,
+            "position": "Midfielder",
+            "rating": "5.700000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 1
+          }
+        },
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 45,
+            "name": "Everton",
+            "logo": "https://media.api-sports.io/football/teams/45.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 531,
@@ -1232,7 +2280,33 @@
         "assists": 2,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 547,
+            "name": "Girona",
+            "logo": "https://media.api-sports.io/football/teams/547.png"
+          },
+          "statistics": {
+            "appearances": 35,
+            "lineups": 34,
+            "minutes": 2779,
+            "position": "Defender",
+            "rating": "7.005882",
+            "goals": null,
+            "assists": 2,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 193,
@@ -1265,7 +2339,33 @@
         "assists": 1,
         "yellow_cards": 2,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 1579,
+            "name": "Monza",
+            "logo": "https://media.api-sports.io/football/teams/1579.png"
+          },
+          "statistics": {
+            "appearances": 20,
+            "lineups": 12,
+            "minutes": 1094,
+            "position": "Defender",
+            "rating": "6.642105",
+            "goals": 0,
+            "assists": 1,
+            "yellow_cards": 2,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 539,
@@ -1298,7 +2398,33 @@
         "assists": 1,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 176,
+            "name": "VfL Bochum",
+            "logo": "https://media.api-sports.io/football/teams/176.png"
+          },
+          "statistics": {
+            "appearances": 33,
+            "lineups": 22,
+            "minutes": 1167,
+            "position": "Midfielder",
+            "rating": "6.636000",
+            "goals": 2,
+            "assists": 1,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 718,
@@ -1331,7 +2457,33 @@
         "assists": 0,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 167,
+            "name": "1899 Hoffenheim",
+            "logo": "https://media.api-sports.io/football/teams/167.png"
+          },
+          "statistics": {
+            "appearances": 25,
+            "lineups": 15,
+            "minutes": 744,
+            "position": "Midfielder",
+            "rating": "6.642105",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 979,
@@ -1364,7 +2516,33 @@
         "assists": 0,
         "yellow_cards": 11,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 164,
+            "name": "FSV Mainz 05",
+            "logo": "https://media.api-sports.io/football/teams/164.png"
+          },
+          "statistics": {
+            "appearances": 28,
+            "lineups": 28,
+            "minutes": 2306,
+            "position": "Midfielder",
+            "rating": "7.053571",
+            "goals": 2,
+            "assists": 0,
+            "yellow_cards": 11,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 249,
@@ -1397,7 +2575,57 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 66,
+            "name": "Aston Villa",
+            "logo": "https://media.api-sports.io/football/teams/66.png"
+          },
+          "statistics": {
+            "appearances": 17,
+            "lineups": 11,
+            "minutes": 332,
+            "position": "Attacker",
+            "rating": "6.761538",
+            "goals": 3,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 165,
+            "name": "Borussia Dortmund",
+            "logo": "https://media.api-sports.io/football/teams/165.png"
+          },
+          "statistics": {
+            "appearances": 16,
+            "lineups": 11,
+            "minutes": 610,
+            "position": "Attacker",
+            "rating": "6.678571",
+            "goals": 3,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 305,
@@ -1430,7 +2658,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 65,
+            "name": "Nottingham Forest",
+            "logo": "https://media.api-sports.io/football/teams/65.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Attacker",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 189,
@@ -1463,7 +2717,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 494,
+            "name": "Udinese",
+            "logo": "https://media.api-sports.io/football/teams/494.png"
+          },
+          "statistics": {
+            "appearances": 1,
+            "lineups": 1,
+            "minutes": 90,
+            "position": "Goalkeeper",
+            "rating": "7.200000",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 536,
@@ -1496,7 +2776,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 534,
+            "name": "Las Palmas",
+            "logo": "https://media.api-sports.io/football/teams/534.png"
+          },
+          "statistics": {
+            "appearances": 5,
+            "lineups": 4,
+            "minutes": 90,
+            "position": "Defender",
+            "rating": "6.800000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 547,
@@ -1529,7 +2835,57 @@
         "assists": 2,
         "yellow_cards": 5,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 547,
+            "name": "Girona",
+            "logo": "https://media.api-sports.io/football/teams/547.png"
+          },
+          "statistics": {
+            "appearances": 32,
+            "lineups": 24,
+            "minutes": 1438,
+            "position": "Midfielder",
+            "rating": "6.828000",
+            "goals": 2,
+            "assists": 2,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 33,
+            "name": "Manchester United",
+            "logo": "https://media.api-sports.io/football/teams/33.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 13,
@@ -1562,7 +2918,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 172,
+            "name": "VfB Stuttgart",
+            "logo": "https://media.api-sports.io/football/teams/172.png"
+          },
+          "statistics": {
+            "appearances": 3,
+            "lineups": 2,
+            "minutes": 31,
+            "position": "Defender",
+            "rating": "6.300000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 733,
@@ -1595,7 +2977,33 @@
         "assists": 0,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 541,
+            "name": "Real Madrid",
+            "logo": "https://media.api-sports.io/football/teams/541.png"
+          },
+          "statistics": {
+            "appearances": 8,
+            "lineups": 7,
+            "minutes": 611,
+            "position": "Defender",
+            "rating": "7.250000",
+            "goals": 1,
+            "assists": 0,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 376,
@@ -1628,7 +3036,33 @@
         "assists": 2,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 182,
+            "name": "Union Berlin",
+            "logo": "https://media.api-sports.io/football/teams/182.png"
+          },
+          "statistics": {
+            "appearances": 30,
+            "lineups": 29,
+            "minutes": 2548,
+            "position": "Defender",
+            "rating": "7.213333",
+            "goals": 1,
+            "assists": 2,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 864,
@@ -1661,7 +3095,33 @@
         "assists": 0,
         "yellow_cards": 4,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 165,
+            "name": "Borussia Dortmund",
+            "logo": "https://media.api-sports.io/football/teams/165.png"
+          },
+          "statistics": {
+            "appearances": 31,
+            "lineups": 23,
+            "minutes": 2101,
+            "position": "Midfielder",
+            "rating": "6.925806",
+            "goals": 3,
+            "assists": 0,
+            "yellow_cards": 4,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 80,
@@ -1694,7 +3154,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 65,
+            "name": "Nottingham Forest",
+            "logo": "https://media.api-sports.io/football/teams/65.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Forward",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 175,
@@ -1727,7 +3213,33 @@
         "assists": 1,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 21,
+            "lineups": 19,
+            "minutes": 1468,
+            "position": "Defender",
+            "rating": "7.114285",
+            "goals": 2,
+            "assists": 1,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 176,
@@ -1760,7 +3272,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 536,
+            "name": "Sevilla",
+            "logo": "https://media.api-sports.io/football/teams/536.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 3,
@@ -1793,7 +3331,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 186,
+            "name": "FC St. Pauli",
+            "logo": "https://media.api-sports.io/football/teams/186.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Goalkeeper",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 619,
@@ -1826,7 +3390,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 547,
+            "name": "Girona",
+            "logo": "https://media.api-sports.io/football/teams/547.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Defender",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 105,
@@ -1859,7 +3449,57 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 489,
+            "name": "AC Milan",
+            "logo": "https://media.api-sports.io/football/teams/489.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Defender",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        },
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 36,
+            "name": "Fulham",
+            "logo": "https://media.api-sports.io/football/teams/36.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Defender",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 570,
@@ -1892,7 +3532,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 538,
+            "name": "Celta Vigo",
+            "logo": "https://media.api-sports.io/football/teams/538.png"
+          },
+          "statistics": {
+            "appearances": 7,
+            "lineups": 5,
+            "minutes": 278,
+            "position": "Forward",
+            "rating": "6.585714",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 538,
@@ -1925,7 +3591,33 @@
         "assists": 2,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 529,
+            "name": "Barcelona",
+            "logo": "https://media.api-sports.io/football/teams/529.png"
+          },
+          "statistics": {
+            "appearances": 28,
+            "lineups": 18,
+            "minutes": 1105,
+            "position": "Midfielder",
+            "rating": "6.996000",
+            "goals": 2,
+            "assists": 2,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 719,
@@ -1958,7 +3650,57 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 720,
+            "name": "Valladolid",
+            "logo": "https://media.api-sports.io/football/teams/720.png"
+          },
+          "statistics": {
+            "appearances": 13,
+            "lineups": 11,
+            "minutes": 622,
+            "position": "Midfielder",
+            "rating": "6.761538",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 167,
+            "name": "1899 Hoffenheim",
+            "logo": "https://media.api-sports.io/football/teams/167.png"
+          },
+          "statistics": {
+            "appearances": 8,
+            "lineups": 8,
+            "minutes": 604,
+            "position": "Midfielder",
+            "rating": "6.925000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 653,
@@ -1991,7 +3733,33 @@
         "assists": 1,
         "yellow_cards": 1,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 541,
+            "name": "Real Madrid",
+            "logo": "https://media.api-sports.io/football/teams/541.png"
+          },
+          "statistics": {
+            "appearances": 25,
+            "lineups": 18,
+            "minutes": 1009,
+            "position": "Defender",
+            "rating": "6.807142",
+            "goals": null,
+            "assists": 1,
+            "yellow_cards": 1,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 637,
@@ -2024,7 +3792,33 @@
         "assists": 1,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 165,
+            "name": "Borussia Dortmund",
+            "logo": "https://media.api-sports.io/football/teams/165.png"
+          },
+          "statistics": {
+            "appearances": 26,
+            "lineups": 23,
+            "minutes": 1512,
+            "position": "Midfielder",
+            "rating": "7.061538",
+            "goals": 4,
+            "assists": 1,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 371,
@@ -2057,7 +3851,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 65,
+            "name": "Nottingham Forest",
+            "logo": "https://media.api-sports.io/football/teams/65.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Defender",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 200,
@@ -2090,7 +3910,33 @@
         "assists": 0,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 490,
+            "name": "Cagliari",
+            "logo": "https://media.api-sports.io/football/teams/490.png"
+          },
+          "statistics": {
+            "appearances": 37,
+            "lineups": 35,
+            "minutes": 3062,
+            "position": "Defender",
+            "rating": "6.775000",
+            "goals": 2,
+            "assists": 0,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 184,
@@ -2123,7 +3969,33 @@
         "assists": 8,
         "yellow_cards": 5,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 31,
+            "lineups": 29,
+            "minutes": 2389,
+            "position": "Attacker",
+            "rating": "7.696774",
+            "goals": 26,
+            "assists": 8,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 182,
@@ -2156,7 +4028,33 @@
         "assists": 2,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 46,
+            "name": "Leicester",
+            "logo": "https://media.api-sports.io/football/teams/46.png"
+          },
+          "statistics": {
+            "appearances": 22,
+            "lineups": 17,
+            "minutes": 1539,
+            "position": "Midfielder",
+            "rating": "6.822727",
+            "goals": 0,
+            "assists": 2,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 683,
@@ -2189,7 +4087,33 @@
         "assists": 0,
         "yellow_cards": 6,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 176,
+            "name": "VfL Bochum",
+            "logo": "https://media.api-sports.io/football/teams/176.png"
+          },
+          "statistics": {
+            "appearances": 22,
+            "lineups": 21,
+            "minutes": 1862,
+            "position": "Defender",
+            "rating": "7.042857",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 6,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 126,
@@ -2222,7 +4146,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 529,
+            "name": "Barcelona",
+            "logo": "https://media.api-sports.io/football/teams/529.png"
+          },
+          "statistics": {
+            "appearances": 16,
+            "lineups": 16,
+            "minutes": 1395,
+            "position": "Goalkeeper",
+            "rating": "7.050000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 633,
@@ -2255,7 +4205,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 529,
+            "name": "Barcelona",
+            "logo": "https://media.api-sports.io/football/teams/529.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 984,
@@ -2288,7 +4264,33 @@
         "assists": 10,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 165,
+            "name": "Borussia Dortmund",
+            "logo": "https://media.api-sports.io/football/teams/165.png"
+          },
+          "statistics": {
+            "appearances": 30,
+            "lineups": 29,
+            "minutes": 2318,
+            "position": "Midfielder",
+            "rating": "7.110344",
+            "goals": 5,
+            "assists": 10,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 22,
@@ -2321,7 +4323,33 @@
         "assists": 2,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 172,
+            "name": "VfB Stuttgart",
+            "logo": "https://media.api-sports.io/football/teams/172.png"
+          },
+          "statistics": {
+            "appearances": 15,
+            "lineups": 3,
+            "minutes": 406,
+            "position": "Attacker",
+            "rating": "6.766666",
+            "goals": 1,
+            "assists": 2,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 124,
@@ -2354,7 +4382,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 534,
+            "name": "Las Palmas",
+            "logo": "https://media.api-sports.io/football/teams/534.png"
+          },
+          "statistics": {
+            "appearances": 27,
+            "lineups": 27,
+            "minutes": 2337,
+            "position": "Goalkeeper",
+            "rating": "7.059259",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 166,
@@ -2387,7 +4441,33 @@
         "assists": 0,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 533,
+            "name": "Villarreal",
+            "logo": "https://media.api-sports.io/football/teams/533.png"
+          },
+          "statistics": {
+            "appearances": 19,
+            "lineups": 17,
+            "minutes": 1517,
+            "position": "Defender",
+            "rating": "7.194736",
+            "goals": 1,
+            "assists": 0,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 31,
@@ -2420,7 +4500,33 @@
         "assists": 1,
         "yellow_cards": 5,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 530,
+            "name": "Atletico Madrid",
+            "logo": "https://media.api-sports.io/football/teams/530.png"
+          },
+          "statistics": {
+            "appearances": 35,
+            "lineups": 26,
+            "minutes": 1994,
+            "position": "Defender",
+            "rating": "6.970370",
+            "goals": null,
+            "assists": 1,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 284,
@@ -2453,7 +4559,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png"
+          },
+          "statistics": {
+            "appearances": 9,
+            "lineups": 6,
+            "minutes": 518,
+            "position": "Defender",
+            "rating": "6.900000",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 502,
@@ -2486,7 +4618,33 @@
         "assists": 7,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 33,
+            "lineups": 32,
+            "minutes": 2847,
+            "position": "Midfielder",
+            "rating": "7.933333",
+            "goals": 3,
+            "assists": 7,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 286,
@@ -2519,7 +4677,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Defender",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 296,
@@ -2552,7 +4736,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 51,
+            "name": "Brighton",
+            "logo": "https://media.api-sports.io/football/teams/51.png"
+          },
+          "statistics": {
+            "appearances": 4,
+            "lineups": 4,
+            "minutes": 173,
+            "position": "Midfielder",
+            "rating": "6.933333",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 29,
@@ -2585,7 +4795,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 530,
+            "name": "Atletico Madrid",
+            "logo": "https://media.api-sports.io/football/teams/530.png"
+          },
+          "statistics": {
+            "appearances": 36,
+            "lineups": 36,
+            "minutes": 3240,
+            "position": "Goalkeeper",
+            "rating": "7.061111",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 1083,
@@ -2618,7 +4854,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 169,
+            "name": "Eintracht Frankfurt",
+            "logo": "https://media.api-sports.io/football/teams/169.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Defender",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 517,
@@ -2651,7 +4913,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 728,
+            "name": "Rayo Vallecano",
+            "logo": "https://media.api-sports.io/football/teams/728.png"
+          },
+          "statistics": {
+            "appearances": 6,
+            "lineups": 3,
+            "minutes": 143,
+            "position": "Midfielder",
+            "rating": "6.816666",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 18,
@@ -2684,7 +4972,33 @@
         "assists": 4,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 49,
+            "name": "Chelsea",
+            "logo": "https://media.api-sports.io/football/teams/49.png"
+          },
+          "statistics": {
+            "appearances": 31,
+            "lineups": 19,
+            "minutes": 1764,
+            "position": "Attacker",
+            "rating": "6.964516",
+            "goals": 3,
+            "assists": 4,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 972,
@@ -2717,7 +5031,33 @@
         "assists": 0,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 168,
+            "name": "Bayer Leverkusen",
+            "logo": "https://media.api-sports.io/football/teams/168.png"
+          },
+          "statistics": {
+            "appearances": 33,
+            "lineups": 33,
+            "minutes": 2970,
+            "position": "Defender",
+            "rating": "7.103030",
+            "goals": 3,
+            "assists": 0,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 138,
@@ -2750,7 +5090,33 @@
         "assists": 0,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 48,
+            "name": "West Ham",
+            "logo": "https://media.api-sports.io/football/teams/48.png"
+          },
+          "statistics": {
+            "appearances": 27,
+            "lineups": 22,
+            "minutes": 1855,
+            "position": "Defender",
+            "rating": "6.674074",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 537,
@@ -2783,7 +5149,33 @@
         "assists": 0,
         "yellow_cards": 5,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 51,
+            "name": "Brighton",
+            "logo": "https://media.api-sports.io/football/teams/51.png"
+          },
+          "statistics": {
+            "appearances": 24,
+            "lineups": 21,
+            "minutes": 1699,
+            "position": "Defender",
+            "rating": "6.880952",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 19,
@@ -2816,7 +5208,33 @@
         "assists": 2,
         "yellow_cards": 8,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 163,
+            "name": "Borussia Mönchengladbach",
+            "logo": "https://media.api-sports.io/football/teams/163.png"
+          },
+          "statistics": {
+            "appearances": 33,
+            "lineups": 33,
+            "minutes": 2888,
+            "position": "Midfielder",
+            "rating": "7.009090",
+            "goals": null,
+            "assists": 2,
+            "yellow_cards": 8,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 512,
@@ -2849,7 +5267,33 @@
         "assists": 2,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 182,
+            "name": "Union Berlin",
+            "logo": "https://media.api-sports.io/football/teams/182.png"
+          },
+          "statistics": {
+            "appearances": 23,
+            "lineups": 17,
+            "minutes": 1272,
+            "position": "Midfielder",
+            "rating": "6.886363",
+            "goals": 3,
+            "assists": 2,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 131,
@@ -2882,7 +5326,57 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 533,
+            "name": "Villarreal",
+            "logo": "https://media.api-sports.io/football/teams/533.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Defender",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 36,
+            "name": "Fulham",
+            "logo": "https://media.api-sports.io/football/teams/36.png"
+          },
+          "statistics": {
+            "appearances": 26,
+            "lineups": 14,
+            "minutes": 358,
+            "position": "Defender",
+            "rating": "6.500000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 583,
@@ -2915,7 +5409,57 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 529,
+            "name": "Barcelona",
+            "logo": "https://media.api-sports.io/football/teams/529.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Forward",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        },
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 49,
+            "name": "Chelsea",
+            "logo": "https://media.api-sports.io/football/teams/49.png"
+          },
+          "statistics": {
+            "appearances": 12,
+            "lineups": 7,
+            "minutes": 382,
+            "position": "Forward",
+            "rating": "6.791666",
+            "goals": 1,
+            "assists": 1,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 258,
@@ -2948,7 +5492,33 @@
         "assists": 1,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 546,
+            "name": "Getafe",
+            "logo": "https://media.api-sports.io/football/teams/546.png"
+          },
+          "statistics": {
+            "appearances": 14,
+            "lineups": 12,
+            "minutes": 710,
+            "position": "Defender",
+            "rating": "6.507142",
+            "goals": null,
+            "assists": 1,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 134,
@@ -2981,7 +5551,57 @@
         "assists": 6,
         "yellow_cards": 4,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 500,
+            "name": "Bologna",
+            "logo": "https://media.api-sports.io/football/teams/500.png"
+          },
+          "statistics": {
+            "appearances": 36,
+            "lineups": 31,
+            "minutes": 2291,
+            "position": "Defender",
+            "rating": "7.132258",
+            "goals": null,
+            "assists": 6,
+            "yellow_cards": 4,
+            "red_cards": 1
+          }
+        },
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 543,
+            "name": "Real Betis",
+            "logo": "https://media.api-sports.io/football/teams/543.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Defender",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 213,
@@ -3014,7 +5634,57 @@
         "assists": 0,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 1579,
+            "name": "Monza",
+            "logo": "https://media.api-sports.io/football/teams/1579.png"
+          },
+          "statistics": {
+            "appearances": 11,
+            "lineups": 10,
+            "minutes": 641,
+            "position": "Forward",
+            "rating": "6.772727",
+            "goals": 2,
+            "assists": 0,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 540,
+            "name": "Espanyol",
+            "logo": "https://media.api-sports.io/football/teams/540.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Forward",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 508,
@@ -3047,7 +5717,33 @@
         "assists": 4,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 28,
+            "lineups": 14,
+            "minutes": 1283,
+            "position": "Attacker",
+            "rating": "7.139285",
+            "goals": 5,
+            "assists": 4,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 285,
@@ -3080,7 +5776,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 39,
+            "name": "Wolves",
+            "logo": "https://media.api-sports.io/football/teams/39.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Defender",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 116,
@@ -3113,7 +5835,33 @@
         "assists": 5,
         "yellow_cards": 5,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 496,
+            "name": "Juventus",
+            "logo": "https://media.api-sports.io/football/teams/496.png"
+          },
+          "statistics": {
+            "appearances": 35,
+            "lineups": 32,
+            "minutes": 2337,
+            "position": "Midfielder",
+            "rating": "7.040000",
+            "goals": 4,
+            "assists": 5,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 169,
@@ -3146,7 +5894,33 @@
         "assists": 3,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 34,
+            "name": "Newcastle",
+            "logo": "https://media.api-sports.io/football/teams/34.png"
+          },
+          "statistics": {
+            "appearances": 25,
+            "lineups": 14,
+            "minutes": 1310,
+            "position": "Defender",
+            "rating": "6.960000",
+            "goals": 0,
+            "assists": 3,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 713,
@@ -3179,7 +5953,33 @@
         "assists": 0,
         "yellow_cards": 6,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 182,
+            "name": "Union Berlin",
+            "logo": "https://media.api-sports.io/football/teams/182.png"
+          },
+          "statistics": {
+            "appearances": 18,
+            "lineups": 16,
+            "minutes": 1371,
+            "position": "Defender",
+            "rating": "6.872222",
+            "goals": 1,
+            "assists": 0,
+            "yellow_cards": 6,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 989,
@@ -3212,7 +6012,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 182,
+            "name": "Union Berlin",
+            "logo": "https://media.api-sports.io/football/teams/182.png"
+          },
+          "statistics": {
+            "appearances": 4,
+            "lineups": 0,
+            "minutes": 57,
+            "position": "Attacker",
+            "rating": "6.550000",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 171,
@@ -3245,7 +6071,33 @@
         "assists": 2,
         "yellow_cards": 5,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 41,
+            "name": "Southampton",
+            "logo": "https://media.api-sports.io/football/teams/41.png"
+          },
+          "statistics": {
+            "appearances": 33,
+            "lineups": 33,
+            "minutes": 2922,
+            "position": "Defender",
+            "rating": "6.809090",
+            "goals": 0,
+            "assists": 2,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 50,
@@ -3278,7 +6130,33 @@
         "assists": 1,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 530,
+            "name": "Atletico Madrid",
+            "logo": "https://media.api-sports.io/football/teams/530.png"
+          },
+          "statistics": {
+            "appearances": 33,
+            "lineups": 26,
+            "minutes": 1927,
+            "position": "Midfielder",
+            "rating": "6.903125",
+            "goals": 1,
+            "assists": 1,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 278,
@@ -3311,7 +6189,33 @@
         "assists": 3,
         "yellow_cards": 3,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 541,
+            "name": "Real Madrid",
+            "logo": "https://media.api-sports.io/football/teams/541.png"
+          },
+          "statistics": {
+            "appearances": 34,
+            "lineups": 34,
+            "minutes": 2917,
+            "position": "Attacker",
+            "rating": "7.717647",
+            "goals": 31,
+            "assists": 3,
+            "yellow_cards": 3,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 716,
@@ -3344,7 +6248,33 @@
         "assists": 1,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 162,
+            "name": "Werder Bremen",
+            "logo": "https://media.api-sports.io/football/teams/162.png"
+          },
+          "statistics": {
+            "appearances": 27,
+            "lineups": 10,
+            "minutes": 973,
+            "position": "Midfielder",
+            "rating": "6.785185",
+            "goals": 2,
+            "assists": 1,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 511,
@@ -3377,7 +6307,33 @@
         "assists": 1,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 31,
+            "lineups": 22,
+            "minutes": 1321,
+            "position": "Midfielder",
+            "rating": "7.180000",
+            "goals": 4,
+            "assists": 1,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 963,
@@ -3410,7 +6366,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 168,
+            "name": "Bayer Leverkusen",
+            "logo": "https://media.api-sports.io/football/teams/168.png"
+          },
+          "statistics": {
+            "appearances": 29,
+            "lineups": 29,
+            "minutes": 2610,
+            "position": "Goalkeeper",
+            "rating": "6.955172",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 279,
@@ -3443,7 +6425,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 65,
+            "name": "Nottingham Forest",
+            "logo": "https://media.api-sports.io/football/teams/65.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Defender",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 86,
@@ -3476,7 +6484,33 @@
         "assists": 5,
         "yellow_cards": 5,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 173,
+            "name": "RB Leipzig",
+            "logo": "https://media.api-sports.io/football/teams/173.png"
+          },
+          "statistics": {
+            "appearances": 33,
+            "lineups": 31,
+            "minutes": 2463,
+            "position": "Attacker",
+            "rating": "7.030303",
+            "goals": 9,
+            "assists": 5,
+            "yellow_cards": 5,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 644,
@@ -3509,7 +6543,33 @@
         "assists": 5,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 30,
+            "lineups": 23,
+            "minutes": 1633,
+            "position": "Forward",
+            "rating": "7.163333",
+            "goals": 11,
+            "assists": 5,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 664,
@@ -3542,7 +6602,33 @@
         "assists": 1,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 182,
+            "name": "Union Berlin",
+            "logo": "https://media.api-sports.io/football/teams/182.png"
+          },
+          "statistics": {
+            "appearances": 15,
+            "lineups": 6,
+            "minutes": 557,
+            "position": "Midfielder",
+            "rating": "6.738461",
+            "goals": 0,
+            "assists": 1,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 5,
@@ -3575,7 +6661,33 @@
         "assists": 0,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 50,
+            "name": "Manchester City",
+            "logo": "https://media.api-sports.io/football/teams/50.png"
+          },
+          "statistics": {
+            "appearances": 28,
+            "lineups": 26,
+            "minutes": 2020,
+            "position": "Defender",
+            "rating": "7.000000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 14,
@@ -3608,7 +6720,57 @@
         "assists": 1,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 51,
+            "name": "Brighton",
+            "logo": "https://media.api-sports.io/football/teams/51.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 169,
+            "name": "Eintracht Frankfurt",
+            "logo": "https://media.api-sports.io/football/teams/169.png"
+          },
+          "statistics": {
+            "appearances": 25,
+            "lineups": 14,
+            "minutes": 367,
+            "position": "Midfielder",
+            "rating": "6.775000",
+            "goals": 1,
+            "assists": 1,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 532,
@@ -3641,7 +6803,57 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 33,
+            "name": "Manchester United",
+            "logo": "https://media.api-sports.io/football/teams/33.png"
+          },
+          "statistics": {
+            "appearances": 30,
+            "lineups": 28,
+            "minutes": 2128,
+            "position": "Defender",
+            "rating": "6.913793",
+            "goals": 2,
+            "assists": 0,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Defender",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 667,
@@ -3674,7 +6886,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 530,
+            "name": "Atletico Madrid",
+            "logo": "https://media.api-sports.io/football/teams/530.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Attacker",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 277,
@@ -3707,7 +6945,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 66,
+            "name": "Aston Villa",
+            "logo": "https://media.api-sports.io/football/teams/66.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Attacker",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 16,
@@ -3740,7 +7004,33 @@
         "assists": 2,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 169,
+            "name": "Eintracht Frankfurt",
+            "logo": "https://media.api-sports.io/football/teams/169.png"
+          },
+          "statistics": {
+            "appearances": 28,
+            "lineups": 22,
+            "minutes": 1548,
+            "position": "Midfielder",
+            "rating": "6.966666",
+            "goals": 3,
+            "assists": 2,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 403,
@@ -3773,7 +7063,33 @@
         "assists": 0,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 537,
+            "name": "Leganes",
+            "logo": "https://media.api-sports.io/football/teams/537.png"
+          },
+          "statistics": {
+            "appearances": 26,
+            "lineups": 24,
+            "minutes": 2112,
+            "position": "Defender",
+            "rating": "6.842307",
+            "goals": 1,
+            "assists": 0,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 497,
@@ -3806,7 +7122,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 23,
+            "lineups": 23,
+            "minutes": 1980,
+            "position": "Goalkeeper",
+            "rating": "6.977272",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 24,
@@ -3839,7 +7181,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 160,
+            "name": "SC Freiburg",
+            "logo": "https://media.api-sports.io/football/teams/160.png"
+          },
+          "statistics": {
+            "appearances": 2,
+            "lineups": 0,
+            "minutes": 15,
+            "position": "Attacker",
+            "rating": "6.300000",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 127,
@@ -3872,7 +7240,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 529,
+            "name": "Barcelona",
+            "logo": "https://media.api-sports.io/football/teams/529.png"
+          },
+          "statistics": {
+            "appearances": 11,
+            "lineups": 10,
+            "minutes": 675,
+            "position": "Goalkeeper",
+            "rating": "6.825000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 663,
@@ -3905,7 +7299,33 @@
         "assists": 1,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 168,
+            "name": "Bayer Leverkusen",
+            "logo": "https://media.api-sports.io/football/teams/168.png"
+          },
+          "statistics": {
+            "appearances": 15,
+            "lineups": 9,
+            "minutes": 583,
+            "position": "Attacker",
+            "rating": "6.950000",
+            "goals": 2,
+            "assists": 1,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 211,
@@ -3938,7 +7358,33 @@
         "assists": 3,
         "yellow_cards": 7,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 487,
+            "name": "Lazio",
+            "logo": "https://media.api-sports.io/football/teams/487.png"
+          },
+          "statistics": {
+            "appearances": 23,
+            "lineups": 14,
+            "minutes": 875,
+            "position": "Midfielder",
+            "rating": "6.795000",
+            "goals": 2,
+            "assists": 3,
+            "yellow_cards": 7,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 973,
@@ -3971,7 +7417,33 @@
         "assists": 8,
         "yellow_cards": 8,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 162,
+            "name": "Werder Bremen",
+            "logo": "https://media.api-sports.io/football/teams/162.png"
+          },
+          "statistics": {
+            "appearances": 32,
+            "lineups": 32,
+            "minutes": 2870,
+            "position": "Defender",
+            "rating": "7.068750",
+            "goals": 5,
+            "assists": 8,
+            "yellow_cards": 8,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 26,
@@ -4004,7 +7476,33 @@
         "assists": 3,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 170,
+            "name": "FC Augsburg",
+            "logo": "https://media.api-sports.io/football/teams/170.png"
+          },
+          "statistics": {
+            "appearances": 32,
+            "lineups": 31,
+            "minutes": 2168,
+            "position": "Midfielder",
+            "rating": "6.850000",
+            "goals": 1,
+            "assists": 3,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 433,
@@ -4037,7 +7535,33 @@
         "assists": 0,
         "yellow_cards": 5,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 536,
+            "name": "Sevilla",
+            "logo": "https://media.api-sports.io/football/teams/536.png"
+          },
+          "statistics": {
+            "appearances": 12,
+            "lineups": 8,
+            "minutes": 565,
+            "position": "Defender",
+            "rating": "6.540000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 5,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 306,
@@ -4070,7 +7594,33 @@
         "assists": 18,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png"
+          },
+          "statistics": {
+            "appearances": 38,
+            "lineups": 38,
+            "minutes": 3377,
+            "position": "Attacker",
+            "rating": "7.792105",
+            "goals": 29,
+            "assists": 18,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 714,
@@ -4103,7 +7653,33 @@
         "assists": 5,
         "yellow_cards": 9,
         "red_cards": 2
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 164,
+            "name": "FSV Mainz 05",
+            "logo": "https://media.api-sports.io/football/teams/164.png"
+          },
+          "statistics": {
+            "appearances": 30,
+            "lineups": 30,
+            "minutes": 2481,
+            "position": "Midfielder",
+            "rating": "7.326666",
+            "goals": 7,
+            "assists": 5,
+            "yellow_cards": 9,
+            "red_cards": 2
+          }
+        }
+      ]
     },
     {
       "id": 668,
@@ -4136,7 +7712,33 @@
         "assists": 1,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 543,
+            "name": "Real Betis",
+            "logo": "https://media.api-sports.io/football/teams/543.png"
+          },
+          "statistics": {
+            "appearances": 2,
+            "lineups": 2,
+            "minutes": 180,
+            "position": "Attacker",
+            "rating": "6.900000",
+            "goals": 0,
+            "assists": 1,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 294,
@@ -4169,7 +7771,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 162,
+            "name": "Werder Bremen",
+            "logo": "https://media.api-sports.io/football/teams/162.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 545,
@@ -4202,7 +7830,57 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 33,
+            "name": "Manchester United",
+            "logo": "https://media.api-sports.io/football/teams/33.png"
+          },
+          "statistics": {
+            "appearances": 37,
+            "lineups": 34,
+            "minutes": 2848,
+            "position": "Defender",
+            "rating": "6.980555",
+            "goals": null,
+            "assists": 1,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Defender",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 37,
@@ -4235,7 +7913,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 494,
+            "name": "Udinese",
+            "logo": "https://media.api-sports.io/football/teams/494.png"
+          },
+          "statistics": {
+            "appearances": 2,
+            "lineups": 2,
+            "minutes": 180,
+            "position": "Defender",
+            "rating": "7.000000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 506,
@@ -4268,7 +7972,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 165,
+            "name": "Borussia Dortmund",
+            "logo": "https://media.api-sports.io/football/teams/165.png"
+          },
+          "statistics": {
+            "appearances": 21,
+            "lineups": 15,
+            "minutes": 1058,
+            "position": "Defender",
+            "rating": "6.846666",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 130,
@@ -4301,7 +8031,33 @@
         "assists": 4,
         "yellow_cards": 8,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 39,
+            "name": "Wolves",
+            "logo": "https://media.api-sports.io/football/teams/39.png"
+          },
+          "statistics": {
+            "appearances": 34,
+            "lineups": 34,
+            "minutes": 2891,
+            "position": "Defender",
+            "rating": "6.770588",
+            "goals": null,
+            "assists": 4,
+            "yellow_cards": 8,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 702,
@@ -4334,7 +8090,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 167,
+            "name": "1899 Hoffenheim",
+            "logo": "https://media.api-sports.io/football/teams/167.png"
+          },
+          "statistics": {
+            "appearances": 28,
+            "lineups": 28,
+            "minutes": 2520,
+            "position": "Goalkeeper",
+            "rating": "7.014285",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 180,
@@ -4367,7 +8149,33 @@
         "assists": 0,
         "yellow_cards": 8,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 46,
+            "name": "Leicester",
+            "logo": "https://media.api-sports.io/football/teams/46.png"
+          },
+          "statistics": {
+            "appearances": 24,
+            "lineups": 10,
+            "minutes": 1121,
+            "position": "Midfielder",
+            "rating": "6.537500",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 8,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 557,
@@ -4400,7 +8208,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 65,
+            "name": "Nottingham Forest",
+            "logo": "https://media.api-sports.io/football/teams/65.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Goalkeeper",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 414,
@@ -4433,7 +8267,33 @@
         "assists": 0,
         "yellow_cards": 5,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 798,
+            "name": "Mallorca",
+            "logo": "https://media.api-sports.io/football/teams/798.png"
+          },
+          "statistics": {
+            "appearances": 37,
+            "lineups": 28,
+            "minutes": 2009,
+            "position": "Midfielder",
+            "rating": "6.775000",
+            "goals": 1,
+            "assists": 0,
+            "yellow_cards": 5,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 158,
@@ -4466,7 +8326,33 @@
         "assists": 0,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 547,
+            "name": "Girona",
+            "logo": "https://media.api-sports.io/football/teams/547.png"
+          },
+          "statistics": {
+            "appearances": 36,
+            "lineups": 36,
+            "minutes": 3196,
+            "position": "Goalkeeper",
+            "rating": "6.972222",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 709,
@@ -4499,7 +8385,33 @@
         "assists": 0,
         "yellow_cards": 6,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 167,
+            "name": "1899 Hoffenheim",
+            "logo": "https://media.api-sports.io/football/teams/167.png"
+          },
+          "statistics": {
+            "appearances": 24,
+            "lineups": 18,
+            "minutes": 1576,
+            "position": "Defender",
+            "rating": "6.754166",
+            "goals": 2,
+            "assists": 0,
+            "yellow_cards": 6,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 123,
@@ -4532,7 +8444,33 @@
         "assists": 0,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 511,
+            "name": "Empoli",
+            "logo": "https://media.api-sports.io/football/teams/511.png"
+          },
+          "statistics": {
+            "appearances": 11,
+            "lineups": 5,
+            "minutes": 412,
+            "position": "Attacker",
+            "rating": "6.700000",
+            "goals": 3,
+            "assists": 0,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 794,
@@ -4565,7 +8503,33 @@
         "assists": 0,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 168,
+            "name": "Bayer Leverkusen",
+            "logo": "https://media.api-sports.io/football/teams/168.png"
+          },
+          "statistics": {
+            "appearances": 33,
+            "lineups": 26,
+            "minutes": 1693,
+            "position": "Attacker",
+            "rating": "7.183333",
+            "goals": 21,
+            "assists": 0,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 147,
@@ -4598,7 +8562,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 66,
+            "name": "Aston Villa",
+            "logo": "https://media.api-sports.io/football/teams/66.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 119,
@@ -4631,7 +8621,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 728,
+            "name": "Rayo Vallecano",
+            "logo": "https://media.api-sports.io/football/teams/728.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Forward",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 203,
@@ -4664,7 +8680,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 1579,
+            "name": "Monza",
+            "logo": "https://media.api-sports.io/football/teams/1579.png"
+          },
+          "statistics": {
+            "appearances": 8,
+            "lineups": 0,
+            "minutes": 172,
+            "position": "Midfielder",
+            "rating": "6.487500",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 542,
@@ -4697,7 +8739,33 @@
         "assists": 4,
         "yellow_cards": 6,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png"
+          },
+          "statistics": {
+            "appearances": 37,
+            "lineups": 37,
+            "minutes": 3168,
+            "position": "Midfielder",
+            "rating": "7.070270",
+            "goals": null,
+            "assists": 4,
+            "yellow_cards": 6,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 725,
@@ -4730,7 +8798,33 @@
         "assists": 7,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 163,
+            "name": "Borussia Mönchengladbach",
+            "logo": "https://media.api-sports.io/football/teams/163.png"
+          },
+          "statistics": {
+            "appearances": 34,
+            "lineups": 30,
+            "minutes": 2189,
+            "position": "Midfielder",
+            "rating": "6.966666",
+            "goals": 4,
+            "assists": 7,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 533,
@@ -4763,7 +8857,33 @@
         "assists": 3,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 169,
+            "name": "Eintracht Frankfurt",
+            "logo": "https://media.api-sports.io/football/teams/169.png"
+          },
+          "statistics": {
+            "appearances": 30,
+            "lineups": 28,
+            "minutes": 2515,
+            "position": "Defender",
+            "rating": "7.106666",
+            "goals": 5,
+            "assists": 3,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 521,
@@ -4796,7 +8916,33 @@
         "assists": 2,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 529,
+            "name": "Barcelona",
+            "logo": "https://media.api-sports.io/football/teams/529.png"
+          },
+          "statistics": {
+            "appearances": 35,
+            "lineups": 33,
+            "minutes": 2659,
+            "position": "Attacker",
+            "rating": "7.284848",
+            "goals": 26,
+            "assists": 2,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 8,
@@ -4829,7 +8975,33 @@
         "assists": 3,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 32,
+            "lineups": 28,
+            "minutes": 1581,
+            "position": "Defender",
+            "rating": "7.281818",
+            "goals": 4,
+            "assists": 3,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 314,
@@ -4862,7 +9034,33 @@
         "assists": 0,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 533,
+            "name": "Villarreal",
+            "logo": "https://media.api-sports.io/football/teams/533.png"
+          },
+          "statistics": {
+            "appearances": 28,
+            "lineups": 21,
+            "minutes": 1199,
+            "position": "Defender",
+            "rating": "6.686666",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 44,
@@ -4895,7 +9093,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 50,
+            "name": "Manchester City",
+            "logo": "https://media.api-sports.io/football/teams/50.png"
+          },
+          "statistics": {
+            "appearances": 5,
+            "lineups": 3,
+            "minutes": 80,
+            "position": "Midfielder",
+            "rating": "6.833333",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 567,
@@ -4928,7 +9152,33 @@
         "assists": 0,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 50,
+            "name": "Manchester City",
+            "logo": "https://media.api-sports.io/football/teams/50.png"
+          },
+          "statistics": {
+            "appearances": 27,
+            "lineups": 25,
+            "minutes": 2273,
+            "position": "Defender",
+            "rating": "7.155555",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 74,
@@ -4961,7 +9211,57 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 502,
+            "name": "Fiorentina",
+            "logo": "https://media.api-sports.io/football/teams/502.png"
+          },
+          "statistics": {
+            "appearances": 2,
+            "lineups": 2,
+            "minutes": 180,
+            "position": "Midfielder",
+            "rating": "6.950000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 33,
+            "name": "Manchester United",
+            "logo": "https://media.api-sports.io/football/teams/33.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 194,
@@ -4994,7 +9294,33 @@
         "assists": 0,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 505,
+            "name": "Inter",
+            "logo": "https://media.api-sports.io/football/teams/505.png"
+          },
+          "statistics": {
+            "appearances": 35,
+            "lineups": 25,
+            "minutes": 1719,
+            "position": "Defender",
+            "rating": "7.056000",
+            "goals": 3,
+            "assists": 0,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 215,
@@ -5027,7 +9353,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 511,
+            "name": "Empoli",
+            "logo": "https://media.api-sports.io/football/teams/511.png"
+          },
+          "statistics": {
+            "appearances": 33,
+            "lineups": 27,
+            "minutes": 2343,
+            "position": "Attacker",
+            "rating": "7.106060",
+            "goals": 8,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 510,
@@ -5060,7 +9412,33 @@
         "assists": 5,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 27,
+            "lineups": 13,
+            "minutes": 1235,
+            "position": "Attacker",
+            "rating": "7.037037",
+            "goals": 7,
+            "assists": 5,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 1082,
@@ -5093,7 +9471,33 @@
         "assists": 0,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 163,
+            "name": "Borussia Mönchengladbach",
+            "logo": "https://media.api-sports.io/football/teams/163.png"
+          },
+          "statistics": {
+            "appearances": 21,
+            "lineups": 6,
+            "minutes": 744,
+            "position": "Defender",
+            "rating": "6.640000",
+            "goals": 1,
+            "assists": 0,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 270,
@@ -5126,7 +9530,33 @@
         "assists": 0,
         "yellow_cards": 3,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 167,
+            "name": "1899 Hoffenheim",
+            "logo": "https://media.api-sports.io/football/teams/167.png"
+          },
+          "statistics": {
+            "appearances": 30,
+            "lineups": 22,
+            "minutes": 1324,
+            "position": "Defender",
+            "rating": "6.576190",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 3,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 39,
@@ -5159,7 +9589,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 530,
+            "name": "Atletico Madrid",
+            "logo": "https://media.api-sports.io/football/teams/530.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Defender",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 424,
@@ -5192,7 +9648,33 @@
         "assists": 3,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 191,
+            "name": "Holstein Kiel",
+            "logo": "https://media.api-sports.io/football/teams/191.png"
+          },
+          "statistics": {
+            "appearances": 24,
+            "lineups": 20,
+            "minutes": 1331,
+            "position": "Attacker",
+            "rating": "6.962500",
+            "goals": 6,
+            "assists": 3,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 498,
@@ -5225,7 +9707,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 1,
+            "lineups": 1,
+            "minutes": 90,
+            "position": "Goalkeeper",
+            "rating": "6.900000",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 48,
@@ -5258,7 +9766,33 @@
         "assists": 6,
         "yellow_cards": 8,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 536,
+            "name": "Sevilla",
+            "logo": "https://media.api-sports.io/football/teams/536.png"
+          },
+          "statistics": {
+            "appearances": 24,
+            "lineups": 17,
+            "minutes": 1555,
+            "position": "Midfielder",
+            "rating": "7.008333",
+            "goals": 1,
+            "assists": 6,
+            "yellow_cards": 8,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 137,
@@ -5291,7 +9825,57 @@
         "assists": 1,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 895,
+            "name": "Como",
+            "logo": "https://media.api-sports.io/football/teams/895.png"
+          },
+          "statistics": {
+            "appearances": 15,
+            "lineups": 12,
+            "minutes": 696,
+            "position": "Midfielder",
+            "rating": "6.792307",
+            "goals": null,
+            "assists": 1,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 529,
+            "name": "Barcelona",
+            "logo": "https://media.api-sports.io/football/teams/529.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 52,
@@ -5324,7 +9908,33 @@
         "assists": 2,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 728,
+            "name": "Rayo Vallecano",
+            "logo": "https://media.api-sports.io/football/teams/728.png"
+          },
+          "statistics": {
+            "appearances": 23,
+            "lineups": 14,
+            "minutes": 1138,
+            "position": "Attacker",
+            "rating": "6.830434",
+            "goals": 3,
+            "assists": 2,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 23,
@@ -5357,7 +9967,57 @@
         "assists": 5,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 548,
+            "name": "Real Sociedad",
+            "logo": "https://media.api-sports.io/football/teams/548.png"
+          },
+          "statistics": {
+            "appearances": 38,
+            "lineups": 33,
+            "minutes": 2743,
+            "position": "Attacker",
+            "rating": "7.113513",
+            "goals": 2,
+            "assists": 5,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 50,
+            "name": "Manchester City",
+            "logo": "https://media.api-sports.io/football/teams/50.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Attacker",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 186,
@@ -5390,7 +10050,33 @@
         "assists": 9,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 47,
+            "name": "Tottenham",
+            "logo": "https://media.api-sports.io/football/teams/47.png"
+          },
+          "statistics": {
+            "appearances": 30,
+            "lineups": 24,
+            "minutes": 2116,
+            "position": "Attacker",
+            "rating": "7.263333",
+            "goals": 7,
+            "assists": 9,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 283,
@@ -5423,7 +10109,33 @@
         "assists": 6,
         "yellow_cards": 5,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png"
+          },
+          "statistics": {
+            "appearances": 33,
+            "lineups": 28,
+            "minutes": 2377,
+            "position": "Defender",
+            "rating": "7.257575",
+            "goals": 3,
+            "assists": 6,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 730,
@@ -5456,7 +10168,33 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 541,
+            "name": "Real Madrid",
+            "logo": "https://media.api-sports.io/football/teams/541.png"
+          },
+          "statistics": {
+            "appearances": 32,
+            "lineups": 31,
+            "minutes": 2700,
+            "position": "Goalkeeper",
+            "rating": "7.110000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 15,
@@ -5489,7 +10227,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 536,
+            "name": "Sevilla",
+            "logo": "https://media.api-sports.io/football/teams/536.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 45,
@@ -5522,7 +10286,33 @@
         "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 530,
+            "name": "Atletico Madrid",
+            "logo": "https://media.api-sports.io/football/teams/530.png"
+          },
+          "statistics": {
+            "appearances": 26,
+            "lineups": 13,
+            "minutes": 87,
+            "position": "Midfielder",
+            "rating": "6.540000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 522,
@@ -5555,7 +10345,33 @@
         "assists": 4,
         "yellow_cards": 3,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 157,
+            "name": "Bayern München",
+            "logo": "https://media.api-sports.io/football/teams/157.png"
+          },
+          "statistics": {
+            "appearances": 34,
+            "lineups": 24,
+            "minutes": 1255,
+            "position": "Attacker",
+            "rating": "6.864285",
+            "goals": 1,
+            "assists": 4,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 49,
@@ -5588,7 +10404,33 @@
         "assists": 2,
         "yellow_cards": 4,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 42,
+            "name": "Arsenal",
+            "logo": "https://media.api-sports.io/football/teams/42.png"
+          },
+          "statistics": {
+            "appearances": 35,
+            "lineups": 31,
+            "minutes": 2798,
+            "position": "Midfielder",
+            "rating": "7.154285",
+            "goals": 4,
+            "assists": 2,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 507,
@@ -5621,7 +10463,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 259,
@@ -5654,7 +10522,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 49,
+            "name": "Chelsea",
+            "logo": "https://media.api-sports.io/football/teams/49.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Defender",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 290,
@@ -5687,7 +10581,33 @@
         "assists": 1,
         "yellow_cards": 5,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png"
+          },
+          "statistics": {
+            "appearances": 38,
+            "lineups": 38,
+            "minutes": 3330,
+            "position": "Defender",
+            "rating": "7.275675",
+            "goals": 3,
+            "assists": 1,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 549,
@@ -5720,7 +10640,33 @@
         "assists": null,
         "yellow_cards": 0,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 161,
+            "name": "VfL Wolfsburg",
+            "logo": "https://media.api-sports.io/football/teams/161.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 58,
@@ -5753,7 +10699,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 530,
+            "name": "Atletico Madrid",
+            "logo": "https://media.api-sports.io/football/teams/530.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Attacker",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 454,
@@ -5786,7 +10758,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "season": 2024
+          },
+          "team": {
+            "id": 46,
+            "name": "Leicester",
+            "logo": "https://media.api-sports.io/football/teams/46.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Forward",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 53,
@@ -5819,7 +10817,33 @@
         "assists": 1,
         "yellow_cards": 3,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 530,
+            "name": "Atletico Madrid",
+            "logo": "https://media.api-sports.io/football/teams/530.png"
+          },
+          "statistics": {
+            "appearances": 34,
+            "lineups": 20,
+            "minutes": 796,
+            "position": "Attacker",
+            "rating": "6.716129",
+            "goals": 4,
+            "assists": 1,
+            "yellow_cards": 3,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 146,
@@ -5852,7 +10876,33 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 543,
+            "name": "Real Betis",
+            "logo": "https://media.api-sports.io/football/teams/543.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     },
     {
       "id": 563,
@@ -5885,7 +10935,33 @@
         "assists": 7,
         "yellow_cards": 6,
         "red_cards": 1
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 78,
+            "name": "Bundesliga",
+            "country": "Germany",
+            "season": 2024
+          },
+          "team": {
+            "id": 168,
+            "name": "Bayer Leverkusen",
+            "logo": "https://media.api-sports.io/football/teams/168.png"
+          },
+          "statistics": {
+            "appearances": 32,
+            "lineups": 31,
+            "minutes": 2642,
+            "position": "Defender",
+            "rating": "7.293750",
+            "goals": 2,
+            "assists": 7,
+            "yellow_cards": 6,
+            "red_cards": 1
+          }
+        }
+      ]
     },
     {
       "id": 59,
@@ -5918,7 +10994,57 @@
         "assists": 0,
         "yellow_cards": 5,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 135,
+            "name": "Serie A",
+            "country": "Italy",
+            "season": 2024
+          },
+          "team": {
+            "id": 489,
+            "name": "AC Milan",
+            "logo": "https://media.api-sports.io/football/teams/489.png"
+          },
+          "statistics": {
+            "appearances": 16,
+            "lineups": 13,
+            "minutes": 1105,
+            "position": "Forward",
+            "rating": "6.950000",
+            "goals": 5,
+            "assists": 0,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 530,
+            "name": "Atletico Madrid",
+            "logo": "https://media.api-sports.io/football/teams/530.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Forward",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 372,
@@ -5951,7 +11077,33 @@
         "assists": 1,
         "yellow_cards": 2,
         "red_cards": 0
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 541,
+            "name": "Real Madrid",
+            "logo": "https://media.api-sports.io/football/teams/541.png"
+          },
+          "statistics": {
+            "appearances": 12,
+            "lineups": 11,
+            "minutes": 940,
+            "position": "Defender",
+            "rating": "7.166666",
+            "goals": 1,
+            "assists": 1,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
     },
     {
       "id": 385,
@@ -5984,12 +11136,58 @@
         "assists": null,
         "yellow_cards": null,
         "red_cards": null
-      }
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "season": 2024
+          },
+          "team": {
+            "id": 536,
+            "name": "Sevilla",
+            "logo": "https://media.api-sports.io/football/teams/536.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
     }
   ],
   "limitations": [
-    "Quota-limited player/statistics import.",
+    "Quota-limited player/statistics import; at most three pages per league on the free plan.",
+    "One player record is kept per API-Football ID, with separate league_stats entries.",
     "Not a complete Transfermarkt database.",
     "Transfers, honours and full career histories are not imported."
+  ],
+  "league_errors": [
+    "league 135, page 2: HTTP 429: API request limit reached.",
+    "league 61, page 1: HTTP 429: API request limit reached.",
+    "league 2, page 1: HTTP 429: API request limit reached.",
+    "league 3, page 1: HTTP 429: API request limit reached.",
+    "league 848, page 1: HTTP 429: API request limit reached.",
+    "league 88, page 1: HTTP 429: API request limit reached.",
+    "league 94, page 1: HTTP 429: API request limit reached.",
+    "league 144, page 1: HTTP 429: API request limit reached.",
+    "league 203, page 1: HTTP 429: API request limit reached.",
+    "league 179, page 1: HTTP 429: API request limit reached.",
+    "league 71, page 1: HTTP 429: API request limit reached.",
+    "league 128, page 1: HTTP 429: API request limit reached.",
+    "league 253, page 1: HTTP 429: API request limit reached.",
+    "league 262, page 1: HTTP 429: API request limit reached.",
+    "league 307, page 1: HTTP 429: API request limit reached.",
+    "league 40, page 1: HTTP 429: API request limit reached.",
+    "league 45, page 1: HTTP 429: API request limit reached."
   ]
 }
