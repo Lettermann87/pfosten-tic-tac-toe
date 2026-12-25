@@ -1,15 +1,5995 @@
 {
   "source": "API-Football v3",
-  "season": 2026,
-  "updated_at": null,
-  "leagues_requested": [39, 140, 78, 135, 61],
-  "leagues_loaded": 0,
-  "requests_used": 0,
-  "players_count": 0,
-  "players": [],
+  "season": 2024,
+  "updated_at": "2026-12-25T19:32:45.984831+00:00",
+  "leagues_requested": [
+    "39",
+    "140",
+    "78",
+    "135",
+    "61"
+  ],
+  "leagues_loaded": 4,
+  "requests_used": 10,
+  "players_count": 181,
+  "players": [
+    {
+      "id": 253,
+      "name": "A. Areola",
+      "firstname": "Alphonse Francis",
+      "lastname": "Areola",
+      "age": 32,
+      "nationality": "France",
+      "height": "195",
+      "weight": "94",
+      "photo": "https://media.api-sports.io/football/players/253.png",
+      "team": {
+        "id": 48,
+        "name": "West Ham",
+        "logo": "https://media.api-sports.io/football/teams/48.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 26,
+        "lineups": 25,
+        "minutes": 2260,
+        "position": "Goalkeeper",
+        "rating": "6.907692",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 83,
+      "name": "A. Danjuma",
+      "firstname": "Arnaut",
+      "lastname": "Danjuma Adam Groeneveld",
+      "age": 28,
+      "nationality": "Netherlands",
+      "height": "178",
+      "weight": "74",
+      "photo": "https://media.api-sports.io/football/players/83.png",
+      "team": {
+        "id": 533,
+        "name": "Villarreal",
+        "logo": "https://media.api-sports.io/football/teams/533.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 3,
+        "lineups": 3,
+        "minutes": 203,
+        "position": "Attacker",
+        "rating": "6.792000",
+        "goals": 2,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 509,
+      "name": "A. Davies",
+      "firstname": "Alphonso Boyle",
+      "lastname": "Davies",
+      "age": 25,
+      "nationality": "Canada",
+      "height": "183",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/509.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 21,
+        "lineups": 18,
+        "minutes": 1561,
+        "position": "Defender",
+        "rating": "7.184210",
+        "goals": 1,
+        "assists": 2,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 56,
+      "name": "A. Griezmann",
+      "firstname": "Antoine",
+      "lastname": "Griezmann",
+      "age": 34,
+      "nationality": "France",
+      "height": "176",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/56.png",
+      "team": {
+        "id": 530,
+        "name": "Atletico Madrid",
+        "logo": "https://media.api-sports.io/football/teams/530.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 38,
+        "lineups": 29,
+        "minutes": 2478,
+        "position": "Attacker",
+        "rating": "7.192105",
+        "goals": 8,
+        "assists": 7,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 726,
+      "name": "A. Kramarić",
+      "firstname": "Andrej",
+      "lastname": "Kramarić",
+      "age": 34,
+      "nationality": "Croatia",
+      "height": "177",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/726.png",
+      "team": {
+        "id": 167,
+        "name": "1899 Hoffenheim",
+        "logo": "https://media.api-sports.io/football/teams/167.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 32,
+        "lineups": 32,
+        "minutes": 2782,
+        "position": "Attacker",
+        "rating": "7.168750",
+        "goals": 11,
+        "assists": 8,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 295,
+      "name": "A. Lallana",
+      "firstname": "Adam David",
+      "lastname": "Lallana",
+      "age": 37,
+      "nationality": "England",
+      "height": "172 cm",
+      "weight": "73 kg",
+      "photo": "https://media.api-sports.io/football/players/295.png",
+      "team": {
+        "id": 41,
+        "name": "Southampton",
+        "logo": "https://media.api-sports.io/football/teams/41.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 14,
+        "lineups": 5,
+        "minutes": 357,
+        "position": "Midfielder",
+        "rating": "6.630769",
+        "goals": 0,
+        "assists": 2,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 616,
+      "name": "A. Murić",
+      "firstname": "Arijanet",
+      "lastname": "Murić",
+      "age": 27,
+      "nationality": "Kosovo",
+      "height": "198",
+      "weight": "81",
+      "photo": "https://media.api-sports.io/football/players/616.png",
+      "team": {
+        "id": 57,
+        "name": "Ipswich",
+        "logo": "https://media.api-sports.io/football/teams/57.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 18,
+        "lineups": 18,
+        "minutes": 1620,
+        "position": "Goalkeeper",
+        "rating": "7.094444",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 399,
+      "name": "A. Nübel",
+      "firstname": "Alexander",
+      "lastname": "Nübel",
+      "age": 29,
+      "nationality": "Germany",
+      "height": "193",
+      "weight": "86",
+      "photo": "https://media.api-sports.io/football/players/399.png",
+      "team": {
+        "id": 172,
+        "name": "VfB Stuttgart",
+        "logo": "https://media.api-sports.io/football/teams/172.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 34,
+        "lineups": 34,
+        "minutes": 3060,
+        "position": "Goalkeeper",
+        "rating": "6.917647",
+        "goals": 0,
+        "assists": 1,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 526,
+      "name": "A. Onana",
+      "firstname": "André",
+      "lastname": "Onana Onana",
+      "age": 29,
+      "nationality": "Cameroon",
+      "height": "190",
+      "weight": "93",
+      "photo": "https://media.api-sports.io/football/players/526.png",
+      "team": {
+        "id": 33,
+        "name": "Manchester United",
+        "logo": "https://media.api-sports.io/football/teams/33.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 34,
+        "lineups": 34,
+        "minutes": 3060,
+        "position": "Goalkeeper",
+        "rating": "6.900000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 289,
+      "name": "A. Robertson",
+      "firstname": "Andrew Henry",
+      "lastname": "Robertson",
+      "age": 31,
+      "nationality": "Scotland",
+      "height": "178",
+      "weight": "64",
+      "photo": "https://media.api-sports.io/football/players/289.png",
+      "team": {
+        "id": 40,
+        "name": "Liverpool",
+        "logo": "https://media.api-sports.io/football/teams/40.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 38,
+        "lineups": 34,
+        "minutes": 2492,
+        "position": "Defender",
+        "rating": "6.836363",
+        "goals": null,
+        "assists": 1,
+        "yellow_cards": 3,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 161,
+      "name": "A. Whiteman",
+      "firstname": "Alfie Malik",
+      "lastname": "Whiteman",
+      "age": 27,
+      "nationality": "England",
+      "height": "189 cm",
+      "weight": "84 kg",
+      "photo": "https://media.api-sports.io/football/players/161.png",
+      "team": {
+        "id": 47,
+        "name": "Tottenham",
+        "logo": "https://media.api-sports.io/football/teams/47.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Goalkeeper",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 20,
+      "name": "A. Witsel",
+      "firstname": "Axel Laurent Angel",
+      "lastname": "Lambert Witsel",
+      "age": 37,
+      "nationality": "Belgium",
+      "height": "186",
+      "weight": "81",
+      "photo": "https://media.api-sports.io/football/players/20.png",
+      "team": {
+        "id": 547,
+        "name": "Girona",
+        "logo": "https://media.api-sports.io/football/teams/547.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 38,
+        "lineups": 23,
+        "minutes": 858,
+        "position": "Midfielder",
+        "rating": "7.038461",
+        "goals": null,
+        "assists": 1,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 155,
+      "name": "Abel Ruiz",
+      "firstname": "Abel",
+      "lastname": "Ruiz Ortega",
+      "age": 26,
+      "nationality": "Spain",
+      "height": "182",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/155.png",
+      "team": {
+        "id": 547,
+        "name": "Girona",
+        "logo": "https://media.api-sports.io/football/teams/547.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 23,
+        "lineups": 20,
+        "minutes": 1357,
+        "position": "Forward",
+        "rating": "6.600000",
+        "goals": 4,
+        "assists": 0,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 288,
+      "name": "Alberto Moreno",
+      "firstname": "Alberto",
+      "lastname": "Moreno Pérez",
+      "age": 33,
+      "nationality": "Spain",
+      "height": "171",
+      "weight": "65",
+      "photo": "https://media.api-sports.io/football/players/288.png",
+      "team": {
+        "id": 533,
+        "name": "Villarreal",
+        "logo": "https://media.api-sports.io/football/teams/533.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Defender",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 280,
+      "name": "Alisson Becker",
+      "firstname": "Alisson Ramsés",
+      "lastname": "Becker",
+      "age": 33,
+      "nationality": "Brazil",
+      "height": "193",
+      "weight": "91",
+      "photo": "https://media.api-sports.io/football/players/280.png",
+      "team": {
+        "id": 40,
+        "name": "Liverpool",
+        "logo": "https://media.api-sports.io/football/teams/40.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 28,
+        "lineups": 28,
+        "minutes": 2509,
+        "position": "Goalkeeper",
+        "rating": "7.110714",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 150,
+      "name": "Arthur",
+      "firstname": "Arthur Henrique",
+      "lastname": "Ramos de Oliveira Melo",
+      "age": 29,
+      "nationality": "Brazil",
+      "height": "171",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/150.png",
+      "team": {
+        "id": 496,
+        "name": "Juventus",
+        "logo": "https://media.api-sports.io/football/teams/496.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Midfielder",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 95,
+      "name": "B. Badiashile",
+      "firstname": "Benoît Ntambue",
+      "lastname": "Badiashile Mukinayi Baya",
+      "age": 24,
+      "nationality": "France",
+      "height": "194",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/95.png",
+      "team": {
+        "id": 49,
+        "name": "Chelsea",
+        "logo": "https://media.api-sports.io/football/teams/49.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 22,
+        "lineups": 13,
+        "minutes": 333,
+        "position": "Defender",
+        "rating": "6.920000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 164,
+      "name": "B. Davies",
+      "firstname": "Benjamin Thomas",
+      "lastname": "Davies",
+      "age": 32,
+      "nationality": "Wales",
+      "height": "181",
+      "weight": "77",
+      "photo": "https://media.api-sports.io/football/players/164.png",
+      "team": {
+        "id": 47,
+        "name": "Tottenham",
+        "logo": "https://media.api-sports.io/football/teams/47.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 24,
+        "lineups": 18,
+        "minutes": 1330,
+        "position": "Defender",
+        "rating": "6.870588",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 5,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 98,
+      "name": "B. Henrichs",
+      "firstname": "Benjamin Paa Kwesi",
+      "lastname": "Henrichs",
+      "age": 28,
+      "nationality": "Germany",
+      "height": "183",
+      "weight": "79",
+      "photo": "https://media.api-sports.io/football/players/98.png",
+      "team": {
+        "id": 173,
+        "name": "RB Leipzig",
+        "logo": "https://media.api-sports.io/football/teams/173.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 15,
+        "lineups": 10,
+        "minutes": 934,
+        "position": "Defender",
+        "rating": "6.933333",
+        "goals": 0,
+        "assists": 2,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 671,
+      "name": "B. Traoré",
+      "firstname": "Bertrand Isidore",
+      "lastname": "Traoré",
+      "age": 30,
+      "nationality": "Burkina Faso",
+      "height": "181",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/671.png",
+      "team": {
+        "id": 533,
+        "name": "Villarreal",
+        "logo": "https://media.api-sports.io/football/teams/533.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Forward",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 55,
+      "name": "Borja Garcés",
+      "firstname": "Borja",
+      "lastname": "Garcés Moreno",
+      "age": 26,
+      "nationality": "Spain",
+      "height": "183 cm",
+      "weight": "71 kg",
+      "photo": "https://media.api-sports.io/football/players/55.png",
+      "team": {
+        "id": 530,
+        "name": "Atletico Madrid",
+        "logo": "https://media.api-sports.io/football/teams/530.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Attacker",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 715,
+      "name": "C. Baumgartner",
+      "firstname": "Christoph",
+      "lastname": "Baumgartner",
+      "age": 26,
+      "nationality": "Austria",
+      "height": "180",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/715.png",
+      "team": {
+        "id": 173,
+        "name": "RB Leipzig",
+        "logo": "https://media.api-sports.io/football/teams/173.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 32,
+        "lineups": 23,
+        "minutes": 1623,
+        "position": "Midfielder",
+        "rating": "6.780645",
+        "goals": 2,
+        "assists": 1,
+        "yellow_cards": 5,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 614,
+      "name": "C. Bravo",
+      "firstname": "Claudio Andrés",
+      "lastname": "Bravo Muñoz",
+      "age": 42,
+      "nationality": "Chile",
+      "height": "184",
+      "weight": "84",
+      "photo": "https://media.api-sports.io/football/players/614.png",
+      "team": {
+        "id": 543,
+        "name": "Real Betis",
+        "logo": "https://media.api-sports.io/football/teams/543.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Goalkeeper",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 174,
+      "name": "C. Eriksen",
+      "firstname": "Christian",
+      "lastname": "Dannemann Eriksen",
+      "age": 33,
+      "nationality": "Denmark",
+      "height": "182",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/174.png",
+      "team": {
+        "id": 33,
+        "name": "Manchester United",
+        "logo": "https://media.api-sports.io/football/teams/33.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 35,
+        "lineups": 22,
+        "minutes": 1092,
+        "position": "Midfielder",
+        "rating": "6.936363",
+        "goals": 1,
+        "assists": 2,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 247,
+      "name": "C. Gakpo",
+      "firstname": "Cody Mathès",
+      "lastname": "Gakpo",
+      "age": 26,
+      "nationality": "Netherlands",
+      "height": "193",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/247.png",
+      "team": {
+        "id": 40,
+        "name": "Liverpool",
+        "logo": "https://media.api-sports.io/football/teams/40.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 35,
+        "lineups": 28,
+        "minutes": 1945,
+        "position": "Attacker",
+        "rating": "7.220000",
+        "goals": 10,
+        "assists": 4,
+        "yellow_cards": 5,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 293,
+      "name": "C. Jones",
+      "firstname": "Curtis Julian",
+      "lastname": "Jones",
+      "age": 24,
+      "nationality": "England",
+      "height": "185",
+      "weight": "78",
+      "photo": "https://media.api-sports.io/football/players/293.png",
+      "team": {
+        "id": 40,
+        "name": "Liverpool",
+        "logo": "https://media.api-sports.io/football/teams/40.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 34,
+        "lineups": 28,
+        "minutes": 1735,
+        "position": "Midfielder",
+        "rating": "6.878125",
+        "goals": 3,
+        "assists": 3,
+        "yellow_cards": 3,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 281,
+      "name": "C. Kelleher",
+      "firstname": "Caoimhín Odhrán",
+      "lastname": "Kelleher",
+      "age": 27,
+      "nationality": "Republic of Ireland",
+      "height": "188",
+      "weight": "74",
+      "photo": "https://media.api-sports.io/football/players/281.png",
+      "team": {
+        "id": 40,
+        "name": "Liverpool",
+        "logo": "https://media.api-sports.io/football/teams/40.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 10,
+        "lineups": 10,
+        "minutes": 900,
+        "position": "Goalkeeper",
+        "rating": "6.880000",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 133,
+      "name": "C. Lenglet",
+      "firstname": "Clément Nicolas Laurent",
+      "lastname": "Lenglet",
+      "age": 31,
+      "nationality": "France",
+      "height": "186",
+      "weight": "81",
+      "photo": "https://media.api-sports.io/football/players/133.png",
+      "team": {
+        "id": 529,
+        "name": "Barcelona",
+        "logo": "https://media.api-sports.io/football/teams/529.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Defender",
+        "rating": "7.100000",
+        "goals": 0,
+        "assists": 1,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 85,
+      "name": "C. Ngonge",
+      "firstname": "Cyril",
+      "lastname": "Ngonge",
+      "age": 25,
+      "nationality": "Belgium",
+      "height": "179",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/85.png",
+      "team": {
+        "id": 492,
+        "name": "Napoli",
+        "logo": "https://media.api-sports.io/football/teams/492.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 38,
+        "lineups": 20,
+        "minutes": 238,
+        "position": "Attacker",
+        "rating": "6.556250",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 269,
+      "name": "C. Nkunku",
+      "firstname": "Christopher Alan",
+      "lastname": "Nkunku",
+      "age": 28,
+      "nationality": "France",
+      "height": "178",
+      "weight": "68",
+      "photo": "https://media.api-sports.io/football/players/269.png",
+      "team": {
+        "id": 49,
+        "name": "Chelsea",
+        "logo": "https://media.api-sports.io/football/teams/49.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 27,
+        "lineups": 9,
+        "minutes": 912,
+        "position": "Attacker",
+        "rating": "6.825925",
+        "goals": 3,
+        "assists": 2,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 17,
+      "name": "C. Pulišić",
+      "firstname": "Christian Mate",
+      "lastname": "Pulišić",
+      "age": 27,
+      "nationality": "USA",
+      "height": "177",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/17.png",
+      "team": {
+        "id": 489,
+        "name": "AC Milan",
+        "logo": "https://media.api-sports.io/football/teams/489.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 34,
+        "lineups": 31,
+        "minutes": 2489,
+        "position": "Midfielder",
+        "rating": "7.244117",
+        "goals": 11,
+        "assists": 9,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 143,
+      "name": "Carles Aleñá",
+      "firstname": "Carles",
+      "lastname": "Aleña Castillo",
+      "age": 27,
+      "nationality": "Spain",
+      "height": "180",
+      "weight": "70",
+      "photo": "https://media.api-sports.io/football/players/143.png",
+      "team": {
+        "id": 542,
+        "name": "Alaves",
+        "logo": "https://media.api-sports.io/football/teams/542.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 14,
+        "lineups": 13,
+        "minutes": 1096,
+        "position": "Midfielder",
+        "rating": "7.157142",
+        "goals": 0,
+        "assists": 2,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 104,
+      "name": "Carlos Vinícius",
+      "firstname": "Carlos Vinícius",
+      "lastname": "Alves Morais",
+      "age": 31,
+      "nationality": "Brazil",
+      "height": "190",
+      "weight": "86",
+      "photo": "https://media.api-sports.io/football/players/104.png",
+      "team": {
+        "id": 36,
+        "name": "Fulham",
+        "logo": "https://media.api-sports.io/football/teams/36.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 3,
+        "lineups": 1,
+        "minutes": 33,
+        "position": "Forward",
+        "rating": "6.600000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 190,
+      "name": "Cédric Soares",
+      "firstname": "Cédric Ricardo",
+      "lastname": "Alves Soares",
+      "age": 34,
+      "nationality": "Portugal",
+      "height": "172",
+      "weight": "67",
+      "photo": "https://media.api-sports.io/football/players/190.png",
+      "team": {
+        "id": 42,
+        "name": "Arsenal",
+        "logo": "https://media.api-sports.io/football/teams/42.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Defender",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 505,
+      "name": "D. Alaba",
+      "firstname": "David",
+      "lastname": "Olatukunbo Alaba",
+      "age": 33,
+      "nationality": "Austria",
+      "height": "180",
+      "weight": "78",
+      "photo": "https://media.api-sports.io/football/players/505.png",
+      "team": {
+        "id": 541,
+        "name": "Real Madrid",
+        "logo": "https://media.api-sports.io/football/teams/541.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 12,
+        "lineups": 8,
+        "minutes": 316,
+        "position": "Defender",
+        "rating": "6.714285",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 172,
+      "name": "D. Alli",
+      "firstname": "Bamidele Jermaine",
+      "lastname": "Alli",
+      "age": 29,
+      "nationality": "England",
+      "height": "188",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/172.png",
+      "team": {
+        "id": 895,
+        "name": "Como",
+        "logo": "https://media.api-sports.io/football/teams/895.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 10,
+        "lineups": 5,
+        "minutes": 10,
+        "position": "Midfielder",
+        "rating": "5.700000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 531,
+      "name": "D. Blind",
+      "firstname": "Daley",
+      "lastname": "Blind",
+      "age": 35,
+      "nationality": "Netherlands",
+      "height": "180",
+      "weight": "72",
+      "photo": "https://media.api-sports.io/football/players/531.png",
+      "team": {
+        "id": 547,
+        "name": "Girona",
+        "logo": "https://media.api-sports.io/football/teams/547.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 35,
+        "lineups": 34,
+        "minutes": 2779,
+        "position": "Defender",
+        "rating": "7.005882",
+        "goals": null,
+        "assists": 2,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 193,
+      "name": "D. D&apos;Ambrosio",
+      "firstname": "Danilo",
+      "lastname": "D'Ambrosio",
+      "age": 37,
+      "nationality": "Italy",
+      "height": "180 cm",
+      "weight": "75 kg",
+      "photo": "https://media.api-sports.io/football/players/193.png",
+      "team": {
+        "id": 1579,
+        "name": "Monza",
+        "logo": "https://media.api-sports.io/football/teams/1579.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 20,
+        "lineups": 12,
+        "minutes": 1094,
+        "position": "Defender",
+        "rating": "6.642105",
+        "goals": 0,
+        "assists": 1,
+        "yellow_cards": 2,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 539,
+      "name": "D. de Wit",
+      "firstname": "Dani",
+      "lastname": "de Wit",
+      "age": 27,
+      "nationality": "Netherlands",
+      "height": "184",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/539.png",
+      "team": {
+        "id": 176,
+        "name": "VfL Bochum",
+        "logo": "https://media.api-sports.io/football/teams/176.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 33,
+        "lineups": 22,
+        "minutes": 1167,
+        "position": "Midfielder",
+        "rating": "6.636000",
+        "goals": 2,
+        "assists": 1,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 718,
+      "name": "D. Geiger",
+      "firstname": "Dennis",
+      "lastname": "Geiger",
+      "age": 27,
+      "nationality": "Germany",
+      "height": "173",
+      "weight": "67",
+      "photo": "https://media.api-sports.io/football/players/718.png",
+      "team": {
+        "id": 167,
+        "name": "1899 Hoffenheim",
+        "logo": "https://media.api-sports.io/football/teams/167.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 25,
+        "lineups": 15,
+        "minutes": 744,
+        "position": "Midfielder",
+        "rating": "6.642105",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 979,
+      "name": "D. Kohr",
+      "firstname": "Dominik",
+      "lastname": "Kohr",
+      "age": 31,
+      "nationality": "Germany",
+      "height": "183",
+      "weight": "77",
+      "photo": "https://media.api-sports.io/football/players/979.png",
+      "team": {
+        "id": 164,
+        "name": "FSV Mainz 05",
+        "logo": "https://media.api-sports.io/football/teams/164.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 28,
+        "lineups": 28,
+        "minutes": 2306,
+        "position": "Midfielder",
+        "rating": "7.053571",
+        "goals": 2,
+        "assists": 0,
+        "yellow_cards": 11,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 249,
+      "name": "D. Malen",
+      "firstname": "Donyell",
+      "lastname": "Malen",
+      "age": 26,
+      "nationality": "Netherlands",
+      "height": "176",
+      "weight": "68",
+      "photo": "https://media.api-sports.io/football/players/249.png",
+      "team": {
+        "id": 165,
+        "name": "Borussia Dortmund",
+        "logo": "https://media.api-sports.io/football/teams/165.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 16,
+        "lineups": 11,
+        "minutes": 610,
+        "position": "Attacker",
+        "rating": "6.678571",
+        "goals": 3,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 305,
+      "name": "D. Origi",
+      "firstname": "Divock",
+      "lastname": "Okoth Origi",
+      "age": 30,
+      "nationality": "Belgium",
+      "height": "185 cm",
+      "weight": "75 kg",
+      "photo": "https://media.api-sports.io/football/players/305.png",
+      "team": {
+        "id": 65,
+        "name": "Nottingham Forest",
+        "logo": "https://media.api-sports.io/football/teams/65.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Attacker",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 189,
+      "name": "D. Padelli",
+      "firstname": "Daniele",
+      "lastname": "Padelli",
+      "age": 40,
+      "nationality": "Italy",
+      "height": "191",
+      "weight": "82",
+      "photo": "https://media.api-sports.io/football/players/189.png",
+      "team": {
+        "id": 494,
+        "name": "Udinese",
+        "logo": "https://media.api-sports.io/football/teams/494.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 1,
+        "lineups": 1,
+        "minutes": 90,
+        "position": "Goalkeeper",
+        "rating": "7.200000",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 536,
+      "name": "D. Sinkgraven",
+      "firstname": "Daley",
+      "lastname": "Sinkgraven",
+      "age": 30,
+      "nationality": "Netherlands",
+      "height": "179",
+      "weight": "67",
+      "photo": "https://media.api-sports.io/football/players/536.png",
+      "team": {
+        "id": 534,
+        "name": "Las Palmas",
+        "logo": "https://media.api-sports.io/football/teams/534.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 5,
+        "lineups": 4,
+        "minutes": 90,
+        "position": "Defender",
+        "rating": "6.800000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 547,
+      "name": "D. van de Beek",
+      "firstname": "Donny",
+      "lastname": "van de Beek",
+      "age": 28,
+      "nationality": "Netherlands",
+      "height": "184",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/547.png",
+      "team": {
+        "id": 547,
+        "name": "Girona",
+        "logo": "https://media.api-sports.io/football/teams/547.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 32,
+        "lineups": 24,
+        "minutes": 1438,
+        "position": "Midfielder",
+        "rating": "6.828000",
+        "goals": 2,
+        "assists": 2,
+        "yellow_cards": 5,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 13,
+      "name": "D. Zagadou",
+      "firstname": "Dan-Axel",
+      "lastname": "Zagadou",
+      "age": 26,
+      "nationality": "France",
+      "height": "196",
+      "weight": "90",
+      "photo": "https://media.api-sports.io/football/players/13.png",
+      "team": {
+        "id": 172,
+        "name": "VfB Stuttgart",
+        "logo": "https://media.api-sports.io/football/teams/172.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 3,
+        "lineups": 2,
+        "minutes": 31,
+        "position": "Defender",
+        "rating": "6.300000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 733,
+      "name": "Dani Carvajal",
+      "firstname": "Daniel",
+      "lastname": "Carvajal Ramos",
+      "age": 33,
+      "nationality": "Spain",
+      "height": "173",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/733.png",
+      "team": {
+        "id": 541,
+        "name": "Real Madrid",
+        "logo": "https://media.api-sports.io/football/teams/541.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 8,
+        "lineups": 7,
+        "minutes": 611,
+        "position": "Defender",
+        "rating": "7.250000",
+        "goals": 1,
+        "assists": 0,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 376,
+      "name": "Diogo Leite",
+      "firstname": "Diogo Filipe",
+      "lastname": "Monteiro Pinto Leite",
+      "age": 27,
+      "nationality": "Portugal",
+      "height": "188",
+      "weight": "70",
+      "photo": "https://media.api-sports.io/football/players/376.png",
+      "team": {
+        "id": 182,
+        "name": "Union Berlin",
+        "logo": "https://media.api-sports.io/football/teams/182.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 30,
+        "lineups": 29,
+        "minutes": 2548,
+        "position": "Defender",
+        "rating": "7.213333",
+        "goals": 1,
+        "assists": 2,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 864,
+      "name": "E. Can",
+      "firstname": "Emre",
+      "lastname": "Can",
+      "age": 31,
+      "nationality": "Germany",
+      "height": "186",
+      "weight": "86",
+      "photo": "https://media.api-sports.io/football/players/864.png",
+      "team": {
+        "id": 165,
+        "name": "Borussia Dortmund",
+        "logo": "https://media.api-sports.io/football/teams/165.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 31,
+        "lineups": 23,
+        "minutes": 2101,
+        "position": "Midfielder",
+        "rating": "6.925806",
+        "goals": 3,
+        "assists": 0,
+        "yellow_cards": 4,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 80,
+      "name": "E. Dennis",
+      "firstname": "Emmanuel Bonaventure",
+      "lastname": "Dennis",
+      "age": 28,
+      "nationality": "Nigeria",
+      "height": "175",
+      "weight": "67",
+      "photo": "https://media.api-sports.io/football/players/80.png",
+      "team": {
+        "id": 65,
+        "name": "Nottingham Forest",
+        "logo": "https://media.api-sports.io/football/teams/65.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Forward",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 175,
+      "name": "E. Dier",
+      "firstname": "Eric Jeremy Edgar",
+      "lastname": "Dier",
+      "age": 32,
+      "nationality": "England",
+      "height": "188",
+      "weight": "83",
+      "photo": "https://media.api-sports.io/football/players/175.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 21,
+        "lineups": 19,
+        "minutes": 1468,
+        "position": "Defender",
+        "rating": "7.114285",
+        "goals": 2,
+        "assists": 1,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 176,
+      "name": "E. Lamela",
+      "firstname": "Erik Manuel",
+      "lastname": "Lamela Cordero",
+      "age": 33,
+      "nationality": "Argentina",
+      "height": "181",
+      "weight": "79",
+      "photo": "https://media.api-sports.io/football/players/176.png",
+      "team": {
+        "id": 536,
+        "name": "Sevilla",
+        "logo": "https://media.api-sports.io/football/teams/536.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Midfielder",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 3,
+      "name": "E. Oelschlägel",
+      "firstname": "Eric Dirk",
+      "lastname": "Oelschlägel",
+      "age": 30,
+      "nationality": "Germany",
+      "height": "193",
+      "weight": "85",
+      "photo": "https://media.api-sports.io/football/players/3.png",
+      "team": {
+        "id": 186,
+        "name": "FC St. Pauli",
+        "logo": "https://media.api-sports.io/football/teams/186.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Goalkeeper",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 619,
+      "name": "Eric García",
+      "firstname": "Eric",
+      "lastname": "García Martret",
+      "age": 24,
+      "nationality": "Spain",
+      "height": "180",
+      "weight": "77",
+      "photo": "https://media.api-sports.io/football/players/619.png",
+      "team": {
+        "id": 547,
+        "name": "Girona",
+        "logo": "https://media.api-sports.io/football/teams/547.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Defender",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 105,
+      "name": "F. Ballo-Touré",
+      "firstname": "Fodé",
+      "lastname": "Ballo-Touré",
+      "age": 28,
+      "nationality": "Senegal",
+      "height": "182",
+      "weight": "70",
+      "photo": "https://media.api-sports.io/football/players/105.png",
+      "team": {
+        "id": 489,
+        "name": "AC Milan",
+        "logo": "https://media.api-sports.io/football/teams/489.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Defender",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 570,
+      "name": "F. Cervi",
+      "firstname": "Franco Emanuel",
+      "lastname": "Cervi",
+      "age": 32,
+      "nationality": "Argentina",
+      "height": "166",
+      "weight": "67",
+      "photo": "https://media.api-sports.io/football/players/570.png",
+      "team": {
+        "id": 538,
+        "name": "Celta Vigo",
+        "logo": "https://media.api-sports.io/football/teams/538.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 7,
+        "lineups": 5,
+        "minutes": 278,
+        "position": "Forward",
+        "rating": "6.585714",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 538,
+      "name": "F. de Jong",
+      "firstname": "Frenkie",
+      "lastname": "de Jong",
+      "age": 28,
+      "nationality": "Netherlands",
+      "height": "182",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/538.png",
+      "team": {
+        "id": 529,
+        "name": "Barcelona",
+        "logo": "https://media.api-sports.io/football/teams/529.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 28,
+        "lineups": 18,
+        "minutes": 1105,
+        "position": "Midfielder",
+        "rating": "6.996000",
+        "goals": 2,
+        "assists": 2,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 719,
+      "name": "F. Grillitsch",
+      "firstname": "Florian",
+      "lastname": "Grillitsch",
+      "age": 31,
+      "nationality": "Austria",
+      "height": "187",
+      "weight": "77",
+      "photo": "https://media.api-sports.io/football/players/719.png",
+      "team": {
+        "id": 167,
+        "name": "1899 Hoffenheim",
+        "logo": "https://media.api-sports.io/football/teams/167.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 8,
+        "lineups": 8,
+        "minutes": 604,
+        "position": "Midfielder",
+        "rating": "6.925000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 653,
+      "name": "F. Mendy",
+      "firstname": "Ferland Sinna",
+      "lastname": "Mendy",
+      "age": 30,
+      "nationality": "France",
+      "height": "180",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/653.png",
+      "team": {
+        "id": 541,
+        "name": "Real Madrid",
+        "logo": "https://media.api-sports.io/football/teams/541.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 25,
+        "lineups": 18,
+        "minutes": 1009,
+        "position": "Defender",
+        "rating": "6.807142",
+        "goals": null,
+        "assists": 1,
+        "yellow_cards": 1,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 637,
+      "name": "F. Nmecha",
+      "firstname": "Felix Kalu",
+      "lastname": "Nmecha",
+      "age": 25,
+      "nationality": "Germany",
+      "height": "190",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/637.png",
+      "team": {
+        "id": 165,
+        "name": "Borussia Dortmund",
+        "logo": "https://media.api-sports.io/football/teams/165.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 26,
+        "lineups": 23,
+        "minutes": 1512,
+        "position": "Midfielder",
+        "rating": "7.061538",
+        "goals": 4,
+        "assists": 1,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 371,
+      "name": "Felipe",
+      "firstname": "Felipe Augusto",
+      "lastname": "de Almeida Monteiro",
+      "age": 35,
+      "nationality": "Brazil",
+      "height": "190 cm",
+      "weight": "83 kg",
+      "photo": "https://media.api-sports.io/football/players/371.png",
+      "team": {
+        "id": 65,
+        "name": "Nottingham Forest",
+        "logo": "https://media.api-sports.io/football/teams/65.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Defender",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 200,
+      "name": "G. Zappa",
+      "firstname": "Gabriele",
+      "lastname": "Zappa",
+      "age": 26,
+      "nationality": "Italy",
+      "height": "180",
+      "weight": "78",
+      "photo": "https://media.api-sports.io/football/players/200.png",
+      "team": {
+        "id": 490,
+        "name": "Cagliari",
+        "logo": "https://media.api-sports.io/football/teams/490.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 37,
+        "lineups": 35,
+        "minutes": 3062,
+        "position": "Defender",
+        "rating": "6.775000",
+        "goals": 2,
+        "assists": 0,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 184,
+      "name": "H. Kane",
+      "firstname": "Harry Edward",
+      "lastname": "Kane",
+      "age": 32,
+      "nationality": "England",
+      "height": "188",
+      "weight": "86",
+      "photo": "https://media.api-sports.io/football/players/184.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 31,
+        "lineups": 29,
+        "minutes": 2389,
+        "position": "Attacker",
+        "rating": "7.696774",
+        "goals": 26,
+        "assists": 8,
+        "yellow_cards": 5,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 182,
+      "name": "H. Winks",
+      "firstname": "Harry Billy",
+      "lastname": "Winks",
+      "age": 29,
+      "nationality": "England",
+      "height": "178",
+      "weight": "65",
+      "photo": "https://media.api-sports.io/football/players/182.png",
+      "team": {
+        "id": 46,
+        "name": "Leicester",
+        "logo": "https://media.api-sports.io/football/teams/46.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 22,
+        "lineups": 17,
+        "minutes": 1539,
+        "position": "Midfielder",
+        "rating": "6.822727",
+        "goals": 0,
+        "assists": 2,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 683,
+      "name": "I. Ordets",
+      "firstname": "Ivan",
+      "lastname": "Ordets",
+      "age": 33,
+      "nationality": "Ukraine",
+      "height": "194 cm",
+      "weight": "88 kg",
+      "photo": "https://media.api-sports.io/football/players/683.png",
+      "team": {
+        "id": 176,
+        "name": "VfL Bochum",
+        "logo": "https://media.api-sports.io/football/teams/176.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 22,
+        "lineups": 21,
+        "minutes": 1862,
+        "position": "Defender",
+        "rating": "7.042857",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 6,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 126,
+      "name": "Iñaki Peña",
+      "firstname": "Ignacio",
+      "lastname": "Peña Sotorres",
+      "age": 26,
+      "nationality": "Spain",
+      "height": "184",
+      "weight": "78",
+      "photo": "https://media.api-sports.io/football/players/126.png",
+      "team": {
+        "id": 529,
+        "name": "Barcelona",
+        "logo": "https://media.api-sports.io/football/teams/529.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 16,
+        "lineups": 16,
+        "minutes": 1395,
+        "position": "Goalkeeper",
+        "rating": "7.050000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 633,
+      "name": "İ. Gündoğan",
+      "firstname": "İlkay",
+      "lastname": "Gündoğan",
+      "age": 35,
+      "nationality": "Germany",
+      "height": "180",
+      "weight": "80",
+      "photo": "https://media.api-sports.io/football/players/633.png",
+      "team": {
+        "id": 529,
+        "name": "Barcelona",
+        "logo": "https://media.api-sports.io/football/teams/529.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Midfielder",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 984,
+      "name": "J. Brandt",
+      "firstname": "Julian",
+      "lastname": "Brandt",
+      "age": 29,
+      "nationality": "Germany",
+      "height": "185",
+      "weight": "83",
+      "photo": "https://media.api-sports.io/football/players/984.png",
+      "team": {
+        "id": 165,
+        "name": "Borussia Dortmund",
+        "logo": "https://media.api-sports.io/football/teams/165.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 30,
+        "lineups": 29,
+        "minutes": 2318,
+        "position": "Midfielder",
+        "rating": "7.110344",
+        "goals": 5,
+        "assists": 10,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 22,
+      "name": "J. Bruun Larsen",
+      "firstname": "Jacob",
+      "lastname": "Bruun Larsen",
+      "age": 27,
+      "nationality": "Denmark",
+      "height": "183",
+      "weight": "77",
+      "photo": "https://media.api-sports.io/football/players/22.png",
+      "team": {
+        "id": 172,
+        "name": "VfB Stuttgart",
+        "logo": "https://media.api-sports.io/football/teams/172.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 15,
+        "lineups": 3,
+        "minutes": 406,
+        "position": "Attacker",
+        "rating": "6.766666",
+        "goals": 1,
+        "assists": 2,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 124,
+      "name": "J. Cillessen",
+      "firstname": "Jasper",
+      "lastname": "Cillessen",
+      "age": 36,
+      "nationality": "Netherlands",
+      "height": "185",
+      "weight": "83",
+      "photo": "https://media.api-sports.io/football/players/124.png",
+      "team": {
+        "id": 534,
+        "name": "Las Palmas",
+        "logo": "https://media.api-sports.io/football/teams/534.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 27,
+        "lineups": 27,
+        "minutes": 2337,
+        "position": "Goalkeeper",
+        "rating": "7.059259",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 166,
+      "name": "J. Foyth",
+      "firstname": "Juan Marcos",
+      "lastname": "Foyth",
+      "age": 27,
+      "nationality": "Argentina",
+      "height": "187",
+      "weight": "83",
+      "photo": "https://media.api-sports.io/football/players/166.png",
+      "team": {
+        "id": 533,
+        "name": "Villarreal",
+        "logo": "https://media.api-sports.io/football/teams/533.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 19,
+        "lineups": 17,
+        "minutes": 1517,
+        "position": "Defender",
+        "rating": "7.194736",
+        "goals": 1,
+        "assists": 0,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 31,
+      "name": "J. Giménez",
+      "firstname": "José María",
+      "lastname": "Giménez de Vargas",
+      "age": 30,
+      "nationality": "Uruguay",
+      "height": "186",
+      "weight": "77",
+      "photo": "https://media.api-sports.io/football/players/31.png",
+      "team": {
+        "id": 530,
+        "name": "Atletico Madrid",
+        "logo": "https://media.api-sports.io/football/teams/530.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 35,
+        "lineups": 26,
+        "minutes": 1994,
+        "position": "Defender",
+        "rating": "6.970370",
+        "goals": null,
+        "assists": 1,
+        "yellow_cards": 5,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 284,
+      "name": "J. Gomez",
+      "firstname": "Joseph Dave",
+      "lastname": "Gomez",
+      "age": 28,
+      "nationality": "England",
+      "height": "188",
+      "weight": "80",
+      "photo": "https://media.api-sports.io/football/players/284.png",
+      "team": {
+        "id": 40,
+        "name": "Liverpool",
+        "logo": "https://media.api-sports.io/football/teams/40.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 9,
+        "lineups": 6,
+        "minutes": 518,
+        "position": "Defender",
+        "rating": "6.900000",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 502,
+      "name": "J. Kimmich",
+      "firstname": "Joshua Walter",
+      "lastname": "Kimmich",
+      "age": 30,
+      "nationality": "Germany",
+      "height": "177",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/502.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 33,
+        "lineups": 32,
+        "minutes": 2847,
+        "position": "Midfielder",
+        "rating": "7.933333",
+        "goals": 3,
+        "assists": 7,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 286,
+      "name": "J. Matip",
+      "firstname": "Job Joël André",
+      "lastname": "Matip",
+      "age": 33,
+      "nationality": "Cameroon",
+      "height": "195 cm",
+      "weight": "90 kg",
+      "photo": "https://media.api-sports.io/football/players/286.png",
+      "team": {
+        "id": 40,
+        "name": "Liverpool",
+        "logo": "https://media.api-sports.io/football/teams/40.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Defender",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 296,
+      "name": "J. Milner",
+      "firstname": "James Philip",
+      "lastname": "Milner",
+      "age": 39,
+      "nationality": "England",
+      "height": "175",
+      "weight": "70",
+      "photo": "https://media.api-sports.io/football/players/296.png",
+      "team": {
+        "id": 51,
+        "name": "Brighton",
+        "logo": "https://media.api-sports.io/football/teams/51.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 4,
+        "lineups": 4,
+        "minutes": 173,
+        "position": "Midfielder",
+        "rating": "6.933333",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 29,
+      "name": "J. Oblak",
+      "firstname": "Jan",
+      "lastname": "Oblak",
+      "age": 33,
+      "nationality": "Slovenia",
+      "height": "188",
+      "weight": "87",
+      "photo": "https://media.api-sports.io/football/players/29.png",
+      "team": {
+        "id": 530,
+        "name": "Atletico Madrid",
+        "logo": "https://media.api-sports.io/football/teams/530.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 36,
+        "lineups": 36,
+        "minutes": 3240,
+        "position": "Goalkeeper",
+        "rating": "7.061111",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 1083,
+      "name": "J. Onguéné",
+      "firstname": "Jérôme Junior",
+      "lastname": "Onguéné",
+      "age": 28,
+      "nationality": "Cameroon",
+      "height": "186 cm",
+      "weight": "78 kg",
+      "photo": "https://media.api-sports.io/football/players/1083.png",
+      "team": {
+        "id": 169,
+        "name": "Eintracht Frankfurt",
+        "logo": "https://media.api-sports.io/football/teams/169.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Defender",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 517,
+      "name": "J. Rodríguez",
+      "firstname": "James David",
+      "lastname": "Rodríguez Rubio",
+      "age": 34,
+      "nationality": "Colombia",
+      "height": "180",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/517.png",
+      "team": {
+        "id": 728,
+        "name": "Rayo Vallecano",
+        "logo": "https://media.api-sports.io/football/teams/728.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 6,
+        "lineups": 3,
+        "minutes": 143,
+        "position": "Midfielder",
+        "rating": "6.816666",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 18,
+      "name": "J. Sancho",
+      "firstname": "Jadon Malik",
+      "lastname": "Sancho",
+      "age": 25,
+      "nationality": "England",
+      "height": "180",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/18.png",
+      "team": {
+        "id": 49,
+        "name": "Chelsea",
+        "logo": "https://media.api-sports.io/football/teams/49.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 31,
+        "lineups": 19,
+        "minutes": 1764,
+        "position": "Attacker",
+        "rating": "6.964516",
+        "goals": 3,
+        "assists": 4,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 972,
+      "name": "J. Tah",
+      "firstname": "Jonathan",
+      "lastname": "Glao Tah",
+      "age": 29,
+      "nationality": "Germany",
+      "height": "195",
+      "weight": "94",
+      "photo": "https://media.api-sports.io/football/players/972.png",
+      "team": {
+        "id": 168,
+        "name": "Bayer Leverkusen",
+        "logo": "https://media.api-sports.io/football/teams/168.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 33,
+        "lineups": 33,
+        "minutes": 2970,
+        "position": "Defender",
+        "rating": "7.103030",
+        "goals": 3,
+        "assists": 0,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 138,
+      "name": "J. Todibo",
+      "firstname": "Jean-Clair Dimitri Roger",
+      "lastname": "Todibo",
+      "age": 26,
+      "nationality": "France",
+      "height": "192",
+      "weight": "88",
+      "photo": "https://media.api-sports.io/football/players/138.png",
+      "team": {
+        "id": 48,
+        "name": "West Ham",
+        "logo": "https://media.api-sports.io/football/teams/48.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 27,
+        "lineups": 22,
+        "minutes": 1855,
+        "position": "Defender",
+        "rating": "6.674074",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 537,
+      "name": "J. Veltman",
+      "firstname": "Joël Ivo",
+      "lastname": "Veltman",
+      "age": 33,
+      "nationality": "Netherlands",
+      "height": "184",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/537.png",
+      "team": {
+        "id": 51,
+        "name": "Brighton",
+        "logo": "https://media.api-sports.io/football/teams/51.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 24,
+        "lineups": 21,
+        "minutes": 1699,
+        "position": "Defender",
+        "rating": "6.880952",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 5,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 19,
+      "name": "J. Weigl",
+      "firstname": "Julian",
+      "lastname": "Weigl",
+      "age": 30,
+      "nationality": "Germany",
+      "height": "186",
+      "weight": "72",
+      "photo": "https://media.api-sports.io/football/players/19.png",
+      "team": {
+        "id": 163,
+        "name": "Borussia Mönchengladbach",
+        "logo": "https://media.api-sports.io/football/teams/163.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 33,
+        "lineups": 33,
+        "minutes": 2888,
+        "position": "Midfielder",
+        "rating": "7.009090",
+        "goals": null,
+        "assists": 2,
+        "yellow_cards": 8,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 512,
+      "name": "Jeong Woo-Yeong",
+      "firstname": "Woo-Yeong",
+      "lastname": "Jeong",
+      "age": 26,
+      "nationality": "Korea Republic",
+      "height": "179",
+      "weight": "71",
+      "photo": "https://media.api-sports.io/football/players/512.png",
+      "team": {
+        "id": 182,
+        "name": "Union Berlin",
+        "logo": "https://media.api-sports.io/football/teams/182.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 23,
+        "lineups": 17,
+        "minutes": 1272,
+        "position": "Midfielder",
+        "rating": "6.886363",
+        "goals": 3,
+        "assists": 2,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 131,
+      "name": "Jorge Cuenca",
+      "firstname": "Jorge",
+      "lastname": "Cuenca Barreno",
+      "age": 26,
+      "nationality": "Spain",
+      "height": "190",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/131.png",
+      "team": {
+        "id": 533,
+        "name": "Villarreal",
+        "logo": "https://media.api-sports.io/football/teams/533.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Defender",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 583,
+      "name": "João Félix",
+      "firstname": "João",
+      "lastname": "Félix Sequeira",
+      "age": 26,
+      "nationality": "Portugal",
+      "height": "181",
+      "weight": "70",
+      "photo": "https://media.api-sports.io/football/players/583.png",
+      "team": {
+        "id": 529,
+        "name": "Barcelona",
+        "logo": "https://media.api-sports.io/football/teams/529.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Forward",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 258,
+      "name": "Juan Bernat",
+      "firstname": "Juan",
+      "lastname": "Bernat Velasco",
+      "age": 33,
+      "nationality": "Spain",
+      "height": "177 cm",
+      "weight": "67 kg",
+      "photo": "https://media.api-sports.io/football/players/258.png",
+      "team": {
+        "id": 546,
+        "name": "Getafe",
+        "logo": "https://media.api-sports.io/football/teams/546.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 14,
+        "lineups": 12,
+        "minutes": 710,
+        "position": "Defender",
+        "rating": "6.507142",
+        "goals": null,
+        "assists": 1,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 134,
+      "name": "Juan Miranda",
+      "firstname": "Juan",
+      "lastname": "Miranda González",
+      "age": 25,
+      "nationality": "Spain",
+      "height": "185",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/134.png",
+      "team": {
+        "id": 500,
+        "name": "Bologna",
+        "logo": "https://media.api-sports.io/football/teams/500.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 36,
+        "lineups": 31,
+        "minutes": 2291,
+        "position": "Defender",
+        "rating": "7.132258",
+        "goals": null,
+        "assists": 6,
+        "yellow_cards": 4,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 213,
+      "name": "K. Baldé",
+      "firstname": "Keita",
+      "lastname": "Baldé Diao",
+      "age": 30,
+      "nationality": "Senegal",
+      "height": "181",
+      "weight": "80",
+      "photo": "https://media.api-sports.io/football/players/213.png",
+      "team": {
+        "id": 1579,
+        "name": "Monza",
+        "logo": "https://media.api-sports.io/football/teams/1579.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 11,
+        "lineups": 10,
+        "minutes": 641,
+        "position": "Forward",
+        "rating": "6.772727",
+        "goals": 2,
+        "assists": 0,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 508,
+      "name": "K. Coman",
+      "firstname": "Kingsley Junior",
+      "lastname": "Coman",
+      "age": 29,
+      "nationality": "France",
+      "height": "181",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/508.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 28,
+        "lineups": 14,
+        "minutes": 1283,
+        "position": "Attacker",
+        "rating": "7.139285",
+        "goals": 5,
+        "assists": 4,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 285,
+      "name": "K. Hoever",
+      "firstname": "Ki-Jana Delano",
+      "lastname": "Hoever",
+      "age": 23,
+      "nationality": "Netherlands",
+      "height": "183",
+      "weight": "65",
+      "photo": "https://media.api-sports.io/football/players/285.png",
+      "team": {
+        "id": 39,
+        "name": "Wolves",
+        "logo": "https://media.api-sports.io/football/teams/39.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Defender",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 116,
+      "name": "K. Thuram",
+      "firstname": "Khéphren",
+      "lastname": "Thuram-Ulien",
+      "age": 24,
+      "nationality": "France",
+      "height": "192",
+      "weight": "80",
+      "photo": "https://media.api-sports.io/football/players/116.png",
+      "team": {
+        "id": 496,
+        "name": "Juventus",
+        "logo": "https://media.api-sports.io/football/teams/496.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 35,
+        "lineups": 32,
+        "minutes": 2337,
+        "position": "Midfielder",
+        "rating": "7.040000",
+        "goals": 4,
+        "assists": 5,
+        "yellow_cards": 5,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 169,
+      "name": "K. Trippier",
+      "firstname": "Kieran John",
+      "lastname": "Trippier",
+      "age": 35,
+      "nationality": "England",
+      "height": "178",
+      "weight": "71",
+      "photo": "https://media.api-sports.io/football/players/169.png",
+      "team": {
+        "id": 34,
+        "name": "Newcastle",
+        "logo": "https://media.api-sports.io/football/teams/34.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 25,
+        "lineups": 14,
+        "minutes": 1310,
+        "position": "Defender",
+        "rating": "6.960000",
+        "goals": 0,
+        "assists": 3,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 713,
+      "name": "K. Vogt",
+      "firstname": "Kevin",
+      "lastname": "Vogt",
+      "age": 34,
+      "nationality": "Germany",
+      "height": "194",
+      "weight": "87",
+      "photo": "https://media.api-sports.io/football/players/713.png",
+      "team": {
+        "id": 182,
+        "name": "Union Berlin",
+        "logo": "https://media.api-sports.io/football/teams/182.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 18,
+        "lineups": 16,
+        "minutes": 1371,
+        "position": "Defender",
+        "rating": "6.872222",
+        "goals": 1,
+        "assists": 0,
+        "yellow_cards": 6,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 989,
+      "name": "K. Volland",
+      "firstname": "Kevin",
+      "lastname": "Volland",
+      "age": 33,
+      "nationality": "Germany",
+      "height": "174 cm",
+      "weight": "85 kg",
+      "photo": "https://media.api-sports.io/football/players/989.png",
+      "team": {
+        "id": 182,
+        "name": "Union Berlin",
+        "logo": "https://media.api-sports.io/football/teams/182.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 4,
+        "lineups": 0,
+        "minutes": 57,
+        "position": "Attacker",
+        "rating": "6.550000",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 171,
+      "name": "K. Walker-Peters",
+      "firstname": "Kyle Leonardus",
+      "lastname": "Walker-Peters",
+      "age": 28,
+      "nationality": "England",
+      "height": "173",
+      "weight": "62",
+      "photo": "https://media.api-sports.io/football/players/171.png",
+      "team": {
+        "id": 41,
+        "name": "Southampton",
+        "logo": "https://media.api-sports.io/football/teams/41.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 33,
+        "lineups": 33,
+        "minutes": 2922,
+        "position": "Defender",
+        "rating": "6.809090",
+        "goals": 0,
+        "assists": 2,
+        "yellow_cards": 5,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 50,
+      "name": "Koke",
+      "firstname": "Jorge",
+      "lastname": "Resurrección Merodio",
+      "age": 33,
+      "nationality": "Spain",
+      "height": "176",
+      "weight": "77",
+      "photo": "https://media.api-sports.io/football/players/50.png",
+      "team": {
+        "id": 530,
+        "name": "Atletico Madrid",
+        "logo": "https://media.api-sports.io/football/teams/530.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 33,
+        "lineups": 26,
+        "minutes": 1927,
+        "position": "Midfielder",
+        "rating": "6.903125",
+        "goals": 1,
+        "assists": 1,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 278,
+      "name": "Kylian Mbappé",
+      "firstname": "Kylian",
+      "lastname": "Mbappé Lottin",
+      "age": 27,
+      "nationality": "France",
+      "height": "178",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/278.png",
+      "team": {
+        "id": 541,
+        "name": "Real Madrid",
+        "logo": "https://media.api-sports.io/football/teams/541.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 34,
+        "lineups": 34,
+        "minutes": 2917,
+        "position": "Attacker",
+        "rating": "7.717647",
+        "goals": 31,
+        "assists": 3,
+        "yellow_cards": 3,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 716,
+      "name": "L. Bittencourt",
+      "firstname": "Leonardo Jesus",
+      "lastname": "Loureiro Bittencourt",
+      "age": 32,
+      "nationality": "Germany",
+      "height": "171",
+      "weight": "63",
+      "photo": "https://media.api-sports.io/football/players/716.png",
+      "team": {
+        "id": 162,
+        "name": "Werder Bremen",
+        "logo": "https://media.api-sports.io/football/teams/162.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 27,
+        "lineups": 10,
+        "minutes": 973,
+        "position": "Midfielder",
+        "rating": "6.785185",
+        "goals": 2,
+        "assists": 1,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 511,
+      "name": "L. Goretzka",
+      "firstname": "Leon Christoph",
+      "lastname": "Goretzka",
+      "age": 30,
+      "nationality": "Germany",
+      "height": "189",
+      "weight": "82",
+      "photo": "https://media.api-sports.io/football/players/511.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 31,
+        "lineups": 22,
+        "minutes": 1321,
+        "position": "Midfielder",
+        "rating": "7.180000",
+        "goals": 4,
+        "assists": 1,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 963,
+      "name": "L. Hrádecký",
+      "firstname": "Lukáš",
+      "lastname": "Hrádecký",
+      "age": 36,
+      "nationality": "Finland",
+      "height": "192",
+      "weight": "83",
+      "photo": "https://media.api-sports.io/football/players/963.png",
+      "team": {
+        "id": 168,
+        "name": "Bayer Leverkusen",
+        "logo": "https://media.api-sports.io/football/teams/168.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 29,
+        "lineups": 29,
+        "minutes": 2610,
+        "position": "Goalkeeper",
+        "rating": "6.955172",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 279,
+      "name": "L. Mbe Soh",
+      "firstname": "Loïc Junior",
+      "lastname": "Mbe Soh",
+      "age": 24,
+      "nationality": "France",
+      "height": "186",
+      "weight": "81",
+      "photo": "https://media.api-sports.io/football/players/279.png",
+      "team": {
+        "id": 65,
+        "name": "Nottingham Forest",
+        "logo": "https://media.api-sports.io/football/teams/65.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Defender",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 86,
+      "name": "L. Openda",
+      "firstname": "Ikoma-Loïs",
+      "lastname": "Openda",
+      "age": 25,
+      "nationality": "Belgium",
+      "height": "177",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/86.png",
+      "team": {
+        "id": 173,
+        "name": "RB Leipzig",
+        "logo": "https://media.api-sports.io/football/teams/173.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 33,
+        "lineups": 31,
+        "minutes": 2463,
+        "position": "Attacker",
+        "rating": "7.030303",
+        "goals": 9,
+        "assists": 5,
+        "yellow_cards": 5,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 644,
+      "name": "L. Sané",
+      "firstname": "Leroy Aziz",
+      "lastname": "Sané",
+      "age": 30,
+      "nationality": "Germany",
+      "height": "183",
+      "weight": "80",
+      "photo": "https://media.api-sports.io/football/players/644.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 30,
+        "lineups": 23,
+        "minutes": 1633,
+        "position": "Forward",
+        "rating": "7.163333",
+        "goals": 11,
+        "assists": 5,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 664,
+      "name": "L. Tousart",
+      "firstname": "Lucas Simon Pierre",
+      "lastname": "Tousart",
+      "age": 28,
+      "nationality": "France",
+      "height": "185",
+      "weight": "83",
+      "photo": "https://media.api-sports.io/football/players/664.png",
+      "team": {
+        "id": 182,
+        "name": "Union Berlin",
+        "logo": "https://media.api-sports.io/football/teams/182.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 15,
+        "lineups": 6,
+        "minutes": 557,
+        "position": "Midfielder",
+        "rating": "6.738461",
+        "goals": 0,
+        "assists": 1,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 5,
+      "name": "M. Akanji",
+      "firstname": "Manuel Obafemi",
+      "lastname": "Akanji",
+      "age": 30,
+      "nationality": "Switzerland",
+      "height": "188",
+      "weight": "91",
+      "photo": "https://media.api-sports.io/football/players/5.png",
+      "team": {
+        "id": 50,
+        "name": "Manchester City",
+        "logo": "https://media.api-sports.io/football/teams/50.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 28,
+        "lineups": 26,
+        "minutes": 2020,
+        "position": "Defender",
+        "rating": "7.000000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 14,
+      "name": "M. Dahoud",
+      "firstname": "Mahmoud",
+      "lastname": "Dahoud",
+      "age": 29,
+      "nationality": "Germany",
+      "height": "178",
+      "weight": "68",
+      "photo": "https://media.api-sports.io/football/players/14.png",
+      "team": {
+        "id": 169,
+        "name": "Eintracht Frankfurt",
+        "logo": "https://media.api-sports.io/football/teams/169.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 25,
+        "lineups": 14,
+        "minutes": 367,
+        "position": "Midfielder",
+        "rating": "6.775000",
+        "goals": 1,
+        "assists": 1,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 532,
+      "name": "M. de Ligt",
+      "firstname": "Matthijs",
+      "lastname": "de Ligt",
+      "age": 26,
+      "nationality": "Netherlands",
+      "height": "187",
+      "weight": "89",
+      "photo": "https://media.api-sports.io/football/players/532.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Defender",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 667,
+      "name": "M. Depay",
+      "firstname": "Memphis",
+      "lastname": "Depay",
+      "age": 31,
+      "nationality": "Netherlands",
+      "height": "178",
+      "weight": "78",
+      "photo": "https://media.api-sports.io/football/players/667.png",
+      "team": {
+        "id": 530,
+        "name": "Atletico Madrid",
+        "logo": "https://media.api-sports.io/football/teams/530.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Attacker",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 277,
+      "name": "M. Diaby",
+      "firstname": "Moussa",
+      "lastname": "Diaby",
+      "age": 26,
+      "nationality": "France",
+      "height": "170",
+      "weight": "68",
+      "photo": "https://media.api-sports.io/football/players/277.png",
+      "team": {
+        "id": 66,
+        "name": "Aston Villa",
+        "logo": "https://media.api-sports.io/football/teams/66.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Attacker",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 16,
+      "name": "M. Götze",
+      "firstname": "Mario",
+      "lastname": "Götze",
+      "age": 33,
+      "nationality": "Germany",
+      "height": "176",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/16.png",
+      "team": {
+        "id": 169,
+        "name": "Eintracht Frankfurt",
+        "logo": "https://media.api-sports.io/football/teams/169.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 28,
+        "lineups": 22,
+        "minutes": 1548,
+        "position": "Midfielder",
+        "rating": "6.966666",
+        "goals": 3,
+        "assists": 2,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 403,
+      "name": "M. Nastasić",
+      "firstname": "Matija",
+      "lastname": "Nastasić",
+      "age": 32,
+      "nationality": "Serbia",
+      "height": "188 cm",
+      "weight": "83 kg",
+      "photo": "https://media.api-sports.io/football/players/403.png",
+      "team": {
+        "id": 537,
+        "name": "Leganes",
+        "logo": "https://media.api-sports.io/football/teams/537.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 26,
+        "lineups": 24,
+        "minutes": 2112,
+        "position": "Defender",
+        "rating": "6.842307",
+        "goals": 1,
+        "assists": 0,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 497,
+      "name": "M. Neuer",
+      "firstname": "Manuel Peter",
+      "lastname": "Neuer",
+      "age": 39,
+      "nationality": "Germany",
+      "height": "193",
+      "weight": "93",
+      "photo": "https://media.api-sports.io/football/players/497.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 23,
+        "lineups": 23,
+        "minutes": 1980,
+        "position": "Goalkeeper",
+        "rating": "6.977272",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 24,
+      "name": "M. Philipp",
+      "firstname": "Maximilian Marcus",
+      "lastname": "Philipp",
+      "age": 31,
+      "nationality": "Germany",
+      "height": "183",
+      "weight": "79",
+      "photo": "https://media.api-sports.io/football/players/24.png",
+      "team": {
+        "id": 160,
+        "name": "SC Freiburg",
+        "logo": "https://media.api-sports.io/football/teams/160.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 2,
+        "lineups": 0,
+        "minutes": 15,
+        "position": "Attacker",
+        "rating": "6.300000",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 127,
+      "name": "M. ter Stegen",
+      "firstname": "Marc-André",
+      "lastname": "ter Stegen",
+      "age": 33,
+      "nationality": "Germany",
+      "height": "187",
+      "weight": "88",
+      "photo": "https://media.api-sports.io/football/players/127.png",
+      "team": {
+        "id": 529,
+        "name": "Barcelona",
+        "logo": "https://media.api-sports.io/football/teams/529.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 11,
+        "lineups": 10,
+        "minutes": 675,
+        "position": "Goalkeeper",
+        "rating": "6.825000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 663,
+      "name": "M. Terrier",
+      "firstname": "Martin Albert Frédéric",
+      "lastname": "Terrier",
+      "age": 28,
+      "nationality": "France",
+      "height": "184",
+      "weight": "71",
+      "photo": "https://media.api-sports.io/football/players/663.png",
+      "team": {
+        "id": 168,
+        "name": "Bayer Leverkusen",
+        "logo": "https://media.api-sports.io/football/teams/168.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 15,
+        "lineups": 9,
+        "minutes": 583,
+        "position": "Attacker",
+        "rating": "6.950000",
+        "goals": 2,
+        "assists": 1,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 211,
+      "name": "M. Vecino",
+      "firstname": "Matías",
+      "lastname": "Vecino Falero",
+      "age": 34,
+      "nationality": "Uruguay",
+      "height": "187",
+      "weight": "81",
+      "photo": "https://media.api-sports.io/football/players/211.png",
+      "team": {
+        "id": 487,
+        "name": "Lazio",
+        "logo": "https://media.api-sports.io/football/teams/487.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 23,
+        "lineups": 14,
+        "minutes": 875,
+        "position": "Midfielder",
+        "rating": "6.795000",
+        "goals": 2,
+        "assists": 3,
+        "yellow_cards": 7,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 973,
+      "name": "M. Weiser",
+      "firstname": "Mitchell-Elijah",
+      "lastname": "Weiser",
+      "age": 31,
+      "nationality": "Germany",
+      "height": "177",
+      "weight": "70",
+      "photo": "https://media.api-sports.io/football/players/973.png",
+      "team": {
+        "id": 162,
+        "name": "Werder Bremen",
+        "logo": "https://media.api-sports.io/football/teams/162.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 32,
+        "lineups": 32,
+        "minutes": 2870,
+        "position": "Defender",
+        "rating": "7.068750",
+        "goals": 5,
+        "assists": 8,
+        "yellow_cards": 8,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 26,
+      "name": "M. Wolf",
+      "firstname": "Marius",
+      "lastname": "Wolf",
+      "age": 30,
+      "nationality": "Germany",
+      "height": "188",
+      "weight": "81",
+      "photo": "https://media.api-sports.io/football/players/26.png",
+      "team": {
+        "id": 170,
+        "name": "FC Augsburg",
+        "logo": "https://media.api-sports.io/football/teams/170.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 32,
+        "lineups": 31,
+        "minutes": 2168,
+        "position": "Midfielder",
+        "rating": "6.850000",
+        "goals": 1,
+        "assists": 3,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 433,
+      "name": "Marcão",
+      "firstname": "Marcos",
+      "lastname": "do Nascimento Teixeira",
+      "age": 30,
+      "nationality": "Brazil",
+      "height": "185",
+      "weight": "80",
+      "photo": "https://media.api-sports.io/football/players/433.png",
+      "team": {
+        "id": 536,
+        "name": "Sevilla",
+        "logo": "https://media.api-sports.io/football/teams/536.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 12,
+        "lineups": 8,
+        "minutes": 565,
+        "position": "Defender",
+        "rating": "6.540000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 5,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 306,
+      "name": "Mohamed Salah",
+      "firstname": "Mohamed",
+      "lastname": "Salah Hamed Mahrous Ghaly",
+      "age": 33,
+      "nationality": "Egypt",
+      "height": "175",
+      "weight": "71",
+      "photo": "https://media.api-sports.io/football/players/306.png",
+      "team": {
+        "id": 40,
+        "name": "Liverpool",
+        "logo": "https://media.api-sports.io/football/teams/40.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 38,
+        "lineups": 38,
+        "minutes": 3377,
+        "position": "Attacker",
+        "rating": "7.792105",
+        "goals": 29,
+        "assists": 18,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 714,
+      "name": "N. Amiri",
+      "firstname": "Nadiem",
+      "lastname": "Amiri",
+      "age": 29,
+      "nationality": "Germany",
+      "height": "180",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/714.png",
+      "team": {
+        "id": 164,
+        "name": "FSV Mainz 05",
+        "logo": "https://media.api-sports.io/football/teams/164.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 30,
+        "lineups": 30,
+        "minutes": 2481,
+        "position": "Midfielder",
+        "rating": "7.326666",
+        "goals": 7,
+        "assists": 5,
+        "yellow_cards": 9,
+        "red_cards": 2
+      }
+    },
+    {
+      "id": 668,
+      "name": "N. Fekir",
+      "firstname": "Nabil",
+      "lastname": "Fekir",
+      "age": 32,
+      "nationality": "France",
+      "height": "173 cm",
+      "weight": "72 kg",
+      "photo": "https://media.api-sports.io/football/players/668.png",
+      "team": {
+        "id": 543,
+        "name": "Real Betis",
+        "logo": "https://media.api-sports.io/football/teams/543.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 2,
+        "lineups": 2,
+        "minutes": 180,
+        "position": "Attacker",
+        "rating": "6.900000",
+        "goals": 0,
+        "assists": 1,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 294,
+      "name": "N. Keïta",
+      "firstname": "Naby Laye",
+      "lastname": "Keïta",
+      "age": 30,
+      "nationality": "Guinea",
+      "height": "172",
+      "weight": "64",
+      "photo": "https://media.api-sports.io/football/players/294.png",
+      "team": {
+        "id": 162,
+        "name": "Werder Bremen",
+        "logo": "https://media.api-sports.io/football/teams/162.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Midfielder",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 545,
+      "name": "N. Mazraoui",
+      "firstname": "Noussair",
+      "lastname": "Mazraoui",
+      "age": 28,
+      "nationality": "Morocco",
+      "height": "183",
+      "weight": "63",
+      "photo": "https://media.api-sports.io/football/players/545.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Defender",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 37,
+      "name": "N. Pérez",
+      "firstname": "Patricio Nehuén",
+      "lastname": "Pérez",
+      "age": 26,
+      "nationality": "Argentina",
+      "height": "185",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/37.png",
+      "team": {
+        "id": 494,
+        "name": "Udinese",
+        "logo": "https://media.api-sports.io/football/teams/494.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 2,
+        "lineups": 2,
+        "minutes": 180,
+        "position": "Defender",
+        "rating": "7.000000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 506,
+      "name": "N. Süle",
+      "firstname": "Niklas",
+      "lastname": "Süle",
+      "age": 30,
+      "nationality": "Germany",
+      "height": "195",
+      "weight": "99",
+      "photo": "https://media.api-sports.io/football/players/506.png",
+      "team": {
+        "id": 165,
+        "name": "Borussia Dortmund",
+        "logo": "https://media.api-sports.io/football/teams/165.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 21,
+        "lineups": 15,
+        "minutes": 1058,
+        "position": "Defender",
+        "rating": "6.846666",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 130,
+      "name": "Nélson Semedo",
+      "firstname": "Nélson",
+      "lastname": "Cabral Semedo",
+      "age": 32,
+      "nationality": "Portugal",
+      "height": "177",
+      "weight": "69",
+      "photo": "https://media.api-sports.io/football/players/130.png",
+      "team": {
+        "id": 39,
+        "name": "Wolves",
+        "logo": "https://media.api-sports.io/football/teams/39.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 34,
+        "lineups": 34,
+        "minutes": 2891,
+        "position": "Defender",
+        "rating": "6.770588",
+        "goals": null,
+        "assists": 4,
+        "yellow_cards": 8,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 702,
+      "name": "O. Baumann",
+      "firstname": "Oliver",
+      "lastname": "Baumann",
+      "age": 35,
+      "nationality": "Germany",
+      "height": "187",
+      "weight": "82",
+      "photo": "https://media.api-sports.io/football/players/702.png",
+      "team": {
+        "id": 167,
+        "name": "1899 Hoffenheim",
+        "logo": "https://media.api-sports.io/football/teams/167.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 28,
+        "lineups": 28,
+        "minutes": 2520,
+        "position": "Goalkeeper",
+        "rating": "7.014285",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 180,
+      "name": "O. Skipp",
+      "firstname": "Oliver William",
+      "lastname": "Skipp",
+      "age": 25,
+      "nationality": "England",
+      "height": "175",
+      "weight": "70",
+      "photo": "https://media.api-sports.io/football/players/180.png",
+      "team": {
+        "id": 46,
+        "name": "Leicester",
+        "logo": "https://media.api-sports.io/football/teams/46.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 24,
+        "lineups": 10,
+        "minutes": 1121,
+        "position": "Midfielder",
+        "rating": "6.537500",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 8,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 557,
+      "name": "O. Vlachodimos",
+      "firstname": "Odysseas",
+      "lastname": "Vlachodimos",
+      "age": 32,
+      "nationality": "Greece",
+      "height": "188",
+      "weight": "78",
+      "photo": "https://media.api-sports.io/football/players/557.png",
+      "team": {
+        "id": 65,
+        "name": "Nottingham Forest",
+        "logo": "https://media.api-sports.io/football/teams/65.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Goalkeeper",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 414,
+      "name": "Omar Mascarell",
+      "firstname": "Omar",
+      "lastname": "Mascarell González",
+      "age": 32,
+      "nationality": "Spain",
+      "height": "181",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/414.png",
+      "team": {
+        "id": 798,
+        "name": "Mallorca",
+        "logo": "https://media.api-sports.io/football/teams/798.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 37,
+        "lineups": 28,
+        "minutes": 2009,
+        "position": "Midfielder",
+        "rating": "6.775000",
+        "goals": 1,
+        "assists": 0,
+        "yellow_cards": 5,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 158,
+      "name": "P. Gazzaniga",
+      "firstname": "Paulo Dino",
+      "lastname": "Gazzaniga Farias",
+      "age": 33,
+      "nationality": "Argentina",
+      "height": "195",
+      "weight": "90",
+      "photo": "https://media.api-sports.io/football/players/158.png",
+      "team": {
+        "id": 547,
+        "name": "Girona",
+        "logo": "https://media.api-sports.io/football/teams/547.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 36,
+        "lineups": 36,
+        "minutes": 3196,
+        "position": "Goalkeeper",
+        "rating": "6.972222",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 709,
+      "name": "P. Kadeřábek",
+      "firstname": "Pavel",
+      "lastname": "Kadeřábek",
+      "age": 33,
+      "nationality": "Czechia",
+      "height": "182",
+      "weight": "81",
+      "photo": "https://media.api-sports.io/football/players/709.png",
+      "team": {
+        "id": 167,
+        "name": "1899 Hoffenheim",
+        "logo": "https://media.api-sports.io/football/teams/167.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 24,
+        "lineups": 18,
+        "minutes": 1576,
+        "position": "Defender",
+        "rating": "6.754166",
+        "goals": 2,
+        "assists": 0,
+        "yellow_cards": 6,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 123,
+      "name": "P. Pellegri",
+      "firstname": "Pietro",
+      "lastname": "Pellegri",
+      "age": 24,
+      "nationality": "Italy",
+      "height": "196",
+      "weight": "78",
+      "photo": "https://media.api-sports.io/football/players/123.png",
+      "team": {
+        "id": 511,
+        "name": "Empoli",
+        "logo": "https://media.api-sports.io/football/teams/511.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 11,
+        "lineups": 5,
+        "minutes": 412,
+        "position": "Attacker",
+        "rating": "6.700000",
+        "goals": 3,
+        "assists": 0,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 794,
+      "name": "P. Schick",
+      "firstname": "Patrik",
+      "lastname": "Schick",
+      "age": 29,
+      "nationality": "Czechia",
+      "height": "191",
+      "weight": "87",
+      "photo": "https://media.api-sports.io/football/players/794.png",
+      "team": {
+        "id": 168,
+        "name": "Bayer Leverkusen",
+        "logo": "https://media.api-sports.io/football/teams/168.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 33,
+        "lineups": 26,
+        "minutes": 1693,
+        "position": "Attacker",
+        "rating": "7.183333",
+        "goals": 21,
+        "assists": 0,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 147,
+      "name": "Philippe Coutinho",
+      "firstname": "Philippe",
+      "lastname": "Coutinho Correia",
+      "age": 33,
+      "nationality": "Brazil",
+      "height": "172",
+      "weight": "68",
+      "photo": "https://media.api-sports.io/football/players/147.png",
+      "team": {
+        "id": 66,
+        "name": "Aston Villa",
+        "logo": "https://media.api-sports.io/football/teams/66.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Midfielder",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 119,
+      "name": "R. Falcao",
+      "firstname": "Radamel Falcao",
+      "lastname": "García Zárate",
+      "age": 40,
+      "nationality": "Colombia",
+      "height": "177",
+      "weight": "72",
+      "photo": "https://media.api-sports.io/football/players/119.png",
+      "team": {
+        "id": 728,
+        "name": "Rayo Vallecano",
+        "logo": "https://media.api-sports.io/football/teams/728.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Forward",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 203,
+      "name": "R. Gagliardini",
+      "firstname": "Roberto",
+      "lastname": "Gagliardini",
+      "age": 31,
+      "nationality": "Italy",
+      "height": "190",
+      "weight": "77",
+      "photo": "https://media.api-sports.io/football/players/203.png",
+      "team": {
+        "id": 1579,
+        "name": "Monza",
+        "logo": "https://media.api-sports.io/football/teams/1579.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 8,
+        "lineups": 0,
+        "minutes": 172,
+        "position": "Midfielder",
+        "rating": "6.487500",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 542,
+      "name": "R. Gravenberch",
+      "firstname": "Ryan Jiro",
+      "lastname": "Gravenberch",
+      "age": 23,
+      "nationality": "Netherlands",
+      "height": "190",
+      "weight": "83",
+      "photo": "https://media.api-sports.io/football/players/542.png",
+      "team": {
+        "id": 40,
+        "name": "Liverpool",
+        "logo": "https://media.api-sports.io/football/teams/40.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 37,
+        "lineups": 37,
+        "minutes": 3168,
+        "position": "Midfielder",
+        "rating": "7.070270",
+        "goals": null,
+        "assists": 4,
+        "yellow_cards": 6,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 725,
+      "name": "R. Hack",
+      "firstname": "Robin",
+      "lastname": "Hack",
+      "age": 27,
+      "nationality": "Germany",
+      "height": "176",
+      "weight": "68",
+      "photo": "https://media.api-sports.io/football/players/725.png",
+      "team": {
+        "id": 163,
+        "name": "Borussia Mönchengladbach",
+        "logo": "https://media.api-sports.io/football/teams/163.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 34,
+        "lineups": 30,
+        "minutes": 2189,
+        "position": "Midfielder",
+        "rating": "6.966666",
+        "goals": 4,
+        "assists": 7,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 533,
+      "name": "R. Kristensen",
+      "firstname": "Rasmus",
+      "lastname": "Nissen Kristensen",
+      "age": 28,
+      "nationality": "Denmark",
+      "height": "187",
+      "weight": "70",
+      "photo": "https://media.api-sports.io/football/players/533.png",
+      "team": {
+        "id": 169,
+        "name": "Eintracht Frankfurt",
+        "logo": "https://media.api-sports.io/football/teams/169.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 30,
+        "lineups": 28,
+        "minutes": 2515,
+        "position": "Defender",
+        "rating": "7.106666",
+        "goals": 5,
+        "assists": 3,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 521,
+      "name": "R. Lewandowski",
+      "firstname": "Robert",
+      "lastname": "Lewandowski",
+      "age": 37,
+      "nationality": "Poland",
+      "height": "186",
+      "weight": "81",
+      "photo": "https://media.api-sports.io/football/players/521.png",
+      "team": {
+        "id": 529,
+        "name": "Barcelona",
+        "logo": "https://media.api-sports.io/football/teams/529.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 35,
+        "lineups": 33,
+        "minutes": 2659,
+        "position": "Attacker",
+        "rating": "7.284848",
+        "goals": 26,
+        "assists": 2,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 8,
+      "name": "Raphaël Guerreiro",
+      "firstname": "Raphaël Adelino José",
+      "lastname": "Guerreiro",
+      "age": 32,
+      "nationality": "Portugal",
+      "height": "170",
+      "weight": "71",
+      "photo": "https://media.api-sports.io/football/players/8.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 32,
+        "lineups": 28,
+        "minutes": 1581,
+        "position": "Defender",
+        "rating": "7.281818",
+        "goals": 4,
+        "assists": 3,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 314,
+      "name": "Raúl Albiol",
+      "firstname": "Raúl",
+      "lastname": "Albiol i Tortajada",
+      "age": 40,
+      "nationality": "Spain",
+      "height": "190",
+      "weight": "82",
+      "photo": "https://media.api-sports.io/football/players/314.png",
+      "team": {
+        "id": 533,
+        "name": "Villarreal",
+        "logo": "https://media.api-sports.io/football/teams/533.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 28,
+        "lineups": 21,
+        "minutes": 1199,
+        "position": "Defender",
+        "rating": "6.686666",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 44,
+      "name": "Rodri",
+      "firstname": "Rodrigo",
+      "lastname": "Hernández Cascante",
+      "age": 29,
+      "nationality": "Spain",
+      "height": "190",
+      "weight": "82",
+      "photo": "https://media.api-sports.io/football/players/44.png",
+      "team": {
+        "id": 50,
+        "name": "Manchester City",
+        "logo": "https://media.api-sports.io/football/teams/50.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 5,
+        "lineups": 3,
+        "minutes": 80,
+        "position": "Midfielder",
+        "rating": "6.833333",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 567,
+      "name": "Rúben Dias",
+      "firstname": "Rúben",
+      "lastname": "dos Santos Gato Alves Dias",
+      "age": 29,
+      "nationality": "Portugal",
+      "height": "187",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/567.png",
+      "team": {
+        "id": 50,
+        "name": "Manchester City",
+        "logo": "https://media.api-sports.io/football/teams/50.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 27,
+        "lineups": 25,
+        "minutes": 2273,
+        "position": "Defender",
+        "rating": "7.155555",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 74,
+      "name": "S. Amrabat",
+      "firstname": "Sofyan",
+      "lastname": "Amrabat",
+      "age": 29,
+      "nationality": "Morocco",
+      "height": "183",
+      "weight": "82",
+      "photo": "https://media.api-sports.io/football/players/74.png",
+      "team": {
+        "id": 502,
+        "name": "Fiorentina",
+        "logo": "https://media.api-sports.io/football/teams/502.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 2,
+        "lineups": 2,
+        "minutes": 180,
+        "position": "Midfielder",
+        "rating": "6.950000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 194,
+      "name": "S. de Vrij",
+      "firstname": "Stefan",
+      "lastname": "de Vrij",
+      "age": 33,
+      "nationality": "Netherlands",
+      "height": "190",
+      "weight": "78",
+      "photo": "https://media.api-sports.io/football/players/194.png",
+      "team": {
+        "id": 505,
+        "name": "Inter",
+        "logo": "https://media.api-sports.io/football/teams/505.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 35,
+        "lineups": 25,
+        "minutes": 1719,
+        "position": "Defender",
+        "rating": "7.056000",
+        "goals": 3,
+        "assists": 0,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 215,
+      "name": "S. Esposito",
+      "firstname": "Sebastiano",
+      "lastname": "Esposito",
+      "age": 23,
+      "nationality": "Italy",
+      "height": "186",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/215.png",
+      "team": {
+        "id": 511,
+        "name": "Empoli",
+        "logo": "https://media.api-sports.io/football/teams/511.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 33,
+        "lineups": 27,
+        "minutes": 2343,
+        "position": "Attacker",
+        "rating": "7.106060",
+        "goals": 8,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 510,
+      "name": "S. Gnabry",
+      "firstname": "Serge David",
+      "lastname": "Gnabry",
+      "age": 30,
+      "nationality": "Germany",
+      "height": "176",
+      "weight": "77",
+      "photo": "https://media.api-sports.io/football/players/510.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 27,
+        "lineups": 13,
+        "minutes": 1235,
+        "position": "Attacker",
+        "rating": "7.037037",
+        "goals": 7,
+        "assists": 5,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 1082,
+      "name": "S. Lainer",
+      "firstname": "Stefan",
+      "lastname": "Lainer",
+      "age": 33,
+      "nationality": "Austria",
+      "height": "175",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/1082.png",
+      "team": {
+        "id": 163,
+        "name": "Borussia Mönchengladbach",
+        "logo": "https://media.api-sports.io/football/teams/163.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 21,
+        "lineups": 6,
+        "minutes": 744,
+        "position": "Defender",
+        "rating": "6.640000",
+        "goals": 1,
+        "assists": 0,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 270,
+      "name": "S. Nsoki",
+      "firstname": "Stanley Pierre",
+      "lastname": "Nsoki",
+      "age": 26,
+      "nationality": "France",
+      "height": "184",
+      "weight": "77",
+      "photo": "https://media.api-sports.io/football/players/270.png",
+      "team": {
+        "id": 167,
+        "name": "1899 Hoffenheim",
+        "logo": "https://media.api-sports.io/football/teams/167.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 30,
+        "lineups": 22,
+        "minutes": 1324,
+        "position": "Defender",
+        "rating": "6.576190",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 3,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 39,
+      "name": "S. Savić",
+      "firstname": "Stefan",
+      "lastname": "Savić",
+      "age": 35,
+      "nationality": "Montenegro",
+      "height": "187",
+      "weight": "81",
+      "photo": "https://media.api-sports.io/football/players/39.png",
+      "team": {
+        "id": 530,
+        "name": "Atletico Madrid",
+        "logo": "https://media.api-sports.io/football/teams/530.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Defender",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 424,
+      "name": "S. Skrzybski",
+      "firstname": "Steven",
+      "lastname": "Skrzybski",
+      "age": 33,
+      "nationality": "Germany",
+      "height": "174",
+      "weight": "72",
+      "photo": "https://media.api-sports.io/football/players/424.png",
+      "team": {
+        "id": 191,
+        "name": "Holstein Kiel",
+        "logo": "https://media.api-sports.io/football/teams/191.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 24,
+        "lineups": 20,
+        "minutes": 1331,
+        "position": "Attacker",
+        "rating": "6.962500",
+        "goals": 6,
+        "assists": 3,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 498,
+      "name": "S. Ulreich",
+      "firstname": "Sven",
+      "lastname": "Ulreich",
+      "age": 37,
+      "nationality": "Germany",
+      "height": "192",
+      "weight": "87",
+      "photo": "https://media.api-sports.io/football/players/498.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 1,
+        "lineups": 1,
+        "minutes": 90,
+        "position": "Goalkeeper",
+        "rating": "6.900000",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 48,
+      "name": "Saúl",
+      "firstname": "Saúl",
+      "lastname": "Ñíguez Esclapez",
+      "age": 31,
+      "nationality": "Spain",
+      "height": "184 cm",
+      "weight": "76 kg",
+      "photo": "https://media.api-sports.io/football/players/48.png",
+      "team": {
+        "id": 536,
+        "name": "Sevilla",
+        "logo": "https://media.api-sports.io/football/teams/536.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 24,
+        "lineups": 17,
+        "minutes": 1555,
+        "position": "Midfielder",
+        "rating": "7.008333",
+        "goals": 1,
+        "assists": 6,
+        "yellow_cards": 8,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 137,
+      "name": "Sergi Roberto",
+      "firstname": "Sergi",
+      "lastname": "Roberto Carnicer",
+      "age": 33,
+      "nationality": "Spain",
+      "height": "178",
+      "weight": "68",
+      "photo": "https://media.api-sports.io/football/players/137.png",
+      "team": {
+        "id": 895,
+        "name": "Como",
+        "logo": "https://media.api-sports.io/football/teams/895.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 15,
+        "lineups": 12,
+        "minutes": 696,
+        "position": "Midfielder",
+        "rating": "6.792307",
+        "goals": null,
+        "assists": 1,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 52,
+      "name": "Sergio Camello",
+      "firstname": "Sergio",
+      "lastname": "Camello Pérez",
+      "age": 24,
+      "nationality": "Spain",
+      "height": "177",
+      "weight": "69",
+      "photo": "https://media.api-sports.io/football/players/52.png",
+      "team": {
+        "id": 728,
+        "name": "Rayo Vallecano",
+        "logo": "https://media.api-sports.io/football/teams/728.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 23,
+        "lineups": 14,
+        "minutes": 1138,
+        "position": "Attacker",
+        "rating": "6.830434",
+        "goals": 3,
+        "assists": 2,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 23,
+      "name": "Sergio Gómez",
+      "firstname": "Sergio",
+      "lastname": "Gómez Martín",
+      "age": 25,
+      "nationality": "Spain",
+      "height": "173",
+      "weight": "71",
+      "photo": "https://media.api-sports.io/football/players/23.png",
+      "team": {
+        "id": 548,
+        "name": "Real Sociedad",
+        "logo": "https://media.api-sports.io/football/teams/548.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 38,
+        "lineups": 33,
+        "minutes": 2743,
+        "position": "Attacker",
+        "rating": "7.113513",
+        "goals": 2,
+        "assists": 5,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 186,
+      "name": "Son Heung-Min",
+      "firstname": "Heung-Min",
+      "lastname": "Son",
+      "age": 33,
+      "nationality": "Korea Republic",
+      "height": "183",
+      "weight": "78",
+      "photo": "https://media.api-sports.io/football/players/186.png",
+      "team": {
+        "id": 47,
+        "name": "Tottenham",
+        "logo": "https://media.api-sports.io/football/teams/47.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 30,
+        "lineups": 24,
+        "minutes": 2116,
+        "position": "Attacker",
+        "rating": "7.263333",
+        "goals": 7,
+        "assists": 9,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 283,
+      "name": "T. Alexander-Arnold",
+      "firstname": "Trent John",
+      "lastname": "Alexander-Arnold",
+      "age": 27,
+      "nationality": "England",
+      "height": "175",
+      "weight": "67",
+      "photo": "https://media.api-sports.io/football/players/283.png",
+      "team": {
+        "id": 40,
+        "name": "Liverpool",
+        "logo": "https://media.api-sports.io/football/teams/40.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 33,
+        "lineups": 28,
+        "minutes": 2377,
+        "position": "Defender",
+        "rating": "7.257575",
+        "goals": 3,
+        "assists": 6,
+        "yellow_cards": 5,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 730,
+      "name": "T. Courtois",
+      "firstname": "Thibaut Nicolas Marc",
+      "lastname": "Courtois",
+      "age": 33,
+      "nationality": "Belgium",
+      "height": "200",
+      "weight": "96",
+      "photo": "https://media.api-sports.io/football/players/730.png",
+      "team": {
+        "id": 541,
+        "name": "Real Madrid",
+        "logo": "https://media.api-sports.io/football/teams/541.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 32,
+        "lineups": 31,
+        "minutes": 2700,
+        "position": "Goalkeeper",
+        "rating": "7.110000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 15,
+      "name": "T. Delaney",
+      "firstname": "Thomas Joseph",
+      "lastname": "Delaney",
+      "age": 34,
+      "nationality": "Denmark",
+      "height": "182",
+      "weight": "79",
+      "photo": "https://media.api-sports.io/football/players/15.png",
+      "team": {
+        "id": 536,
+        "name": "Sevilla",
+        "logo": "https://media.api-sports.io/football/teams/536.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Midfielder",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 45,
+      "name": "T. Lemar",
+      "firstname": "Thomas Benoît",
+      "lastname": "Lemar",
+      "age": 30,
+      "nationality": "France",
+      "height": "171",
+      "weight": "63",
+      "photo": "https://media.api-sports.io/football/players/45.png",
+      "team": {
+        "id": 530,
+        "name": "Atletico Madrid",
+        "logo": "https://media.api-sports.io/football/teams/530.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 26,
+        "lineups": 13,
+        "minutes": 87,
+        "position": "Midfielder",
+        "rating": "6.540000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 522,
+      "name": "T. Müller",
+      "firstname": "Thomas",
+      "lastname": "Müller",
+      "age": 36,
+      "nationality": "Germany",
+      "height": "185",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/522.png",
+      "team": {
+        "id": 157,
+        "name": "Bayern München",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 34,
+        "lineups": 24,
+        "minutes": 1255,
+        "position": "Attacker",
+        "rating": "6.864285",
+        "goals": 1,
+        "assists": 4,
+        "yellow_cards": 3,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 49,
+      "name": "T. Partey",
+      "firstname": "Thomas",
+      "lastname": "Teye Partey",
+      "age": 32,
+      "nationality": "Ghana",
+      "height": "185",
+      "weight": "77",
+      "photo": "https://media.api-sports.io/football/players/49.png",
+      "team": {
+        "id": 42,
+        "name": "Arsenal",
+        "logo": "https://media.api-sports.io/football/teams/42.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 35,
+        "lineups": 31,
+        "minutes": 2798,
+        "position": "Midfielder",
+        "rating": "7.154285",
+        "goals": 4,
+        "assists": 2,
+        "yellow_cards": 4,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 507,
+      "name": "Thiago Alcântara",
+      "firstname": "Thiago",
+      "lastname": "Alcântara do Nascimento",
+      "age": 33,
+      "nationality": "Spain",
+      "height": "174 cm",
+      "weight": "70 kg",
+      "photo": "https://media.api-sports.io/football/players/507.png",
+      "team": {
+        "id": 40,
+        "name": "Liverpool",
+        "logo": "https://media.api-sports.io/football/teams/40.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Midfielder",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 259,
+      "name": "Thiago Silva",
+      "firstname": "Thiago",
+      "lastname": "Emiliano da Silva",
+      "age": 41,
+      "nationality": "Brazil",
+      "height": "183",
+      "weight": "79",
+      "photo": "https://media.api-sports.io/football/players/259.png",
+      "team": {
+        "id": 49,
+        "name": "Chelsea",
+        "logo": "https://media.api-sports.io/football/teams/49.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Defender",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 290,
+      "name": "V. van Dijk",
+      "firstname": "Virgil",
+      "lastname": "van Dijk",
+      "age": 34,
+      "nationality": "Netherlands",
+      "height": "195",
+      "weight": "92",
+      "photo": "https://media.api-sports.io/football/players/290.png",
+      "team": {
+        "id": 40,
+        "name": "Liverpool",
+        "logo": "https://media.api-sports.io/football/teams/40.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 38,
+        "lineups": 38,
+        "minutes": 3330,
+        "position": "Defender",
+        "rating": "7.275675",
+        "goals": 3,
+        "assists": 1,
+        "yellow_cards": 5,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 549,
+      "name": "V. Černý",
+      "firstname": "Václav",
+      "lastname": "Černý",
+      "age": 28,
+      "nationality": "Czechia",
+      "height": "182",
+      "weight": "68",
+      "photo": "https://media.api-sports.io/football/players/549.png",
+      "team": {
+        "id": 161,
+        "name": "VfL Wolfsburg",
+        "logo": "https://media.api-sports.io/football/teams/161.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Midfielder",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 58,
+      "name": "Víctor Mollejo",
+      "firstname": "Víctor",
+      "lastname": "Mollejo Carpintero",
+      "age": 24,
+      "nationality": "Spain",
+      "height": "177 cm",
+      "weight": "63 kg",
+      "photo": "https://media.api-sports.io/football/players/58.png",
+      "team": {
+        "id": 530,
+        "name": "Atletico Madrid",
+        "logo": "https://media.api-sports.io/football/teams/530.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Attacker",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 454,
+      "name": "Y. Akgün",
+      "firstname": "Yunus",
+      "lastname": "Akgün",
+      "age": 25,
+      "nationality": "Türkiye",
+      "height": "173",
+      "weight": "65",
+      "photo": "https://media.api-sports.io/football/players/454.png",
+      "team": {
+        "id": 46,
+        "name": "Leicester",
+        "logo": "https://media.api-sports.io/football/teams/46.png"
+      },
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Forward",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 53,
+      "name": "Á. Correa",
+      "firstname": "Ángel Martín",
+      "lastname": "Correa Martínez",
+      "age": 30,
+      "nationality": "Argentina",
+      "height": "173",
+      "weight": "68",
+      "photo": "https://media.api-sports.io/football/players/53.png",
+      "team": {
+        "id": 530,
+        "name": "Atletico Madrid",
+        "logo": "https://media.api-sports.io/football/teams/530.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 34,
+        "lineups": 20,
+        "minutes": 796,
+        "position": "Attacker",
+        "rating": "6.716129",
+        "goals": 4,
+        "assists": 1,
+        "yellow_cards": 3,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 146,
+      "name": "Álex Collado",
+      "firstname": "Álex",
+      "lastname": "Collado Gutiérrez",
+      "age": 26,
+      "nationality": "Spain",
+      "height": "178",
+      "weight": "67",
+      "photo": "https://media.api-sports.io/football/players/146.png",
+      "team": {
+        "id": 543,
+        "name": "Real Betis",
+        "logo": "https://media.api-sports.io/football/teams/543.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Midfielder",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    },
+    {
+      "id": 563,
+      "name": "Álex Grimaldo",
+      "firstname": "Alejandro",
+      "lastname": "Grimaldo García",
+      "age": 30,
+      "nationality": "Spain",
+      "height": "171",
+      "weight": "63",
+      "photo": "https://media.api-sports.io/football/players/563.png",
+      "team": {
+        "id": 168,
+        "name": "Bayer Leverkusen",
+        "logo": "https://media.api-sports.io/football/teams/168.png"
+      },
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 32,
+        "lineups": 31,
+        "minutes": 2642,
+        "position": "Defender",
+        "rating": "7.293750",
+        "goals": 2,
+        "assists": 7,
+        "yellow_cards": 6,
+        "red_cards": 1
+      }
+    },
+    {
+      "id": 59,
+      "name": "Álvaro Morata",
+      "firstname": "Álvaro Borja",
+      "lastname": "Morata Martín",
+      "age": 33,
+      "nationality": "Spain",
+      "height": "190",
+      "weight": "84",
+      "photo": "https://media.api-sports.io/football/players/59.png",
+      "team": {
+        "id": 489,
+        "name": "AC Milan",
+        "logo": "https://media.api-sports.io/football/teams/489.png"
+      },
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 16,
+        "lineups": 13,
+        "minutes": 1105,
+        "position": "Forward",
+        "rating": "6.950000",
+        "goals": 5,
+        "assists": 0,
+        "yellow_cards": 5,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 372,
+      "name": "Éder Militão",
+      "firstname": "Éder Gabriel",
+      "lastname": "Militão",
+      "age": 28,
+      "nationality": "Brazil",
+      "height": "186",
+      "weight": "78",
+      "photo": "https://media.api-sports.io/football/players/372.png",
+      "team": {
+        "id": 541,
+        "name": "Real Madrid",
+        "logo": "https://media.api-sports.io/football/teams/541.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 12,
+        "lineups": 11,
+        "minutes": 940,
+        "position": "Defender",
+        "rating": "7.166666",
+        "goals": 1,
+        "assists": 1,
+        "yellow_cards": 2,
+        "red_cards": 0
+      }
+    },
+    {
+      "id": 385,
+      "name": "Óliver Torres",
+      "firstname": "Óliver",
+      "lastname": "Torres Muñoz",
+      "age": 31,
+      "nationality": "Spain",
+      "height": "178",
+      "weight": "70",
+      "photo": "https://media.api-sports.io/football/players/385.png",
+      "team": {
+        "id": 536,
+        "name": "Sevilla",
+        "logo": "https://media.api-sports.io/football/teams/536.png"
+      },
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "country": "Spain",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Midfielder",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      }
+    }
+  ],
   "limitations": [
-    "Initial empty dataset; populated by the scheduled GitHub Actions workflow.",
-    "Quota-limited player/statistics import, not a complete Transfermarkt database.",
-    "Transfers, honours and full career histories are not imported by this script."
+    "Quota-limited player/statistics import.",
+    "Not a complete Transfermarkt database.",
+    "Transfers, honours and full career histories are not imported."
   ]
 }
