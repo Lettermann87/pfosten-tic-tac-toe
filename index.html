@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>Pfosten Tic Tac Toe</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#141f31;--line:#2a3a52;--muted:#9aabc1;--accent:#65d6a5;--danger:#ff8c8c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#111d2d);color:#f3f6fb;font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:900px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(25px,6vw,38px);margin:0}.sub{color:var(--muted);margin:6px 0 20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+label{display:block;color:var(--muted);font-size:13px;margin:8px 0 5px}
+input,select,button{font:inherit;border-radius:11px;border:1px solid var(--line);padding:11px 12px;background:#0d1726;color:#f3f6fb;min-width:0;width:100%}
+button{background:var(--accent);color:#07150f;font-weight:750;border:0;cursor:pointer}
+button.secondary{background:#26364b;color:#f3f6fb;border:1px solid #3b506b}
+button:disabled{opacity:.45;cursor:not-allowed}
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.player{padding:10px;border:1px solid var(--line);border-radius:12px;background:#101b2b}.player.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.score{font-size:12px;color:var(--muted)}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.cell{min-height:135px;background:#101b2b;border:1px solid #3a4d66;border-radius:13px;padding:9px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;gap:8px}
+.cell:disabled{opacity:1;color:#fff;background:#1a2c3c}.cell .versus{font-size:12px;color:var(--muted);line-height:1.35}.cell .answer{font-weight:750;color:var(--accent);overflow-wrap:anywhere}
+.small{font-size:12px;color:var(--muted)}.status{min-height:24px;margin-top:10px;color:var(--accent)}.error{color:var(--danger)}
+details{color:var(--muted)}summary{cursor:pointer}.hidden{display:none!important}
+@media(max-width:520px){main{padding:16px 10px 32px}.panel{padding:12px}.cell{min-height:116px;padding:7px}.cell .versus{font-size:11px}}
+</style></head>
+<body><main>
+<div class="top"><div><h1>⚽ Pfosten Tic Tac Toe</h1><div class="sub">Fußballwissen trifft auf drei gewinnt.</div></div><span id="dbCount" class="small">Datenbank wird geladen …</span></div>
+<section class="panel" id="setup">
+<h2>Neues Spiel</h2>
+<div class="row"><div><label for="playerCount">Anzahl Spieler</label><select id="playerCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><label for="roundMode">Spielmodus</label><select id="roundMode"><option value="single">Eine Runde</option><option value="series">Best of 3</option></select></div></div>
+<div id="nameFields" class="row"></div>
+<div class="row"><div><label for="axisA">Zeilen-Kategorie</label><select id="axisA"></select></div><div><label for="axisB">Spalten-Kategorie</label><select id="axisB"></select></div></div>
+<button id="start">Spiel starten</button><div class="small" style="margin-top:9px">Jedes Feld verlangt einen Spieler, der beide angezeigten Kriterien erfüllt. Ein Spieler darf pro Runde nur einmal verwendet werden.</div>
+</section>
+<section class="panel hidden" id="game">
+<div class="players" id="scoreboard"></div>
+<div class="row" style="margin-top:12px"><div><b id="turn"></b><div class="small" id="roundLabel"></div></div><button class="secondary" id="newRound" style="max-width:150px">Neue Runde</button></div>
+<div class="board" id="board"></div>
+<div class="row" style="margin-top:12px"><input id="answer" list="playerOptions" placeholder="Spielername eingeben …" autocomplete="off"><datalist id="playerOptions"></datalist><button id="submit" style="max-width:130px">Antwort prüfen</button></div>
+<div class="small" id="selectedCell">Wähle zuerst ein freies Feld.</div><div id="status" class="status" aria-live="polite"></div>
+<button class="secondary hidden" id="back">Zurück zur Spielauswahl</button>
+</section>
+<section class="panel"><details><summary>Datenbank & Hinweise</summary><p id="dbInfo">Die Spielerdaten werden geladen.</p><p class="small">Datenquelle: API-Football. Die Datenbank wächst automatisch, soweit das API-Kontingent es erlaubt. Sie ist kein vollständiger Transfermarkt-Datensatz und enthält derzeit keine verlässlichen Transfer- oder Titelhistorien.</p></details></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let players=[],game=null,selected=-1,used=new Set(),round=1,roundWins=[];
+const categories={
+ "Verein":p=>p.team?.name,
+ "Nationalität":p=>p.nationality,
+ "Position":p=>p.statistics?.position,
+ "Liga":p=>p.league?.name
+};
+const values=(key)=>[...new Set(players.map(categories[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"de"));
+function random3(arr){if(arr.length<3)return arr;const copy=[...arr];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy.slice(0,3)}
+function makeNames(){const n=+$("playerCount").value; $("nameFields").innerHTML="";for(let i=0;i<n;i++){const wrap=document.createElement("div");wrap.innerHTML='<label>Spieler '+(i+1)+'</label><input id="pname'+i+'" value="Spieler '+(i+1)+'" maxlength="24">';$("nameFields").append(wrap)}}
+function setupAxes(){const keys=Object.keys(categories);for(const id of ["axisA","axisB"]){$(id).innerHTML=keys.map(k=>'<option>'+k+'</option>').join("")} $("axisB").value="Nationalität"}
+function startGame(){if(players.length<10){$("status").textContent="Zu wenige Spielerdaten – Datenbank prüfen.";return}
+const n=+$("playerCount").value;game={names:Array.from({length:n},(_,i)=>$("pname"+i).value.trim()||"Spieler "+(i+1)),scores:Array(n).fill(0),turn:0,mode:$("roundMode").value,axes:[$("axisA").value,$("axisB").value]};round=1;roundWins=[];$("setup").classList.add("hidden");$("game").classList.remove("hidden");newRound()}
+function newRound(){selected=-1;used=new Set();$("answer").value="";$("status").textContent="";$("back").classList.add("hidden");
+const [a,b]=game.axes;const rows=random3(values(a)),cols=random3(values(b));if(rows.length<3||cols.length<3){$("status").textContent="Für diese Kategorien sind nicht genügend verschiedene Werte vorhanden.";return}
+game.rows=rows;game.cols=cols;game.cells=Array(9).fill(null);game.turn=(round-1)%game.names.length;
+$("roundLabel").textContent="Runde "+round+(game.mode==="series"?" · Best of 3":"");render()}
+function render(){const [a,b]=game.axes;$("scoreboard").innerHTML=game.names.map((name,i)=>'<div class="player '+(i===game.turn?'active':'')+'"><b>'+escapeHtml(name)+'</b><div class="score">'+game.scores[i]+' Punkt(e)</div></div>').join("");
+$("turn").textContent="Am Zug: "+game.names[game.turn];$("board").innerHTML="";
+for(let i=0;i<9;i++){const r=Math.floor(i/3),c=i%3,cell=document.createElement("button");cell.className="cell secondary";cell.disabled=!!game.cells[i];cell.innerHTML='<span class="versus">'+escapeHtml(a+": "+game.rows[r])+'<br>×<br>'+escapeHtml(b+": "+game.cols[c])+'</span><span class="answer">'+(game.cells[i]?escapeHtml(game.cells[i]):"Feld auswählen")+'</span>';cell.onclick=()=>{selected=i;$("selectedCell").textContent="Gesucht: Spieler mit "+a+" „"+game.rows[r]+"“ und "+b+" „"+game.cols[c]+"“";$("answer").focus()};$("board").append(cell)}
+$("playerOptions").innerHTML=players.map(p=>'<option value="'+escapeAttr(p.name)+'">').join("")}
+function norm(s){return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]/g,"")}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeAttr(s){return escapeHtml(s)}
+function submit(){if(selected<0){$("status").textContent="Bitte zuerst ein Feld auswählen.";return}if(game.cells[selected])return;
+const name=$("answer").value.trim(),p=players.find(x=>norm(x.name)===norm(name)||norm((x.firstname||"")+" "+(x.lastname||""))===norm(name));
+if(!p){$("status").textContent="Spieler nicht in der Datenbank gefunden.";return}
+if(used.has(p.id)){ $("status").textContent="Dieser Spieler wurde in dieser Runde bereits verwendet.";return}
+const r=Math.floor(selected/3),c=selected%3,a=game.axes[0],b=game.axes[1];
+if(categories[a](p)!==game.rows[r]||categories[b](p)!==game.cols[c]){$("status").textContent="Leider falsch: Der Spieler erfüllt nicht beide Kriterien.";return}
+game.cells[selected]=p.name;used.add(p.id);game.scores[game.turn]++;$("status").textContent="Richtig! "+p.name+" passt in dieses Feld.";const done=game.cells.every(Boolean);game.turn=(game.turn+1)%game.names.length;selected=-1;$("answer").value="";render();
+if(done){$("status").textContent="Runde beendet!";if(game.mode==="series"&&round<3){round++;$("back").classList.remove("hidden");$("back").textContent="Nächste Runde";}else{$("back").classList.remove("hidden");$("back").textContent="Neues Spiel aufsetzen";}}
+}
+function backAction(){if(game.mode==="series"&&round<=3&&game.cells.every(Boolean)&&round<3){newRound();}else{$("game").classList.add("hidden");$("setup").classList.remove("hidden");}}
+async function load(){try{const res=await fetch("./data/players.json",{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);const data=await res.json();players=data.players||[];$("dbCount").textContent=players.length+" Spieler";$("dbInfo").textContent=players.length+" Spieler · "+(data.leagues_loaded||0)+" geladene Ligen im letzten Import · Stand: "+(data.updated_at||"unbekannt");$("playerOptions").innerHTML=players.map(p=>'<option value="'+escapeAttr(p.name)+'">').join("")}catch(e){$("dbCount").textContent="Datenbank nicht erreichbar";$("dbInfo").textContent="Die Datei data/players.json konnte nicht geladen werden: "+e.message}}
+$("playerCount").onchange=makeNames;$("start").onclick=startGame;$("submit").onclick=submit;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submit()};$("newRound").onclick=()=>{round++;newRound()};$("back").onclick=backAction;makeNames();setupAxes();load();
+</script></body></html>
