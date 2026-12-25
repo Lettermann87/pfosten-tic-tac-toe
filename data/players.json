@@ -1,7 +1,7 @@
 {
   "source": "API-Football v3",
   "season": 2024,
-  "updated_at": "2026-12-25T23:29:36.989693+00:00",
+  "updated_at": "2026-12-25T23:31:53.996432+00:00",
   "leagues_requested": [
     "39",
     "140",
@@ -24,10 +24,10 @@
     "40",
     "45"
   ],
-  "leagues_loaded": 1,
+  "leagues_loaded": 3,
   "requests_used": 3,
-  "players_count": 181,
-  "new_players_this_run": 0,
+  "players_count": 198,
+  "new_players_this_run": 17,
   "players": [
     {
       "id": 253,
@@ -231,6 +231,65 @@
       ]
     },
     {
+      "id": 109,
+      "name": "A. Golovin",
+      "firstname": "Aleksandr",
+      "lastname": "Golovin",
+      "age": 29,
+      "nationality": "Russia",
+      "height": "178",
+      "weight": "69",
+      "photo": "https://media.api-sports.io/football/players/109.png",
+      "team": {
+        "id": 91,
+        "name": "Monaco",
+        "logo": "https://media.api-sports.io/football/teams/91.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 21,
+        "lineups": 17,
+        "minutes": 1161,
+        "position": "Midfielder",
+        "rating": "7.142105",
+        "goals": 3,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 91,
+            "name": "Monaco",
+            "logo": "https://media.api-sports.io/football/teams/91.png"
+          },
+          "statistics": {
+            "appearances": 21,
+            "lineups": 17,
+            "minutes": 1161,
+            "position": "Midfielder",
+            "rating": "7.142105",
+            "goals": 3,
+            "assists": 0,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
       "id": 56,
       "name": "A. Griezmann",
       "firstname": "Antoine",
@@ -284,6 +343,65 @@
             "goals": 8,
             "assists": 7,
             "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "A. Hakimi",
+      "firstname": "Achraf",
+      "lastname": "Hakimi Mouh",
+      "age": 27,
+      "nationality": "Morocco",
+      "height": "181",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/9.png",
+      "team": {
+        "id": 85,
+        "name": "Paris Saint Germain",
+        "logo": "https://media.api-sports.io/football/teams/85.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 27,
+        "lineups": 25,
+        "minutes": 2067,
+        "position": "Defender",
+        "rating": "7.744000",
+        "goals": 4,
+        "assists": 6,
+        "yellow_cards": 4,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 85,
+            "name": "Paris Saint Germain",
+            "logo": "https://media.api-sports.io/football/teams/85.png"
+          },
+          "statistics": {
+            "appearances": 27,
+            "lineups": 25,
+            "minutes": 2067,
+            "position": "Defender",
+            "rating": "7.744000",
+            "goals": 4,
+            "assists": 6,
+            "yellow_cards": 4,
             "red_cards": 0
           }
         }
@@ -949,25 +1067,25 @@
       "weight": "73",
       "photo": "https://media.api-sports.io/football/players/150.png",
       "team": {
-        "id": 547,
-        "name": "Girona",
-        "logo": "https://media.api-sports.io/football/teams/547.png"
+        "id": 496,
+        "name": "Juventus",
+        "logo": "https://media.api-sports.io/football/teams/496.png"
       },
       "league": {
-        "id": 140,
-        "name": "La Liga",
-        "country": "Spain",
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
         "season": 2024
       },
       "statistics": {
-        "appearances": 15,
-        "lineups": 10,
-        "minutes": 942,
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
         "position": "Midfielder",
-        "rating": "6.866666",
+        "rating": null,
         "goals": 0,
-        "assists": 0,
-        "yellow_cards": 2,
+        "assists": null,
+        "yellow_cards": 0,
         "red_cards": 0
       },
       "league_stats": [
@@ -2049,6 +2167,65 @@
       ]
     },
     {
+      "id": 68,
+      "name": "Clinton Mata",
+      "firstname": "Clinton",
+      "lastname": "Mukoni Mata Pedro Lourenço",
+      "age": 33,
+      "nationality": "Angola",
+      "height": "180",
+      "weight": "72",
+      "photo": "https://media.api-sports.io/football/players/68.png",
+      "team": {
+        "id": 80,
+        "name": "Lyon",
+        "logo": "https://media.api-sports.io/football/teams/80.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 31,
+        "lineups": 30,
+        "minutes": 2370,
+        "position": "Defender",
+        "rating": "6.935714",
+        "goals": null,
+        "assists": 4,
+        "yellow_cards": 5,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 80,
+            "name": "Lyon",
+            "logo": "https://media.api-sports.io/football/teams/80.png"
+          },
+          "statistics": {
+            "appearances": 31,
+            "lineups": 30,
+            "minutes": 2370,
+            "position": "Defender",
+            "rating": "6.935714",
+            "goals": null,
+            "assists": 4,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
       "id": 190,
       "name": "Cédric Soares",
       "firstname": "Cédric Ricardo",
@@ -2177,26 +2354,26 @@
       "weight": "76",
       "photo": "https://media.api-sports.io/football/players/172.png",
       "team": {
-        "id": 45,
-        "name": "Everton",
-        "logo": "https://media.api-sports.io/football/teams/45.png"
+        "id": 895,
+        "name": "Como",
+        "logo": "https://media.api-sports.io/football/teams/895.png"
       },
       "league": {
-        "id": 39,
-        "name": "Premier League",
-        "country": "England",
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
         "season": 2024
       },
       "statistics": {
-        "appearances": null,
-        "lineups": null,
-        "minutes": null,
+        "appearances": 10,
+        "lineups": 5,
+        "minutes": 10,
         "position": "Midfielder",
-        "rating": null,
+        "rating": "5.700000",
         "goals": null,
-        "assists": null,
-        "yellow_cards": null,
-        "red_cards": null
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 1
       },
       "league_stats": [
         {
@@ -2555,25 +2732,25 @@
       "weight": "68",
       "photo": "https://media.api-sports.io/football/players/249.png",
       "team": {
-        "id": 66,
-        "name": "Aston Villa",
-        "logo": "https://media.api-sports.io/football/teams/66.png"
+        "id": 165,
+        "name": "Borussia Dortmund",
+        "logo": "https://media.api-sports.io/football/teams/165.png"
       },
       "league": {
-        "id": 39,
-        "name": "Premier League",
-        "country": "England",
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
         "season": 2024
       },
       "statistics": {
-        "appearances": 17,
+        "appearances": 16,
         "lineups": 11,
-        "minutes": 332,
+        "minutes": 610,
         "position": "Attacker",
-        "rating": "6.761538",
+        "rating": "6.678571",
         "goals": 3,
         "assists": 0,
-        "yellow_cards": 0,
+        "yellow_cards": 1,
         "red_cards": 0
       },
       "league_stats": [
@@ -2740,6 +2917,65 @@
             "goals": 0,
             "assists": 0,
             "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name": "D. Sidibé",
+      "firstname": "Djibril",
+      "lastname": "Sidibé",
+      "age": 33,
+      "nationality": "France",
+      "height": "182",
+      "weight": "71",
+      "photo": "https://media.api-sports.io/football/players/102.png",
+      "team": {
+        "id": 96,
+        "name": "Toulouse",
+        "logo": "https://media.api-sports.io/football/teams/96.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 28,
+        "lineups": 25,
+        "minutes": 2116,
+        "position": "Defender",
+        "rating": "6.946428",
+        "goals": null,
+        "assists": 3,
+        "yellow_cards": 1,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 96,
+            "name": "Toulouse",
+            "logo": "https://media.api-sports.io/football/teams/96.png"
+          },
+          "statistics": {
+            "appearances": 28,
+            "lineups": 25,
+            "minutes": 2116,
+            "position": "Defender",
+            "rating": "6.946428",
+            "goals": null,
+            "assists": 3,
+            "yellow_cards": 1,
             "red_cards": 0
           }
         }
@@ -3429,26 +3665,26 @@
       "weight": "70",
       "photo": "https://media.api-sports.io/football/players/105.png",
       "team": {
-        "id": 36,
-        "name": "Fulham",
-        "logo": "https://media.api-sports.io/football/teams/36.png"
+        "id": 111,
+        "name": "Le Havre",
+        "logo": "https://media.api-sports.io/football/teams/111.png"
       },
       "league": {
-        "id": 39,
-        "name": "Premier League",
-        "country": "England",
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
         "season": 2024
       },
       "statistics": {
-        "appearances": null,
-        "lineups": null,
-        "minutes": null,
+        "appearances": 11,
+        "lineups": 10,
+        "minutes": 595,
         "position": "Defender",
-        "rating": null,
+        "rating": "6.570000",
         "goals": null,
-        "assists": null,
-        "yellow_cards": null,
-        "red_cards": null
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       "league_stats": [
         {
@@ -3497,6 +3733,30 @@
             "assists": null,
             "yellow_cards": null,
             "red_cards": null
+          }
+        },
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 111,
+            "name": "Le Havre",
+            "logo": "https://media.api-sports.io/football/teams/111.png"
+          },
+          "statistics": {
+            "appearances": 11,
+            "lineups": 10,
+            "minutes": 595,
+            "position": "Defender",
+            "rating": "6.570000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 0,
+            "red_cards": 0
           }
         }
       ]
@@ -3998,6 +4258,65 @@
       ]
     },
     {
+      "id": 110,
+      "name": "H. Massengo",
+      "firstname": "Han-Noah",
+      "lastname": "Massengo",
+      "age": 24,
+      "nationality": "France",
+      "height": "178",
+      "weight": "70",
+      "photo": "https://media.api-sports.io/football/players/110.png",
+      "team": {
+        "id": 108,
+        "name": "Auxerre",
+        "logo": "https://media.api-sports.io/football/teams/108.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 17,
+        "lineups": 11,
+        "minutes": 1046,
+        "position": "Midfielder",
+        "rating": "6.611764",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 5,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 108,
+            "name": "Auxerre",
+            "logo": "https://media.api-sports.io/football/teams/108.png"
+          },
+          "statistics": {
+            "appearances": 17,
+            "lineups": 11,
+            "minutes": 1046,
+            "position": "Midfielder",
+            "rating": "6.611764",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 5,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
       "id": 182,
       "name": "H. Winks",
       "firstname": "Harry Billy",
@@ -4229,6 +4548,65 @@
             "assists": null,
             "yellow_cards": 0,
             "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "J. Aholou",
+      "firstname": "Jean-Eudes Pascal Armand",
+      "lastname": "Aholou",
+      "age": 31,
+      "nationality": "Côte d'Ivoire",
+      "height": "187",
+      "weight": "75",
+      "photo": "https://media.api-sports.io/football/players/103.png",
+      "team": {
+        "id": 95,
+        "name": "Strasbourg",
+        "logo": "https://media.api-sports.io/football/teams/95.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Midfielder",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 95,
+            "name": "Strasbourg",
+            "logo": "https://media.api-sports.io/football/teams/95.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
           }
         }
       ]
@@ -5060,6 +5438,65 @@
       ]
     },
     {
+      "id": 231,
+      "name": "J. Teze",
+      "firstname": "Jordan",
+      "lastname": "Teze",
+      "age": 26,
+      "nationality": "Netherlands",
+      "height": "183",
+      "weight": "68",
+      "photo": "https://media.api-sports.io/football/players/231.png",
+      "team": {
+        "id": 91,
+        "name": "Monaco",
+        "logo": "https://media.api-sports.io/football/teams/91.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 19,
+        "lineups": 15,
+        "minutes": 586,
+        "position": "Defender",
+        "rating": "6.773333",
+        "goals": 1,
+        "assists": 0,
+        "yellow_cards": 2,
+        "red_cards": 1
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 91,
+            "name": "Monaco",
+            "logo": "https://media.api-sports.io/football/teams/91.png"
+          },
+          "statistics": {
+            "appearances": 19,
+            "lineups": 15,
+            "minutes": 586,
+            "position": "Defender",
+            "rating": "6.773333",
+            "goals": 1,
+            "assists": 0,
+            "yellow_cards": 2,
+            "red_cards": 1
+          }
+        }
+      ]
+    },
+    {
       "id": 138,
       "name": "J. Todibo",
       "firstname": "Jean-Clair Dimitri Roger",
@@ -5070,25 +5507,25 @@
       "weight": "88",
       "photo": "https://media.api-sports.io/football/players/138.png",
       "team": {
-        "id": 48,
-        "name": "West Ham",
-        "logo": "https://media.api-sports.io/football/teams/48.png"
+        "id": 84,
+        "name": "Nice",
+        "logo": "https://media.api-sports.io/football/teams/84.png"
       },
       "league": {
-        "id": 39,
-        "name": "Premier League",
-        "country": "England",
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
         "season": 2024
       },
       "statistics": {
-        "appearances": 27,
-        "lineups": 22,
-        "minutes": 1855,
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
         "position": "Defender",
-        "rating": "6.674074",
-        "goals": null,
-        "assists": 0,
-        "yellow_cards": 3,
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
         "red_cards": 0
       },
       "league_stats": [
@@ -5113,6 +5550,30 @@
             "goals": null,
             "assists": 0,
             "yellow_cards": 3,
+            "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 84,
+            "name": "Nice",
+            "logo": "https://media.api-sports.io/football/teams/84.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Defender",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
             "red_cards": 0
           }
         }
@@ -5531,26 +5992,26 @@
       "weight": "76",
       "photo": "https://media.api-sports.io/football/players/134.png",
       "team": {
-        "id": 543,
-        "name": "Real Betis",
-        "logo": "https://media.api-sports.io/football/teams/543.png"
+        "id": 500,
+        "name": "Bologna",
+        "logo": "https://media.api-sports.io/football/teams/500.png"
       },
       "league": {
-        "id": 140,
-        "name": "La Liga",
-        "country": "Spain",
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
         "season": 2024
       },
       "statistics": {
-        "appearances": null,
-        "lineups": null,
-        "minutes": null,
+        "appearances": 36,
+        "lineups": 31,
+        "minutes": 2291,
         "position": "Defender",
-        "rating": null,
+        "rating": "7.132258",
         "goals": null,
-        "assists": null,
-        "yellow_cards": null,
-        "red_cards": null
+        "assists": 6,
+        "yellow_cards": 4,
+        "red_cards": 1
       },
       "league_stats": [
         {
@@ -5614,26 +6075,26 @@
       "weight": "80",
       "photo": "https://media.api-sports.io/football/players/213.png",
       "team": {
-        "id": 540,
-        "name": "Espanyol",
-        "logo": "https://media.api-sports.io/football/teams/540.png"
+        "id": 1579,
+        "name": "Monza",
+        "logo": "https://media.api-sports.io/football/teams/1579.png"
       },
       "league": {
-        "id": 140,
-        "name": "La Liga",
-        "country": "Spain",
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
         "season": 2024
       },
       "statistics": {
-        "appearances": null,
-        "lineups": null,
-        "minutes": null,
+        "appearances": 11,
+        "lineups": 10,
+        "minutes": 641,
         "position": "Forward",
-        "rating": null,
-        "goals": null,
-        "assists": null,
-        "yellow_cards": null,
-        "red_cards": null
+        "rating": "6.772727",
+        "goals": 2,
+        "assists": 0,
+        "yellow_cards": 2,
+        "red_cards": 0
       },
       "league_stats": [
         {
@@ -5746,6 +6207,65 @@
       ]
     },
     {
+      "id": 81,
+      "name": "K. Diatta",
+      "firstname": "Krépin",
+      "lastname": "Diatta",
+      "age": 26,
+      "nationality": "Senegal",
+      "height": "175",
+      "weight": "68",
+      "photo": "https://media.api-sports.io/football/players/81.png",
+      "team": {
+        "id": 91,
+        "name": "Monaco",
+        "logo": "https://media.api-sports.io/football/teams/91.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 24,
+        "lineups": 12,
+        "minutes": 510,
+        "position": "Midfielder",
+        "rating": "6.622222",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 3,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 91,
+            "name": "Monaco",
+            "logo": "https://media.api-sports.io/football/teams/91.png"
+          },
+          "statistics": {
+            "appearances": 24,
+            "lineups": 12,
+            "minutes": 510,
+            "position": "Midfielder",
+            "rating": "6.622222",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 3,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
       "id": 285,
       "name": "K. Hoever",
       "firstname": "Ki-Jana Delano",
@@ -5815,26 +6335,26 @@
       "weight": "80",
       "photo": "https://media.api-sports.io/football/players/116.png",
       "team": {
-        "id": 496,
-        "name": "Juventus",
-        "logo": "https://media.api-sports.io/football/teams/496.png"
+        "id": 84,
+        "name": "Nice",
+        "logo": "https://media.api-sports.io/football/teams/84.png"
       },
       "league": {
-        "id": 135,
-        "name": "Serie A",
-        "country": "Italy",
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
         "season": 2024
       },
       "statistics": {
-        "appearances": 35,
-        "lineups": 32,
-        "minutes": 2337,
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
         "position": "Midfielder",
-        "rating": "7.040000",
-        "goals": 4,
-        "assists": 5,
-        "yellow_cards": 5,
-        "red_cards": 0
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
       },
       "league_stats": [
         {
@@ -5859,6 +6379,30 @@
             "assists": 5,
             "yellow_cards": 5,
             "red_cards": 0
+          }
+        },
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 84,
+            "name": "Nice",
+            "logo": "https://media.api-sports.io/football/teams/84.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
           }
         }
       ]
@@ -6218,6 +6762,65 @@
       ]
     },
     {
+      "id": 6,
+      "name": "L. Balerdi",
+      "firstname": "Leonardo Julián",
+      "lastname": "Balerdi Rosa",
+      "age": 26,
+      "nationality": "Argentina",
+      "height": "187",
+      "weight": "76",
+      "photo": "https://media.api-sports.io/football/players/6.png",
+      "team": {
+        "id": 81,
+        "name": "Marseille",
+        "logo": "https://media.api-sports.io/football/teams/81.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 27,
+        "lineups": 27,
+        "minutes": 2276,
+        "position": "Defender",
+        "rating": "6.907407",
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 8,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 81,
+            "name": "Marseille",
+            "logo": "https://media.api-sports.io/football/teams/81.png"
+          },
+          "statistics": {
+            "appearances": 27,
+            "lineups": 27,
+            "minutes": 2276,
+            "position": "Defender",
+            "rating": "6.907407",
+            "goals": 0,
+            "assists": 0,
+            "yellow_cards": 8,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
       "id": 716,
       "name": "L. Bittencourt",
       "firstname": "Leonardo Jesus",
@@ -6329,6 +6932,65 @@
             "rating": "7.180000",
             "goals": 4,
             "assists": 1,
+            "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "L. Hernández",
+      "firstname": "Lucas François Bernard",
+      "lastname": "Hernández",
+      "age": 29,
+      "nationality": "France",
+      "height": "184",
+      "weight": "79",
+      "photo": "https://media.api-sports.io/football/players/33.png",
+      "team": {
+        "id": 85,
+        "name": "Paris Saint Germain",
+        "logo": "https://media.api-sports.io/football/teams/85.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 20,
+        "lineups": 14,
+        "minutes": 875,
+        "position": "Defender",
+        "rating": "6.831250",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 2,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 85,
+            "name": "Paris Saint Germain",
+            "logo": "https://media.api-sports.io/football/teams/85.png"
+          },
+          "statistics": {
+            "appearances": 20,
+            "lineups": 14,
+            "minutes": 875,
+            "position": "Defender",
+            "rating": "6.831250",
+            "goals": null,
+            "assists": 0,
             "yellow_cards": 2,
             "red_cards": 0
           }
@@ -6700,25 +7362,25 @@
       "weight": "68",
       "photo": "https://media.api-sports.io/football/players/14.png",
       "team": {
-        "id": 51,
-        "name": "Brighton",
-        "logo": "https://media.api-sports.io/football/teams/51.png"
+        "id": 169,
+        "name": "Eintracht Frankfurt",
+        "logo": "https://media.api-sports.io/football/teams/169.png"
       },
       "league": {
-        "id": 39,
-        "name": "Premier League",
-        "country": "England",
+        "id": 78,
+        "name": "Bundesliga",
+        "country": "Germany",
         "season": 2024
       },
       "statistics": {
-        "appearances": 0,
-        "lineups": 0,
-        "minutes": 0,
+        "appearances": 25,
+        "lineups": 14,
+        "minutes": 367,
         "position": "Midfielder",
-        "rating": null,
-        "goals": 0,
-        "assists": null,
-        "yellow_cards": 0,
+        "rating": "6.775000",
+        "goals": 1,
+        "assists": 1,
+        "yellow_cards": 2,
         "red_cards": 0
       },
       "league_stats": [
@@ -7210,6 +7872,65 @@
       ]
     },
     {
+      "id": 179,
+      "name": "M. Sissoko",
+      "firstname": "Moussa",
+      "lastname": "Sissoko",
+      "age": 36,
+      "nationality": "France",
+      "height": "187",
+      "weight": "83",
+      "photo": "https://media.api-sports.io/football/players/179.png",
+      "team": {
+        "id": 83,
+        "name": "Nantes",
+        "logo": "https://media.api-sports.io/football/teams/83.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
+        "position": "Midfielder",
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 83,
+            "name": "Nantes",
+            "logo": "https://media.api-sports.io/football/teams/83.png"
+          },
+          "statistics": {
+            "appearances": null,
+            "lineups": null,
+            "minutes": null,
+            "position": "Midfielder",
+            "rating": null,
+            "goals": null,
+            "assists": null,
+            "yellow_cards": null,
+            "red_cards": null
+          }
+        }
+      ]
+    },
+    {
       "id": 127,
       "name": "M. ter Stegen",
       "firstname": "Marc-André",
@@ -7499,6 +8220,65 @@
             "goals": 1,
             "assists": 3,
             "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "name": "M. Škriniar",
+      "firstname": "Milan",
+      "lastname": "Škriniar",
+      "age": 30,
+      "nationality": "Slovakia",
+      "height": "188",
+      "weight": "83",
+      "photo": "https://media.api-sports.io/football/players/198.png",
+      "team": {
+        "id": 85,
+        "name": "Paris Saint Germain",
+        "logo": "https://media.api-sports.io/football/teams/85.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 5,
+        "lineups": 4,
+        "minutes": 381,
+        "position": "Defender",
+        "rating": "7.020000",
+        "goals": null,
+        "assists": 0,
+        "yellow_cards": 1,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 85,
+            "name": "Paris Saint Germain",
+            "logo": "https://media.api-sports.io/football/teams/85.png"
+          },
+          "statistics": {
+            "appearances": 5,
+            "lineups": 4,
+            "minutes": 381,
+            "position": "Defender",
+            "rating": "7.020000",
+            "goals": null,
+            "assists": 0,
+            "yellow_cards": 1,
             "red_cards": 0
           }
         }
@@ -8119,6 +8899,65 @@
       ]
     },
     {
+      "id": 153,
+      "name": "O. Dembélé",
+      "firstname": "Masour Ousmane",
+      "lastname": "Dembélé",
+      "age": 28,
+      "nationality": "France",
+      "height": "178",
+      "weight": "67",
+      "photo": "https://media.api-sports.io/football/players/153.png",
+      "team": {
+        "id": 85,
+        "name": "Paris Saint Germain",
+        "logo": "https://media.api-sports.io/football/teams/85.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 30,
+        "lineups": 27,
+        "minutes": 1736,
+        "position": "Attacker",
+        "rating": "7.724137",
+        "goals": 21,
+        "assists": 7,
+        "yellow_cards": 1,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 85,
+            "name": "Paris Saint Germain",
+            "logo": "https://media.api-sports.io/football/teams/85.png"
+          },
+          "statistics": {
+            "appearances": 30,
+            "lineups": 27,
+            "minutes": 1736,
+            "position": "Attacker",
+            "rating": "7.724137",
+            "goals": 21,
+            "assists": 7,
+            "yellow_cards": 1,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
       "id": 180,
       "name": "O. Skipp",
       "firstname": "Oliver William",
@@ -8468,6 +9307,65 @@
             "assists": 0,
             "yellow_cards": 3,
             "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 240,
+      "name": "P. Rosario",
+      "firstname": "Pablo Paulino",
+      "lastname": "Rosario",
+      "age": 29,
+      "nationality": "Netherlands",
+      "height": "188",
+      "weight": "73",
+      "photo": "https://media.api-sports.io/football/players/240.png",
+      "team": {
+        "id": 84,
+        "name": "Nice",
+        "logo": "https://media.api-sports.io/football/teams/84.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 29,
+        "lineups": 24,
+        "minutes": 1794,
+        "position": "Midfielder",
+        "rating": "6.814285",
+        "goals": 3,
+        "assists": 1,
+        "yellow_cards": 6,
+        "red_cards": 1
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 84,
+            "name": "Nice",
+            "logo": "https://media.api-sports.io/football/teams/84.png"
+          },
+          "statistics": {
+            "appearances": 29,
+            "lineups": 24,
+            "minutes": 1794,
+            "position": "Midfielder",
+            "rating": "6.814285",
+            "goals": 3,
+            "assists": 1,
+            "yellow_cards": 6,
+            "red_cards": 1
           }
         }
       ]
@@ -9191,26 +10089,26 @@
       "weight": "82",
       "photo": "https://media.api-sports.io/football/players/74.png",
       "team": {
-        "id": 33,
-        "name": "Manchester United",
-        "logo": "https://media.api-sports.io/football/teams/33.png"
+        "id": 502,
+        "name": "Fiorentina",
+        "logo": "https://media.api-sports.io/football/teams/502.png"
       },
       "league": {
-        "id": 39,
-        "name": "Premier League",
-        "country": "England",
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
         "season": 2024
       },
       "statistics": {
-        "appearances": null,
-        "lineups": null,
-        "minutes": null,
+        "appearances": 2,
+        "lineups": 2,
+        "minutes": 180,
         "position": "Midfielder",
-        "rating": null,
+        "rating": "6.950000",
         "goals": null,
-        "assists": null,
-        "yellow_cards": null,
-        "red_cards": null
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       "league_stats": [
         {
@@ -9317,6 +10215,65 @@
             "goals": 3,
             "assists": 0,
             "yellow_cards": 2,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "name": "S. Diop",
+      "firstname": "Sofiane",
+      "lastname": "Diop",
+      "age": 25,
+      "nationality": "France",
+      "height": "175",
+      "weight": "65",
+      "photo": "https://media.api-sports.io/football/players/107.png",
+      "team": {
+        "id": 84,
+        "name": "Nice",
+        "logo": "https://media.api-sports.io/football/teams/84.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 29,
+        "lineups": 19,
+        "minutes": 1066,
+        "position": "Midfielder",
+        "rating": "6.921428",
+        "goals": 6,
+        "assists": 4,
+        "yellow_cards": 3,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 84,
+            "name": "Nice",
+            "logo": "https://media.api-sports.io/football/teams/84.png"
+          },
+          "statistics": {
+            "appearances": 29,
+            "lineups": 19,
+            "minutes": 1066,
+            "position": "Midfielder",
+            "rating": "6.921428",
+            "goals": 6,
+            "assists": 4,
+            "yellow_cards": 3,
             "red_cards": 0
           }
         }
@@ -9736,6 +10693,65 @@
       ]
     },
     {
+      "id": 139,
+      "name": "S. Umtiti",
+      "firstname": "Samuel Yves",
+      "lastname": "Umtiti",
+      "age": 32,
+      "nationality": "France",
+      "height": "182 cm",
+      "weight": "75 kg",
+      "photo": "https://media.api-sports.io/football/players/139.png",
+      "team": {
+        "id": 79,
+        "name": "Lille",
+        "logo": "https://media.api-sports.io/football/teams/79.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
+        "position": "Defender",
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 79,
+            "name": "Lille",
+            "logo": "https://media.api-sports.io/football/teams/79.png"
+          },
+          "statistics": {
+            "appearances": 0,
+            "lineups": 0,
+            "minutes": 0,
+            "position": "Defender",
+            "rating": null,
+            "goals": 0,
+            "assists": null,
+            "yellow_cards": 0,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
       "id": 48,
       "name": "Saúl",
       "firstname": "Saúl",
@@ -9805,25 +10821,25 @@
       "weight": "68",
       "photo": "https://media.api-sports.io/football/players/137.png",
       "team": {
-        "id": 529,
-        "name": "Barcelona",
-        "logo": "https://media.api-sports.io/football/teams/529.png"
+        "id": 895,
+        "name": "Como",
+        "logo": "https://media.api-sports.io/football/teams/895.png"
       },
       "league": {
-        "id": 140,
-        "name": "La Liga",
-        "country": "Spain",
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
         "season": 2024
       },
       "statistics": {
-        "appearances": 0,
-        "lineups": 0,
-        "minutes": 0,
+        "appearances": 15,
+        "lineups": 12,
+        "minutes": 696,
         "position": "Midfielder",
-        "rating": null,
-        "goals": 0,
-        "assists": null,
-        "yellow_cards": 0,
+        "rating": "6.792307",
+        "goals": null,
+        "assists": 1,
+        "yellow_cards": 4,
         "red_cards": 0
       },
       "league_stats": [
@@ -10787,6 +11803,65 @@
       ]
     },
     {
+      "id": 243,
+      "name": "Z. Aboukhlal",
+      "firstname": "Zakaria",
+      "lastname": "Aboukhlal",
+      "age": 25,
+      "nationality": "Morocco",
+      "height": "179",
+      "weight": "74",
+      "photo": "https://media.api-sports.io/football/players/243.png",
+      "team": {
+        "id": 96,
+        "name": "Toulouse",
+        "logo": "https://media.api-sports.io/football/teams/96.png"
+      },
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "country": "France",
+        "season": 2024
+      },
+      "statistics": {
+        "appearances": 26,
+        "lineups": 24,
+        "minutes": 1907,
+        "position": "Attacker",
+        "rating": "6.776923",
+        "goals": 7,
+        "assists": 2,
+        "yellow_cards": 4,
+        "red_cards": 0
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": 61,
+            "name": "Ligue 1",
+            "country": "France",
+            "season": 2024
+          },
+          "team": {
+            "id": 96,
+            "name": "Toulouse",
+            "logo": "https://media.api-sports.io/football/teams/96.png"
+          },
+          "statistics": {
+            "appearances": 26,
+            "lineups": 24,
+            "minutes": 1907,
+            "position": "Attacker",
+            "rating": "6.776923",
+            "goals": 7,
+            "assists": 2,
+            "yellow_cards": 4,
+            "red_cards": 0
+          }
+        }
+      ]
+    },
+    {
       "id": 53,
       "name": "Á. Correa",
       "firstname": "Ángel Martín",
@@ -10974,25 +12049,25 @@
       "weight": "84",
       "photo": "https://media.api-sports.io/football/players/59.png",
       "team": {
-        "id": 530,
-        "name": "Atletico Madrid",
-        "logo": "https://media.api-sports.io/football/teams/530.png"
+        "id": 489,
+        "name": "AC Milan",
+        "logo": "https://media.api-sports.io/football/teams/489.png"
       },
       "league": {
-        "id": 140,
-        "name": "La Liga",
-        "country": "Spain",
+        "id": 135,
+        "name": "Serie A",
+        "country": "Italy",
         "season": 2024
       },
       "statistics": {
-        "appearances": 0,
-        "lineups": 0,
-        "minutes": 0,
+        "appearances": 16,
+        "lineups": 13,
+        "minutes": 1105,
         "position": "Forward",
-        "rating": null,
-        "goals": 0,
-        "assists": null,
-        "yellow_cards": 0,
+        "rating": "6.950000",
+        "goals": 5,
+        "assists": 0,
+        "yellow_cards": 5,
         "red_cards": 0
       },
       "league_stats": [
@@ -11166,21 +12241,42 @@
     }
   ],
   "limitations": [
-    "The daily request budget is spread across leagues; pages resume on later runs.",
+    "The daily request budget is spread across leagues; each league's pages resume on later runs.",
     "At most three result pages are imported per league on the free plan.",
     "One player record per API-Football ID; league_stats retains separate competition seasons.",
     "This is not a complete Transfermarkt database; transfers, honours and full career histories are not imported."
   ],
   "league_errors": [],
   "last_run_leagues": [
-    "140"
+    "78",
+    "135",
+    "61"
   ],
   "sync_state": {
-    "next_league_index": 2,
-    "next_league_id": "78",
-    "next_page": 1
+    "next_league_index": 5,
+    "next_league_id": "2",
+    "league_pages": {
+      "39": 1,
+      "140": 1,
+      "78": 2,
+      "135": 2,
+      "61": 2,
+      "2": 1,
+      "3": 1,
+      "848": 1,
+      "88": 1,
+      "94": 1,
+      "144": 1,
+      "203": 1,
+      "179": 1,
+      "71": 1,
+      "128": 1,
+      "253": 1,
+      "262": 1,
+      "307": 1,
+      "40": 1,
+      "45": 1
+    }
   },
-  "last_run_completed_leagues": [
-    "140"
-  ]
+  "last_run_completed_leagues": []
 }
