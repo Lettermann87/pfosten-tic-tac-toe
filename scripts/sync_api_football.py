@@ -132,7 +132,10 @@ def main() -> int:
             time.sleep(1.1)
 
     if used==0:
-        print("No API request completed; database and cursor remain unchanged.")
+        print("ERROR: No API request completed; database and cursor remain unchanged.",file=sys.stderr)
+        if errors:
+            print("Check the API-Football account status, subscription and request quota.",file=sys.stderr)
+            return 1
         return 0
 
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
