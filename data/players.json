@@ -1,7 +1,7 @@
 {
   "source": "API-Football v3",
   "season": 2024,
-  "updated_at": "2026-12-25T19:37:05.861087+00:00",
+  "updated_at": "2026-12-25T19:39:49.622708+00:00",
   "leagues_requested": [
     "39",
     "140",
@@ -24,8 +24,8 @@
     "40",
     "45"
   ],
-  "leagues_loaded": 4,
-  "requests_used": 10,
+  "leagues_loaded": 1,
+  "requests_used": 3,
   "players_count": 181,
   "new_players_this_run": 0,
   "players": [
@@ -99,26 +99,26 @@
       "weight": "74",
       "photo": "https://media.api-sports.io/football/players/83.png",
       "team": {
-        "id": 533,
-        "name": "Villarreal",
-        "logo": "https://media.api-sports.io/football/teams/533.png"
+        "id": 45,
+        "name": "Everton",
+        "logo": "https://media.api-sports.io/football/teams/45.png"
       },
       "league": {
-        "id": 140,
-        "name": "La Liga",
-        "country": "Spain",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
-        "appearances": 3,
-        "lineups": 3,
-        "minutes": 203,
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
         "position": "Attacker",
-        "rating": "6.792000",
-        "goals": 2,
-        "assists": 0,
-        "yellow_cards": 1,
-        "red_cards": 0
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
       },
       "league_stats": [
         {
@@ -1681,26 +1681,26 @@
       "weight": "81",
       "photo": "https://media.api-sports.io/football/players/133.png",
       "team": {
-        "id": 529,
-        "name": "Barcelona",
-        "logo": "https://media.api-sports.io/football/teams/529.png"
+        "id": 66,
+        "name": "Aston Villa",
+        "logo": "https://media.api-sports.io/football/teams/66.png"
       },
       "league": {
-        "id": 140,
-        "name": "La Liga",
-        "country": "Spain",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
-        "appearances": 0,
-        "lineups": 0,
-        "minutes": 0,
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
         "position": "Defender",
-        "rating": "7.100000",
-        "goals": 0,
-        "assists": 1,
-        "yellow_cards": 0,
-        "red_cards": 0
+        "rating": null,
+        "goals": null,
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
       },
       "league_stats": [
         {
@@ -2177,26 +2177,26 @@
       "weight": "76",
       "photo": "https://media.api-sports.io/football/players/172.png",
       "team": {
-        "id": 895,
-        "name": "Como",
-        "logo": "https://media.api-sports.io/football/teams/895.png"
+        "id": 45,
+        "name": "Everton",
+        "logo": "https://media.api-sports.io/football/teams/45.png"
       },
       "league": {
-        "id": 135,
-        "name": "Serie A",
-        "country": "Italy",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
-        "appearances": 10,
-        "lineups": 5,
-        "minutes": 10,
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
         "position": "Midfielder",
-        "rating": "5.700000",
+        "rating": null,
         "goals": null,
-        "assists": 0,
-        "yellow_cards": 0,
-        "red_cards": 1
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
       },
       "league_stats": [
         {
@@ -2555,25 +2555,25 @@
       "weight": "68",
       "photo": "https://media.api-sports.io/football/players/249.png",
       "team": {
-        "id": 165,
-        "name": "Borussia Dortmund",
-        "logo": "https://media.api-sports.io/football/teams/165.png"
+        "id": 66,
+        "name": "Aston Villa",
+        "logo": "https://media.api-sports.io/football/teams/66.png"
       },
       "league": {
-        "id": 78,
-        "name": "Bundesliga",
-        "country": "Germany",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
-        "appearances": 16,
+        "appearances": 17,
         "lineups": 11,
-        "minutes": 610,
+        "minutes": 332,
         "position": "Attacker",
-        "rating": "6.678571",
+        "rating": "6.761538",
         "goals": 3,
         "assists": 0,
-        "yellow_cards": 1,
+        "yellow_cards": 0,
         "red_cards": 0
       },
       "league_stats": [
@@ -2815,25 +2815,25 @@
       "weight": "76",
       "photo": "https://media.api-sports.io/football/players/547.png",
       "team": {
-        "id": 547,
-        "name": "Girona",
-        "logo": "https://media.api-sports.io/football/teams/547.png"
+        "id": 33,
+        "name": "Manchester United",
+        "logo": "https://media.api-sports.io/football/teams/33.png"
       },
       "league": {
-        "id": 140,
-        "name": "La Liga",
-        "country": "Spain",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
-        "appearances": 32,
-        "lineups": 24,
-        "minutes": 1438,
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
         "position": "Midfielder",
-        "rating": "6.828000",
-        "goals": 2,
-        "assists": 2,
-        "yellow_cards": 5,
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
         "red_cards": 0
       },
       "league_stats": [
@@ -3429,14 +3429,14 @@
       "weight": "70",
       "photo": "https://media.api-sports.io/football/players/105.png",
       "team": {
-        "id": 489,
-        "name": "AC Milan",
-        "logo": "https://media.api-sports.io/football/teams/489.png"
+        "id": 36,
+        "name": "Fulham",
+        "logo": "https://media.api-sports.io/football/teams/36.png"
       },
       "league": {
-        "id": 135,
-        "name": "Serie A",
-        "country": "Italy",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
@@ -5306,24 +5306,24 @@
       "weight": "75",
       "photo": "https://media.api-sports.io/football/players/131.png",
       "team": {
-        "id": 533,
-        "name": "Villarreal",
-        "logo": "https://media.api-sports.io/football/teams/533.png"
+        "id": 36,
+        "name": "Fulham",
+        "logo": "https://media.api-sports.io/football/teams/36.png"
       },
       "league": {
-        "id": 140,
-        "name": "La Liga",
-        "country": "Spain",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
-        "appearances": 0,
-        "lineups": 0,
-        "minutes": 0,
+        "appearances": 26,
+        "lineups": 14,
+        "minutes": 358,
         "position": "Defender",
-        "rating": null,
-        "goals": 0,
-        "assists": null,
+        "rating": "6.500000",
+        "goals": null,
+        "assists": 0,
         "yellow_cards": 0,
         "red_cards": 0
       },
@@ -5389,26 +5389,26 @@
       "weight": "70",
       "photo": "https://media.api-sports.io/football/players/583.png",
       "team": {
-        "id": 529,
-        "name": "Barcelona",
-        "logo": "https://media.api-sports.io/football/teams/529.png"
+        "id": 49,
+        "name": "Chelsea",
+        "logo": "https://media.api-sports.io/football/teams/49.png"
       },
       "league": {
-        "id": 140,
-        "name": "La Liga",
-        "country": "Spain",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
-        "appearances": null,
-        "lineups": null,
-        "minutes": null,
+        "appearances": 12,
+        "lineups": 7,
+        "minutes": 382,
         "position": "Forward",
-        "rating": null,
-        "goals": null,
-        "assists": null,
-        "yellow_cards": null,
-        "red_cards": null
+        "rating": "6.791666",
+        "goals": 1,
+        "assists": 1,
+        "yellow_cards": 2,
+        "red_cards": 0
       },
       "league_stats": [
         {
@@ -6700,25 +6700,25 @@
       "weight": "68",
       "photo": "https://media.api-sports.io/football/players/14.png",
       "team": {
-        "id": 169,
-        "name": "Eintracht Frankfurt",
-        "logo": "https://media.api-sports.io/football/teams/169.png"
+        "id": 51,
+        "name": "Brighton",
+        "logo": "https://media.api-sports.io/football/teams/51.png"
       },
       "league": {
-        "id": 78,
-        "name": "Bundesliga",
-        "country": "Germany",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
-        "appearances": 25,
-        "lineups": 14,
-        "minutes": 367,
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
         "position": "Midfielder",
-        "rating": "6.775000",
-        "goals": 1,
-        "assists": 1,
-        "yellow_cards": 2,
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
         "red_cards": 0
       },
       "league_stats": [
@@ -6783,25 +6783,25 @@
       "weight": "89",
       "photo": "https://media.api-sports.io/football/players/532.png",
       "team": {
-        "id": 157,
-        "name": "Bayern München",
-        "logo": "https://media.api-sports.io/football/teams/157.png"
+        "id": 33,
+        "name": "Manchester United",
+        "logo": "https://media.api-sports.io/football/teams/33.png"
       },
       "league": {
-        "id": 78,
-        "name": "Bundesliga",
-        "country": "Germany",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
-        "appearances": 0,
-        "lineups": 0,
-        "minutes": 0,
+        "appearances": 30,
+        "lineups": 28,
+        "minutes": 2128,
         "position": "Defender",
-        "rating": null,
-        "goals": 0,
-        "assists": null,
-        "yellow_cards": 0,
+        "rating": "6.913793",
+        "goals": 2,
+        "assists": 0,
+        "yellow_cards": 3,
         "red_cards": 0
       },
       "league_stats": [
@@ -7810,25 +7810,25 @@
       "weight": "63",
       "photo": "https://media.api-sports.io/football/players/545.png",
       "team": {
-        "id": 157,
-        "name": "Bayern München",
-        "logo": "https://media.api-sports.io/football/teams/157.png"
+        "id": 33,
+        "name": "Manchester United",
+        "logo": "https://media.api-sports.io/football/teams/33.png"
       },
       "league": {
-        "id": 78,
-        "name": "Bundesliga",
-        "country": "Germany",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
-        "appearances": 0,
-        "lineups": 0,
-        "minutes": 0,
+        "appearances": 37,
+        "lineups": 34,
+        "minutes": 2848,
         "position": "Defender",
-        "rating": null,
-        "goals": 0,
-        "assists": null,
-        "yellow_cards": 0,
+        "rating": "6.980555",
+        "goals": null,
+        "assists": 1,
+        "yellow_cards": 3,
         "red_cards": 0
       },
       "league_stats": [
@@ -9191,26 +9191,26 @@
       "weight": "82",
       "photo": "https://media.api-sports.io/football/players/74.png",
       "team": {
-        "id": 502,
-        "name": "Fiorentina",
-        "logo": "https://media.api-sports.io/football/teams/502.png"
+        "id": 33,
+        "name": "Manchester United",
+        "logo": "https://media.api-sports.io/football/teams/33.png"
       },
       "league": {
-        "id": 135,
-        "name": "Serie A",
-        "country": "Italy",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
-        "appearances": 2,
-        "lineups": 2,
-        "minutes": 180,
+        "appearances": null,
+        "lineups": null,
+        "minutes": null,
         "position": "Midfielder",
-        "rating": "6.950000",
+        "rating": null,
         "goals": null,
-        "assists": 0,
-        "yellow_cards": 0,
-        "red_cards": 0
+        "assists": null,
+        "yellow_cards": null,
+        "red_cards": null
       },
       "league_stats": [
         {
@@ -9947,25 +9947,25 @@
       "weight": "71",
       "photo": "https://media.api-sports.io/football/players/23.png",
       "team": {
-        "id": 548,
-        "name": "Real Sociedad",
-        "logo": "https://media.api-sports.io/football/teams/548.png"
+        "id": 50,
+        "name": "Manchester City",
+        "logo": "https://media.api-sports.io/football/teams/50.png"
       },
       "league": {
-        "id": 140,
-        "name": "La Liga",
-        "country": "Spain",
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
         "season": 2024
       },
       "statistics": {
-        "appearances": 38,
-        "lineups": 33,
-        "minutes": 2743,
+        "appearances": 0,
+        "lineups": 0,
+        "minutes": 0,
         "position": "Attacker",
-        "rating": "7.113513",
-        "goals": 2,
-        "assists": 5,
-        "yellow_cards": 4,
+        "rating": null,
+        "goals": 0,
+        "assists": null,
+        "yellow_cards": 0,
         "red_cards": 0
       },
       "league_stats": [
@@ -11166,28 +11166,17 @@
     }
   ],
   "limitations": [
-    "Quota-limited player/statistics import; at most three pages per league on the free plan.",
-    "One player record is kept per API-Football ID, with separate league_stats entries.",
-    "Not a complete Transfermarkt database.",
-    "Transfers, honours and full career histories are not imported."
+    "One league is processed per daily run to respect API quotas.",
+    "At most three result pages per league on the free plan.",
+    "One player record per API-Football ID; league_stats retains separate competition seasons.",
+    "This is not a complete Transfermarkt database; transfers, honours and full career histories are not imported."
   ],
-  "league_errors": [
-    "league 135, page 2: HTTP 429: API request limit reached.",
-    "league 61, page 1: HTTP 429: API request limit reached.",
-    "league 2, page 1: HTTP 429: API request limit reached.",
-    "league 3, page 1: HTTP 429: API request limit reached.",
-    "league 848, page 1: HTTP 429: API request limit reached.",
-    "league 88, page 1: HTTP 429: API request limit reached.",
-    "league 94, page 1: HTTP 429: API request limit reached.",
-    "league 144, page 1: HTTP 429: API request limit reached.",
-    "league 203, page 1: HTTP 429: API request limit reached.",
-    "league 179, page 1: HTTP 429: API request limit reached.",
-    "league 71, page 1: HTTP 429: API request limit reached.",
-    "league 128, page 1: HTTP 429: API request limit reached.",
-    "league 253, page 1: HTTP 429: API request limit reached.",
-    "league 262, page 1: HTTP 429: API request limit reached.",
-    "league 307, page 1: HTTP 429: API request limit reached.",
-    "league 40, page 1: HTTP 429: API request limit reached.",
-    "league 45, page 1: HTTP 429: API request limit reached."
-  ]
+  "league_errors": [],
+  "last_run_leagues": [
+    "39"
+  ],
+  "sync_state": {
+    "next_league_index": 1,
+    "next_league_id": "140"
+  }
 }
