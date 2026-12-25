@@ -3,7 +3,7 @@
 
 Required: API_FOOTBALL_KEY
 Optional:
-  API_FOOTBALL_SEASON=2026
+  API_FOOTBALL_SEASON=2024 (Free plan supports 2022-2024)
   API_FOOTBALL_LEAGUES=39,140,78,135,61
   API_FOOTBALL_MAX_PAGES=3
   API_FOOTBALL_MAX_REQUESTS=80
@@ -22,7 +22,7 @@ import requests
 
 BASE_URL = "https://v3.football.api-sports.io"
 API_KEY = os.getenv("API_FOOTBALL_KEY", "").strip()
-SEASON = int(os.getenv("API_FOOTBALL_SEASON", "2026"))
+SEASON = int(os.getenv("API_FOOTBALL_SEASON", "2024"))
 LEAGUES = [x.strip() for x in os.getenv("API_FOOTBALL_LEAGUES", "39,140,78,135,61").split(",") if x.strip()]
 MAX_PAGES = min(3, max(1, int(os.getenv("API_FOOTBALL_MAX_PAGES", "3"))))
 MAX_REQUESTS = max(1, int(os.getenv("API_FOOTBALL_MAX_REQUESTS", "80")))
@@ -90,6 +90,9 @@ def main() -> int:
     if not LEAGUES:
         print("No league IDs configured.", file=sys.stderr)
         return 2
+    if SEASON not in (2022, 2023, 2024):
+        print("Free API-Football plans support seasons 2022, 2023 and 2024 only.", file=sys.stderr)
+        return 2
 
     session = requests.Session()
     session.headers.update({"x-apisports-key": API_KEY})
@@ -104,15 +107,11 @@ def main() -> int:
                 print(f"Script request cap reached ({MAX_REQUESTS}).")
                 break
             try:
-                payload = api_get(
-                    session, "players",
-                    {"league": league_id, "season": SEASON, "page": page},
-                )
+                payload = api_get(session, "players", {"league": league_id, "season": SEASON, "page": page})
                 requests_used += 1
             except (requests.RequestException, ValueError, ApiError) as exc:
                 print(f"Warning: league {league_id}, page {page}: {exc}", file=sys.stderr)
                 break
-
             response = payload.get("response") or []
             for item in response:
                 record = normalize_player(item, league_id)
