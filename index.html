@@ -17,13 +17,13 @@ button.secondary{background:#26364b;color:#f3f6fb;border:1px solid #3b506b}
 button:disabled{opacity:.45;cursor:not-allowed}
 .players{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .player{padding:10px;border:1px solid var(--line);border-radius:12px;background:#101b2b}.player.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.score{font-size:12px;color:var(--muted)}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:14px;padding:9px;border-radius:18px;background:linear-gradient(145deg,#173b35,#102b29);border:1px solid #326454;box-shadow:inset 0 0 24px #071a1880}
-.cell{min-height:148px;background:linear-gradient(160deg,#20384a,#142638);border:1px solid #49677a;border-radius:12px;padding:10px 7px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;gap:8px;white-space:normal;box-shadow:0 3px 8px #0004;transition:transform .15s,border-color .15s}
+.score{font-size:12px;color:var(--muted)}.board{display:grid;grid-template-columns:minmax(76px,.8fr) repeat(3,minmax(0,1fr));gap:5px;margin-top:14px;padding:8px;border-radius:16px;background:#102b29;border:1px solid #326454;box-shadow:inset 0 0 24px #071a1880}.axis-head{display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 4px;min-height:54px;background:#24483f;border:1px solid #477b68;border-radius:9px;color:#bcebd7;font-size:12px;font-weight:800;overflow-wrap:anywhere}.axis-head.corner{background:#172a38;border-color:#344b5e;color:#aabaca;font-size:10px}
+.cell{min-height:112px;background:linear-gradient(160deg,#20384a,#142638);border:1px solid #49677a;border-radius:12px;padding:10px 7px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;gap:8px;white-space:normal;box-shadow:0 3px 8px #0004;transition:transform .15s,border-color .15s}
 .cell:not(:disabled):hover{border-color:var(--accent);transform:translateY(-2px)}
 .cell:disabled{opacity:1;color:#fff;background:linear-gradient(150deg,#254a42,#1a3734);border-color:#4b9b7c}.cell .versus{font-size:12px;color:#c3d6e5;line-height:1.4;font-weight:650}.cell .answer{font-size:14px;font-weight:800;color:#8ff0bd;overflow-wrap:anywhere}.cell .pick{font-size:11px;color:#91a9b8;text-transform:uppercase;letter-spacing:.08em}.cell:disabled .pick{display:none}
 .small{font-size:12px;color:var(--muted)}.status{min-height:24px;margin-top:10px;color:var(--accent)}.error{color:var(--danger)}
 details{color:var(--muted)}summary{cursor:pointer}.hidden{display:none!important}
-@media(max-width:520px){main{padding:16px 10px 32px}.panel{padding:12px}.board{gap:5px;padding:6px}.cell{min-height:116px;padding:7px 4px}.cell .versus{font-size:10px}.cell .answer{font-size:12px}}
+@media(max-width:520px){main{padding:16px 10px 32px}.panel{padding:12px}.board{grid-template-columns:minmax(62px,.75fr) repeat(3,minmax(0,1fr));gap:4px;padding:5px}.axis-head{font-size:10px;padding:5px 2px;min-height:48px}.cell{min-height:96px;padding:6px 3px}.cell .versus{font-size:10px}.cell .answer{font-size:12px}}
 </style></head>
 <body><main>
 <div class="top"><div><h1>⚽ Pfosten Tic Tac Toe</h1><div class="sub">Fußballwissen trifft auf drei gewinnt. · Jetzt spielbereit</div></div><span id="dbCount" class="small">Datenbank wird geladen …</span></div>
@@ -31,7 +31,7 @@ details{color:var(--muted)}summary{cursor:pointer}.hidden{display:none!important
 <h2>Neues Spiel</h2>
 <div class="row"><div><label for="opponentMode">Gegner</label><select id="opponentMode"><option value="human">Menschliche Spieler</option><option value="computer">Gegen den Computer</option></select></div><div><label for="playerCount">Anzahl Spieler</label><select id="playerCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><label for="roundMode">Spielmodus</label><select id="roundMode"><option value="single">Eine Runde</option><option value="series">Best of 3</option></select></div></div>
 <div id="nameFields" class="row"></div>
-<div class="row"><div><label for="humanName">Dein Name (gegen Computer)</label><input id="humanName" value="Du" maxlength="24"></div><div><label for="axisA">Zeilen-Kategorie</label><select id="axisA"></select></div><div><label for="axisB">Spalten-Kategorie</label><select id="axisB"></select></div></div>
+<div class="row"><div><label for="difficulty">Grid-Schwierigkeit</label><select id="difficulty"><option value="easy">Leicht – mindestens 5 Lösungen je Feld</option><option value="medium" selected>Mittel – mindestens 2 Lösungen je Feld</option><option value="hard">Schwer – mindestens 1 Lösung je Feld</option></select></div><div><label for="humanName">Dein Name (gegen Computer)</label><input id="humanName" value="Du" maxlength="24"></div><div><label for="axisA">Zeilen-Kategorie</label><select id="axisA"></select></div><div><label for="axisB">Spalten-Kategorie</label><select id="axisB"></select></div></div>
 <button id="start">Spiel starten</button><div class="small" style="margin-top:9px">Jedes Feld verlangt einen Spieler, der beide angezeigten Kriterien erfüllt. Ein Spieler darf pro Runde nur einmal verwendet werden.</div>
 </section>
 <section class="panel hidden" id="game">
@@ -59,14 +59,34 @@ function makeNames(){const n=+$("playerCount").value; $("nameFields").innerHTML=
 function setupAxes(){const keys=Object.keys(categories);for(const id of ["axisA","axisB"]){$(id).innerHTML=keys.map(k=>'<option>'+k+'</option>').join("")} $("axisB").value="Nationalität"}
 function startGame(){if(players.length<10){$("status").textContent="Zu wenige Spielerdaten – Datenbank prüfen.";return}
 const vsComputer=$("opponentMode").value==="computer",n=vsComputer?2:+$("playerCount").value;game={vsComputer,names:vsComputer?[$("humanName").value.trim()||"Du","Computer"]:Array.from({length:n},(_,i)=>$("pname"+i).value.trim()||"Spieler "+(i+1)),scores:Array(n).fill(0),turn:0,mode:$("roundMode").value,axes:[$("axisA").value,$("axisB").value]};round=1;roundWins=[];$("setup").classList.add("hidden");$("game").classList.remove("hidden");newRound()}
-function newRound(){selected=-1;used=new Set();$("answer").value="";$("status").textContent="";$("back").classList.add("hidden");
-const [a,b]=game.axes;const rows=random3(values(a)),cols=random3(values(b));if(rows.length<3||cols.length<3){$("status").textContent="Für diese Kategorien sind nicht genügend verschiedene Werte vorhanden.";return}
-game.rows=rows;game.cols=cols;game.cells=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=(round-1)%game.names.length;
-$("roundLabel").textContent="Runde "+round+(game.mode==="series"?" · Best of 3":"");render()}
+function buildValidGrid(a,b,difficulty){
+const min={easy:5,medium:2,hard:1}[difficulty]||2;
+const rowValues=values(a),colValues=values(b);if(rowValues.length<3||colValues.length<3)return null;
+const lookup=new Map();
+for(const p of players){const x=categories[a](p),y=categories[b](p);if(!x||!y)continue;const key=x+"\\u0000"+y;lookup.set(key,(lookup.get(key)||0)+1)}
+let best=null,bestScore=-1;
+for(let attempt=0;attempt<3500;attempt++){
+const rows=random3(rowValues),cols=random3(colValues);if(rows.length!==3||cols.length!==3)continue;
+const counts=rows.flatMap(x=>cols.map(y=>lookup.get(x+"\\u0000"+y)||0));
+const score=Math.min(...counts);
+if(score>bestScore){bestScore=score;best={rows,cols,counts}}
+if(score>=min)return best;
+}
+return null;
+}
+function newRound(){selected=-1;used=new Set();$("answer").value="";$("status").textContent="Prüfe ein neues Grid …";$("back").classList.add("hidden");
+const [a,b]=game.axes;const grid=buildValidGrid(a,b,$("difficulty").value);
+if(!grid){$("status").textContent="Kein gültiges Grid für diese Kategorien und Schwierigkeit gefunden. Wähle andere Kategorien oder einen leichteren Schwierigkeitsgrad.";return}
+game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cells=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=0;
+$("roundLabel").textContent="Runde "+round+(game.mode==="series"?" · Best of 3":"")+" · "+$("difficulty").selectedOptions[0].textContent;
+$("status").textContent="Grid geprüft: Alle 9 Felder haben mindestens "+Math.min(...grid.counts)+" passende Spieler.";render()}
 function render(){const [a,b]=game.axes;$("scoreboard").innerHTML=game.names.map((name,i)=>'<div class="player '+(i===game.turn?'active':'')+'"><b>'+escapeHtml(name)+'</b><div class="score">'+game.scores[i]+' Punkt(e)</div></div>').join("");
 $("turn").textContent="Am Zug: "+game.names[game.turn];$("board").innerHTML="";
 $("answer").disabled=game.vsComputer&&game.turn===1;$("submit").disabled=game.vsComputer&&game.turn===1;
-for(let i=0;i<9;i++){const r=Math.floor(i/3),c=i%3,cell=document.createElement("button");cell.className="cell secondary";cell.disabled=!!game.cells[i];cell.innerHTML='<span class="versus">'+escapeHtml(a+": "+game.rows[r])+'<br>×<br>'+escapeHtml(b+": "+game.cols[c])+'</span><span class="answer">'+(game.cells[i]?escapeHtml(game.cells[i]):"Feld auswählen")+'</span>';cell.onclick=()=>{if(game.vsComputer&&game.turn===1)return;selected=i;$("selectedCell").textContent="Gesucht: Spieler mit "+a+" „"+game.rows[r]+"“ und "+b+" „"+game.cols[c]+"“";$("answer").focus()};$("board").append(cell)}
+const corner=document.createElement("div");corner.className="axis-head corner";corner.textContent="Kriterien";$("board").append(corner);
+for(let c=0;c<3;c++){const h=document.createElement("div");h.className="axis-head";h.textContent=game.cols[c];$("board").append(h)}
+for(let r=0;r<3;r++){const rh=document.createElement("div");rh.className="axis-head";rh.textContent=game.rows[r];$("board").append(rh);
+for(let c=0;c<3;c++){const i=r*3+c,cell=document.createElement("button");cell.className="cell secondary";cell.disabled=!!game.cells[i];cell.innerHTML='<span class="versus">'+escapeHtml(a)+' × '+escapeHtml(b)+'</span><span class="answer">'+(game.cells[i]?escapeHtml(game.cells[i]):'<span class="pick">Spieler wählen</span>')+'</span><span class="small">'+game.validCounts[i]+' mögliche Spieler</span>';cell.onclick=()=>{if(game.vsComputer&&game.turn===1)return;selected=i;$("selectedCell").textContent="Gesucht: "+a+" „"+game.rows[r]+"“ und "+b+" „"+game.cols[c]+"“ · "+game.validCounts[i]+" mögliche Spieler";$("answer").focus()};$("board").append(cell)}}
 $("playerOptions").innerHTML=players.map(p=>'<option value="'+escapeAttr(p.name)+'">').join("")}
 function norm(s){return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]/g,"")}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
