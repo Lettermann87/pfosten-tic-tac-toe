@@ -1,0 +1,15 @@
+{
+  "source": "API-Football v3",
+  "season": 2026,
+  "updated_at": null,
+  "leagues_requested": [39, 140, 78, 135, 61],
+  "leagues_loaded": 0,
+  "requests_used": 0,
+  "players_count": 0,
+  "players": [],
+  "limitations": [
+    "Initial empty dataset; populated by the scheduled GitHub Actions workflow.",
+    "Quota-limited player/statistics import, not a complete Transfermarkt database.",
+    "Transfers, honours and full career histories are not imported by this script."
+  ]
+}
