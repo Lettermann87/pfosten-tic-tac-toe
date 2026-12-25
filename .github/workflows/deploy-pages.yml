@@ -27,6 +27,18 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Validate game JavaScript
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r"<script>([\\s\\S]*?)</script>", html)
+          if not match:
+              raise SystemExit("Game script not found")
+          Path("/tmp/game.js").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/game.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
