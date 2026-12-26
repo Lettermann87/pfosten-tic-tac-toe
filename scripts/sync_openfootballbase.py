@@ -42,20 +42,27 @@ def safe_extract(archive: tarfile.TarFile, destination: Path) -> None:
 
 
 def load_release_archive(session: requests.Session, work: Path) -> tuple[Path, dict]:
-    response = session.get(REPO_API, timeout=45)
-    response.raise_for_status()
-    release = response.json()
-    assets = release.get("assets", [])
-    asset = next((a for a in assets if a.get("name", "").endswith("-data.tar.gz")), None)
-    if not asset:
-        raise RuntimeError("Latest OpenFootballBase release has no *-data.tar.gz asset")
-    archive_path = work / asset["name"]
-    with session.get(asset["browser_download_url"], stream=True, timeout=(30, 180)) as download:
+    # The repository's REST API endpoint is not consistently exposed by
+    # GitHub's release API; the stable /releases/latest/download URL redirects
+    # directly to the current immutable release asset.
+    download_url = (
+        "https://github.com/florentfougeres/OpenFootballBase-Data/"
+        "releases/latest/download/openfootballbase-data.tar.gz"
+    )
+    archive_path = work / "openfootballbase-data.tar.gz"
+    with session.get(download_url, stream=True, timeout=(30, 240)) as download:
         download.raise_for_status()
+        final_url = download.url
         with archive_path.open("wb") as out:
             for chunk in download.iter_content(1024 * 1024):
                 if chunk:
                     out.write(chunk)
+    tag_match = re.search(r"/download/([^/]+)/", final_url)
+    tag = tag_match.group(1) if tag_match else "latest"
+    release = {
+        "tag_name": tag,
+        "html_url": f"https://github.com/florentfougeres/OpenFootballBase-Data/releases/tag/{tag}",
+    }
     extracted = work / "dataset"
     extracted.mkdir()
     with tarfile.open(archive_path, "r:gz") as archive:
@@ -79,7 +86,6 @@ def load_release_archive(session: requests.Session, work: Path) -> tuple[Path, d
             if actual.lower() != str(digest).lower():
                 raise RuntimeError(f"SHA-256 mismatch for {rel}")
     return extracted, release
-
 
 def find_squad_files(root: Path) -> list[Path]:
     files = [p for p in root.rglob("*.parquet") if "squad" in p.parts]
