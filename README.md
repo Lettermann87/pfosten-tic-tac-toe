@@ -25,3 +25,13 @@ Der kostenlose API-Plan ist begrenzt. Die Datenbank wird deshalb schrittweise er
 - `data/players.json` – Spielerdaten
 - `scripts/sync_api_football.py` – inkrementeller Datenimport
 - `.github/workflows/update-football-data.yml` – täglicher Import
+
+## OpenFootballBase (zusätzliche Datenquelle)
+
+Ein separater GitHub-Actions-Workflow lädt wöchentlich das aktuelle OpenFootballBase-Release und ergänzt historische Kaderzugehörigkeiten, Vereine, Positionen und Nationalitäten. Die API-Football-Daten und deren Statistiken bleiben erhalten. Spieler werden nach Wikidata-QID gruppiert, soweit die Quelle eine QID liefert; bei fehlender QID wird ein normalisierter Name verwendet.
+
+Die Daten werden aus dem öffentlichen Release-Archiv gelesen (Parquet, Manifest und Schema). Der Importer prüft verfügbare SHA-256-Prüfsummen und erzeugt kompakte Spielerdatensätze. Die erste Integration importiert Kader-/Vereinsverläufe; Transferlisten, Titel und Auszeichnungen sind noch nicht als spielbare Kategorien eingebunden.
+
+**Quellen und Lizenzhinweise:** OpenFootballBase-Data: https://github.com/florentfougeres/OpenFootballBase-Data. Wikipedia-Inhalte stehen unter CC BY-SA 4.0, Wikidata unter CC0 und OpenFootball-Daten sind gemeinfrei. Die importierten Daten werden für das Spiel zusammengeführt und normalisiert. Lizenz: https://creativecommons.org/licenses/by-sa/4.0/.
+
+Workflow: `.github/workflows/update-openfootballbase.yml` (wöchentlich montags, zusätzlich manuell ausführbar).
