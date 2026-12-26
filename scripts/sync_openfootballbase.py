@@ -47,7 +47,7 @@ def load_release_archive(session: requests.Session, work: Path) -> tuple[Path, d
     # directly to the current immutable release asset.
     download_url = (
         "https://github.com/florentfougeres/OpenFootballBase-Data/"
-        "releases/latest/download/openfootballbase-data.tar.gz"
+        "releases/download/data-1.54.0/openfootballbase-data.tar.gz"
     )
     archive_path = work / "openfootballbase-data.tar.gz"
     with session.get(download_url, stream=True, timeout=(30, 240)) as download:
