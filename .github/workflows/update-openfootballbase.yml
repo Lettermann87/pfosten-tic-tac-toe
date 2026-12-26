@@ -2,6 +2,12 @@ name: Update OpenFootballBase player data
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/sync_openfootballbase.py"
+      - ".github/workflows/update-openfootballbase.yml"
   schedule:
     - cron: "43 5 * * 1"
 
