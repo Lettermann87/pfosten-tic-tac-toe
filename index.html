@@ -64,7 +64,8 @@ function makeNames(){const n=+$("playerCount").value; $("nameFields").innerHTML=
 function setupAxes(){
 const keys=categories;
 for(const id of ["axisA","axisB"]){$(id).innerHTML=keys.map(k=>'<option>'+k+'</option>').join("")}
-$("axisA").value="Position";\n$("axisB").value="Nationalität";
+$("axisA").value="Position";
+$("axisB").value="Nationalität";
 function checkAxes(){
 const same=$("axisA").value===$("axisB").value;
 $("setupStatus").textContent=same?"Bitte zwei unterschiedliche Kategorien auswählen – Verein × Verein ist nicht möglich.":"";
