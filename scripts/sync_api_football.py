@@ -14,7 +14,7 @@ import requests
 BASE_URL="https://v3.football.api-sports.io"
 API_KEY=os.getenv("API_FOOTBALL_KEY","").strip()
 SEASONS=[int(x.strip()) for x in os.getenv("API_FOOTBALL_SEASONS",os.getenv("API_FOOTBALL_SEASON","2022,2023,2024")).split(",") if x.strip()]
-DEFAULT_LEAGUES="39,140,78,135,61,2,3,848,88,94,144,203,179,71,128,253,262,307,40,45"
+DEFAULT_LEAGUES="39,140,78,135,61,2,3,848,88,94,144,203,179,71,128,253,262,307,40,45,41,42,62,79,89,95,136,141,145,204,72"
 LEAGUES=[x.strip() for x in os.getenv("API_FOOTBALL_LEAGUES",DEFAULT_LEAGUES).split(",") if x.strip()]
 MAX_PAGES=min(3,max(1,int(os.getenv("API_FOOTBALL_MAX_PAGES","3"))))
 MAX_REQUESTS=max(1,int(os.getenv("API_FOOTBALL_MAX_REQUESTS","3")))
