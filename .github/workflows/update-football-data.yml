@@ -8,7 +8,7 @@ on:
     branches:
       - main
     paths:
-      - "scripts/**"
+      - "scripts/sync_api_football.py"
       - ".github/workflows/update-football-data.yml"
 
 permissions:
