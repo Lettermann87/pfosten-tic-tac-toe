@@ -123,9 +123,15 @@ def main() -> int:
                 if col and col not in selected:
                     selected.append(col)
             sql_cols = ", ".join('"' + c.replace('"', '""') + '"' for c in selected)
-            rows = con.execute(
-                f"SELECT {sql_cols} FROM read_parquet([{escaped}], union_by_name=true)"
-            ).fetchall()
+            rows = []
+            for squad_file in squad_files:
+                file_path = "'" + str(squad_file).replace("'", "''") + "'"
+                season_match = re.search(r"(20\d{2})[-/](\d{2,4})", squad_file.name)
+                path_season = (season_match.group(1) + "-" + season_match.group(2)) if season_match else ""
+                file_rows = con.execute(
+                    f"SELECT {sql_cols} FROM read_parquet({file_path}, union_by_name=true)"
+                ).fetchall()
+                rows.extend(tuple(row) + (path_season,) for row in file_rows)
         finally:
             con.close()
 
@@ -145,10 +151,7 @@ def main() -> int:
             key = "qid:" + str(qid) if qid else "name:" + norm(name)
             if key == "name:":
                 continue
-            season = val(row, season_col)
-            if not season:
-                match = re.search(r"(20\d{2})[-/](\d{2,4})", " ".join(str(p) for p in squad_files))
-                season = (match.group(1) + "-" + match.group(2)) if match else ""
+            season = val(row, season_col) or row[-1]
             season = str(season or "")
             item = grouped.setdefault(key, {
                 "id": "ofb:" + str(qid) if qid else "ofb-name:" + norm(name),
