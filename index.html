@@ -64,7 +64,7 @@ function makeNames(){const n=+$("playerCount").value; $("nameFields").innerHTML=
 function setupAxes(){
 const keys=categories;
 for(const id of ["axisA","axisB"]){$(id).innerHTML=keys.map(k=>'<option>'+k+'</option>').join("")}
-$("axisB").value="Nationalität";
+$("axisA").value="Position";\n$("axisB").value="Nationalität";
 function checkAxes(){
 const same=$("axisA").value===$("axisB").value;
 $("setupStatus").textContent=same?"Bitte zwei unterschiedliche Kategorien auswählen – Verein × Verein ist nicht möglich.":"";
@@ -86,17 +86,22 @@ function buildValidGrid(a,b,difficulty){
   const xs=categoryValues(p,a),ys=categoryValues(p,b);
   for(const x of xs)for(const y of ys){const key=JSON.stringify([x,y]);lookup.set(key,(lookup.get(key)||0)+1)}
  }
- // Suche zuerst drei Zeilen, für die mindestens drei gemeinsame Spalten existieren.
- // Das ist zuverlässiger als zwei völlig unabhängige Zufallsstichproben.
- const attempts=Math.min(100000,Math.max(20000,rowValues.length*rowValues.length*4));
- let best=null,bestScore=-1;
- for(let attempt=0;attempt<attempts;attempt++){
-  const rows=random3(rowValues);if(rows.length!==3)continue;
-  const eligible=colValues.filter(y=>rows.every(x=>(lookup.get(JSON.stringify([x,y]))||0)>=min));
-  if(eligible.length>=3){const cols=random3(eligible);const counts=rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))||0));return {rows,cols,counts}}
-  const score=eligible.length;if(score>bestScore){bestScore=score;best={rows,eligible}}
+ // Alle Zeilen-Dreierkombinationen prüfen: keine Zufallstreffer und keine verpassten Grids.
+ for(let i=rowValues.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rowValues[i],rowValues[j]]=[rowValues[j],rowValues[i]]}
+ for(let i=colValues.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[colValues[i],colValues[j]]=[colValues[j],colValues[i]]}
+ for(let i=0;i<rowValues.length-2;i++){
+  for(let j=i+1;j<rowValues.length-1;j++){
+   for(let k=j+1;k<rowValues.length;k++){
+    const rows=[rowValues[i],rowValues[j],rowValues[k]];
+    const eligible=colValues.filter(y=>rows.every(x=>(lookup.get(JSON.stringify([x,y]))||0)>=min));
+    if(eligible.length>=3){
+     const cols=eligible.slice(0,3);
+     const counts=rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))||0));
+     return {rows,cols,counts};
+    }
+   }
+  }
  }
- // Falls die gewählte Schwierigkeit nicht erreichbar ist, kein ungültiges Grid starten.
  return null;
 }
 function newRound(){selected=-1;used=new Set();$("answer").value="";$("status").textContent="Prüfe ein neues Grid …";$("back").classList.add("hidden");
