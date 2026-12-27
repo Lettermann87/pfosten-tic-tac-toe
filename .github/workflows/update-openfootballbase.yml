@@ -2,6 +2,8 @@ name: Update OpenFootballBase player data
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"
 
 permissions:
   contents: write
@@ -16,23 +18,33 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Download latest OpenFootballBase release
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/openfootballbase"
+          gh release download --repo florentfougeres/OpenFootballBase-Data \
+            --pattern "*-data.tar.gz" --dir "$RUNNER_TEMP/openfootballbase"
+          ARCHIVE="$(find "$RUNNER_TEMP/openfootballbase" -maxdepth 1 -name '*.tar.gz' -print -quit)"
+          test -n "$ARCHIVE"
+          echo "OFB_ARCHIVE=$ARCHIVE" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: python -m pip install requests duckdb
+        run: python -m pip install duckdb pandas
       - name: Validate importer syntax
         run: python -m py_compile scripts/sync_openfootballbase.py
-      - name: Import OpenFootballBase squads
-        run: python scripts/sync_openfootballbase.py
+      - name: Import OpenFootballBase career history
+        run: python scripts/sync_openfootballbase.py --archive "$OFB_ARCHIVE"
       - name: Commit expanded player database
         run: |
           if [[ -n "$(git status --porcelain data/players.json)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+users.noreply.github.com"
             git add data/players.json
-            git commit -m "Import OpenFootballBase squad history"
+            git commit -m "Import OpenFootballBase career history"
             git pull --rebase origin main
             git push
           else
