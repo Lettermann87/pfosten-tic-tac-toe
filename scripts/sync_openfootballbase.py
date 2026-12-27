@@ -47,7 +47,7 @@ def load_release_archive(session: requests.Session, work: Path) -> tuple[Path, d
     # directly to the current immutable release asset.
     download_url = (
         "https://github.com/florentfougeres/OpenFootballBase-Data/"
-        "releases/download/data-1.54.0/openfootballbase-data.tar.gz"
+        "releases/latest/download/openfootballbase-data.tar.gz"
     )
     archive_path = work / "openfootballbase-data.tar.gz"
     with session.get(download_url, stream=True, timeout=(30, 240)) as download:
@@ -197,24 +197,29 @@ def main() -> int:
                 api_by_name[norm(player["name"])].append(player)
         imported = 0
         for item in grouped.values():
-            matches = api_by_name.get(norm(item["name"]), [])
-            unique = {id(p): p for p in matches}
-            if len(unique) == 1:
-                target = next(iter(unique.values()))
-                target["openfootballbase"] = True
-                target["wikidata_qid"] = item.get("wikidata_qid")
-                target["openfootballbase_stats"] = item["league_stats"]
-                if not target.get("nationality"):
-                    target["nationality"] = item.get("nationality")
-                history = list(target.get("league_stats") or [])
-                for snap in item["league_stats"]:
-                    key = (snap["team"]["name"], snap.get("season"))
-                    if not any((x.get("team") or {}).get("name") == key[0] and str(x.get("season", "")) == str(key[1]) for x in history):
-                        history.append(snap)
-                target["league_stats"] = history
-            else:
-                existing.append(item)
-                imported += 1
+            qid = item.get("wikidata_qid")
+            target = next((p for p in existing if qid and p.get("wikidata_qid") == qid), None)
+            if target is None:
+                matches = api_by_name.get(norm(item["name"]), [])
+                unique = {id(p): p for p in matches}
+                if len(unique) == 1:
+                    target = next(iter(unique.values()))
+                else:
+                    existing.append(item)
+                    imported += 1
+                    continue
+            target["openfootballbase"] = True
+            if qid:
+                target["wikidata_qid"] = qid
+            target["openfootballbase_stats"] = item["league_stats"]
+            if not target.get("nationality"):
+                target["nationality"] = item.get("nationality")
+            history = list(target.get("league_stats") or [])
+            for snap in item["league_stats"]:
+                key = (snap["team"]["name"], snap.get("season"))
+                if not any((x.get("team") or {}).get("name") == key[0] and str(x.get("season", "")) == str(key[1]) for x in history):
+                    history.append(snap)
+            target["league_stats"] = history
 
     old.update({
         "source": "API-Football v3 + OpenFootballBase",
