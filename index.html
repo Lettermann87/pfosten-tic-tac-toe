@@ -104,11 +104,15 @@ function buildValidGrid(a,b,difficulty){
  return null;
 }
 function newRound(){selected=-1;used=new Set();$("answer").value="";$("status").textContent="Prüfe ein neues Grid …";$("back").classList.add("hidden");
-const [a,b]=game.axes;const grid=buildValidGrid(a,b,$("difficulty").value);
-if(!grid){$("status").textContent="Kein gültiges Grid für diese Kategorien und Schwierigkeit gefunden. Wähle andere Kategorien oder einen leichteren Schwierigkeitsgrad.";$("back").classList.remove("hidden");$("back").textContent="Einstellungen ändern";return}
+let [a,b]=game.axes;let grid=buildValidGrid(a,b,$("difficulty").value);let fallbackNote="";
+if(!grid){
+ const alternatives=$("difficulty").value==="easy"?[["Position","Liga"],["Nationalität","Position"],["Verein","Nationalität"]]:[["Nationalität","Position"],["Position","Liga"],["Verein","Nationalität"]];
+ for(const pair of alternatives){const candidate=buildValidGrid(pair[0],pair[1],$("difficulty").value);if(candidate){a=pair[0];b=pair[1];grid=candidate;fallbackNote="Für Verein × Verein fehlen in der aktuellen Datenbank noch genügend nachgewiesene Vereinswechsel. Ich habe automatisch ein spielbares Grid mit "+a+" × "+b+" erstellt.";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;break}}
+}
+if(!grid){$("status").textContent="Noch kein gültiges Grid in dieser Schwierigkeit. Bitte wähle Leicht oder ändere die Kategorien.";$("back").classList.remove("hidden");$("back").textContent="Einstellungen ändern";return}
 game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cells=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=0;
-$("roundLabel").textContent="Runde "+round+(game.mode==="series"?" · Best of 3":"")+" · "+$("difficulty").selectedOptions[0].textContent;
-$("status").textContent="Grid geprüft: Alle 9 Felder haben mindestens "+Math.min(...grid.counts)+" passende Spieler.";render()}
+$("roundLabel").textContent="Runde "+round+(game.mode==="series"?" · Best of 3":"")+" · "+$("difficulty").selectedOptions[0].textContent+" · "+a+" × "+b;
+$("status").textContent=fallbackNote||("Grid geprüft: Alle 9 Felder haben mindestens "+Math.min(...grid.counts)+" passende Spieler.");render();if(fallbackNote)$("status").textContent=fallbackNote}
 function render(){const [a,b]=game.axes;$("scoreboard").innerHTML=game.names.map((name,i)=>'<div class="player '+(i===game.turn?'active':'')+'" style="--pc:var(--p'+i+')"><b><span class="player-dot"></span>'+escapeHtml(name)+'</b><div class="score">'+game.scores[i]+' Punkt(e)</div></div>').join("");
 $("turn").textContent="Am Zug: "+game.names[game.turn];$("board").innerHTML="";
 $("answer").disabled=game.vsComputer&&game.turn===1;$("submit").disabled=game.vsComputer&&game.turn===1;
