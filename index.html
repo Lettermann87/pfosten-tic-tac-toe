@@ -31,7 +31,7 @@ details{color:var(--muted)}summary{cursor:pointer}.hidden{display:none!important
 <h2>Neues Spiel</h2>
 <div class="row"><div><label for="opponentMode">Gegner</label><select id="opponentMode"><option value="human">Menschliche Spieler</option><option value="computer">Gegen den Computer</option></select></div><div><label for="playerCount">Anzahl Spieler</label><select id="playerCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><label for="roundMode">Spielmodus</label><select id="roundMode"><option value="single">Eine Runde</option><option value="series">Best of 3</option></select></div></div>
 <div id="nameFields" class="row"></div>
-<div class="row"><div><label for="difficulty">Grid-Schwierigkeit</label><select id="difficulty"><option value="easy">Leicht – mindestens 5 Lösungen je Feld</option><option value="medium" selected>Mittel – mindestens 2 Lösungen je Feld</option><option value="hard">Schwer – mindestens 1 Lösung je Feld</option></select></div><div><label for="humanName">Dein Name (gegen Computer)</label><input id="humanName" value="Du" maxlength="24"></div><div><label for="axisA">Zeilen-Kategorie</label><select id="axisA"></select></div><div><label for="axisB">Spalten-Kategorie</label><select id="axisB"></select></div></div>
+<div class="row"><div><label for="difficulty">Grid-Schwierigkeit</label><select id="difficulty"><option value="easy">Viele Lösungen – mindestens 5 je Feld</option><option value="medium">Normal – mindestens 2 je Feld</option><option value="hard" selected>Knifflig – mindestens 1 je Feld</option></select></div><div><label for="humanName">Dein Name (gegen Computer)</label><input id="humanName" value="Du" maxlength="24"></div><div><label for="axisA">Zeilen-Kategorie</label><select id="axisA"></select></div><div><label for="axisB">Spalten-Kategorie</label><select id="axisB"></select></div></div>
 <button id="start">Spiel starten</button><div id="setupStatus" class="status" aria-live="polite"></div><div class="small" style="margin-top:9px">Jedes Feld verlangt einen Spieler, der beide angezeigten Kriterien erfüllt. Ein Spieler darf pro Runde nur einmal verwendet werden.</div>
 </section>
 <section class="panel hidden" id="game">
@@ -84,6 +84,37 @@ function buildValidGrid(a,b,difficulty){
  for(const p of players){
   const xs=categoryValues(p,a),ys=categoryValues(p,b);
   for(const x of xs)for(const y of ys){const key=JSON.stringify([x,y]);lookup.set(key,(lookup.get(key)||0)+1)}
+ }
+ // Bei Verein × Verein gezielt ein 3x3-Netz aus belegten Vereins-Paaren suchen.
+ if(a===b){
+  const adjacent=new Map(),reverse=new Map();
+  for(const x of rowValues){adjacent.set(x,new Set());reverse.set(x,new Set())}
+  for(const [key,count] of lookup){
+   if(count<min)continue;
+   const [x,y]=JSON.parse(key);
+   if(x===y||!adjacent.has(x)||!adjacent.has(y))continue;
+   adjacent.get(x).add(y);reverse.get(y).add(x);
+  }
+  for(let i=0;i<rowValues.length-1;i++){
+   const first=rowValues[i],firstSet=adjacent.get(first);
+   for(let j=i+1;j<rowValues.length;j++){
+    const second=rowValues[j],secondSet=adjacent.get(second);
+    const common=[...firstSet].filter(y=>y!==second&&secondSet.has(y));
+    if(common.length<3)continue;
+    const thirdCounts=new Map();
+    for(const col of common)for(const candidate of reverse.get(col)){
+     if(candidate!==first&&candidate!==second)thirdCounts.set(candidate,(thirdCounts.get(candidate)||0)+1);
+    }
+    for(const [third,count] of thirdCounts){
+     if(count<3)continue;
+     const cols=common.filter(y=>adjacent.get(third).has(y)).slice(0,3);
+     if(cols.length===3){
+      const rows=[first,second,third];
+      return {rows,cols,counts:rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))||0))};
+     }
+    }
+   }
+  }
  }
  // Zufällige Dreiergruppen prüfen, ohne bei hunderten Vereinen alle Kombinationen kubisch zu durchlaufen.
  for(let attempt=0;attempt<4000;attempt++){
