@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Import OpenFootballBase squad history into the game's compact player database.
+"""Import OpenFootballBase career spells into the game's player database.
 
-The importer reads the latest public release, verifies its manifest checksums,
-and adds player/club/season facts without replacing API-Football statistics.
+Downloads are handled by the workflow (gh release download), so the exact
+asset name from the latest public release is used rather than guessing it.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
-import io
 import json
 import re
 import sys
@@ -19,14 +19,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import duckdb
-import requests
 
-REPO_API = "https://api.github.com/repos/florentfougeres/OpenFootballBase-Data/releases/latest"
 OUTPUT = Path("data/players.json")
-USER_AGENT = "PfostenTicTacToe-data-import/1.0"
 
 
-def norm(value: str) -> str:
+def norm(value: object) -> str:
     value = unicodedata.normalize("NFKD", str(value or ""))
     value = "".join(c for c in value if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]", "", value.casefold())
@@ -38,205 +35,246 @@ def safe_extract(archive: tarfile.TarFile, destination: Path) -> None:
         target = (destination / member.name).resolve()
         if target != root and root not in target.parents:
             raise RuntimeError(f"Unsafe archive path: {member.name}")
-    archive.extractall(destination)
+    archive.extractall(destination, filter="data")
 
 
-def load_release_archive(session: requests.Session, work: Path) -> tuple[Path, dict]:
-    # The repository's REST API endpoint is not consistently exposed by
-    # GitHub's release API; the stable /releases/latest/download URL redirects
-    # directly to the current immutable release asset.
-    download_url = (
-        "https://github.com/florentfougeres/OpenFootballBase-Data/"
-        "releases/latest/download/openfootballbase-data.tar.gz"
-    )
-    archive_path = work / "openfootballbase-data.tar.gz"
-    with session.get(download_url, stream=True, timeout=(30, 240)) as download:
-        download.raise_for_status()
-        final_url = download.url
-        with archive_path.open("wb") as out:
-            for chunk in download.iter_content(1024 * 1024):
-                if chunk:
-                    out.write(chunk)
-    tag_match = re.search(r"/download/([^/]+)/", final_url)
-    tag = tag_match.group(1) if tag_match else "latest"
-    release = {
-        "tag_name": tag,
-        "html_url": f"https://github.com/florentfougeres/OpenFootballBase-Data/releases/tag/{tag}",
-    }
-    extracted = work / "dataset"
-    extracted.mkdir()
-    with tarfile.open(archive_path, "r:gz") as archive:
-        safe_extract(archive, extracted)
-    manifest_path = next(extracted.rglob("manifest.json"), None)
-    if not manifest_path:
-        raise RuntimeError("OpenFootballBase archive does not contain manifest.json")
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    # Validate any manifest entries that expose a relative path and SHA-256.
+def parquet_files(root: Path, table: str) -> list[Path]:
+    return [p for p in root.rglob("*.parquet")
+            if table in {part.casefold() for part in p.parts[:-1]}
+            or p.stem.casefold().startswith(table.casefold() + ".")
+            or p.stem.casefold() == table.casefold()]
+
+
+def columns_for(con: duckdb.DuckDBPyConnection, files: list[Path]) -> dict[str, str]:
+    if not files:
+        return {}
+    paths = "[" + ",".join("'" + str(p).replace("'", "''") + "'" for p in files) + "]"
+    return {row[0].casefold(): row[0] for row in con.execute(
+        f"DESCRIBE SELECT * FROM read_parquet({paths}, union_by_name=true)"
+    ).fetchall()}
+
+
+def pick(columns: dict[str, str], *names: str) -> str | None:
+    return next((columns[n] for n in names if n in columns), None)
+
+
+def read_table(con: duckdb.DuckDBPyConnection, files: list[Path]):
+    if not files:
+        return [], {}
+    paths = "[" + ",".join("'" + str(p).replace("'", "''") + "'" for p in files) + "]"
+    cols = columns_for(con, files)
+    return con.execute(
+        f"SELECT * FROM read_parquet({paths}, union_by_name=true)"
+    ).fetchdf().to_dict("records"), cols
+
+
+def verify_manifest(root: Path) -> dict:
+    manifests = list(root.rglob("manifest.json"))
+    if not manifests:
+        raise RuntimeError("OpenFootballBase archive has no manifest.json")
+    manifest = json.loads(manifests[0].read_text(encoding="utf-8"))
     entries = manifest.get("files", [])
     if isinstance(entries, dict):
-        entries = [{"path": k, **(v if isinstance(v, dict) else {"sha256": v})} for k, v in entries.items()]
+        entries = [{"path": k, **(v if isinstance(v, dict) else {"sha256": v})}
+                   for k, v in entries.items()]
+    checked = 0
     for entry in entries:
         rel = entry.get("path") or entry.get("file")
         digest = entry.get("sha256") or entry.get("sha")
         if not rel or not digest:
             continue
-        file_path = next(extracted.rglob(Path(rel).name), None)
-        if file_path and file_path.is_file():
-            actual = hashlib.sha256(file_path.read_bytes()).hexdigest()
-            if actual.lower() != str(digest).lower():
-                raise RuntimeError(f"SHA-256 mismatch for {rel}")
-    return extracted, release
-
-def find_squad_files(root: Path) -> list[Path]:
-    files = [p for p in root.rglob("*.parquet") if "squad" in p.parts]
-    if not files:
-        files = [p for p in root.rglob("*.parquet") if p.parent.name.lower() == "squad"]
-    if not files:
-        raise RuntimeError("No squad/*.parquet files found in OpenFootballBase release")
-    return files
+        candidates = list(root.rglob(Path(rel).name))
+        if not candidates:
+            raise RuntimeError(f"Manifest file missing: {rel}")
+        actual = hashlib.sha256(candidates[0].read_bytes()).hexdigest()
+        if actual.lower() != str(digest).lower():
+            raise RuntimeError(f"SHA-256 mismatch for {rel}")
+        checked += 1
+    print(f"Manifest verified: {checked} files.")
+    return manifest
 
 
 def main() -> int:
-    session = requests.Session()
-    session.headers.update({"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"})
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--archive", required=True, type=Path)
+    args = parser.parse_args()
+    if not args.archive.is_file():
+        raise RuntimeError(f"Archive not found: {args.archive}")
+
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     old = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {"players": []}
     existing = old.get("players", [])
-    with tempfile.TemporaryDirectory(prefix="openfootballbase-") as tmp:
-        root, release = load_release_archive(session, Path(tmp))
-        squad_files = find_squad_files(root)
-        escaped = ", ".join("'" + str(p).replace("'", "''") + "'" for p in squad_files)
+    by_qid = {str(p.get("wikidata_qid")): p for p in existing if p.get("wikidata_qid")}
+    by_name: dict[str, list[dict]] = defaultdict(list)
+    for p in existing:
+        full = " ".join(x for x in (p.get("firstname"), p.get("lastname")) if x)
+        if full:
+            by_name[norm(full)].append(p)
+        if p.get("name"):
+            by_name[norm(p["name"])].append(p)
+
+    with tempfile.TemporaryDirectory(prefix="ofb-import-") as tmp:
+        root = Path(tmp) / "dataset"
+        root.mkdir()
+        with tarfile.open(args.archive, "r:gz") as tf:
+            safe_extract(tf, root)
+        manifest = verify_manifest(root)
+
+        careers = parquet_files(root, "career")
+        profiles = parquet_files(root, "player_profile")
+        clubs = parquet_files(root, "club")
+        if not careers:
+            raise RuntimeError("No career/*.parquet files found in release archive.")
+
         con = duckdb.connect()
         try:
-            description = con.execute(
-                f"DESCRIBE SELECT * FROM read_parquet([{escaped}], union_by_name=true)"
-            ).fetchall()
-            columns = {row[0].casefold(): row[0] for row in description}
-            def pick(*names):
-                return next((columns[n] for n in names if n in columns), None)
-            player_col = pick("player", "player_name", "name")
-            club_col = pick("club", "club_name", "team")
-            if not player_col or not club_col:
-                raise RuntimeError("Squad schema is missing player/club columns: " + ", ".join(columns))
-            qid_col = pick("player_qid", "wikidata_qid", "qid")
-            nationality_col = pick("nationality", "nationality_name")
-            position_col = pick("position", "position_label", "position_name")
-            league_col = pick("competition", "league", "competition_name", "league_name")
-            season_col = pick("season", "season_name")
-            confidence_col = pick("confidence",)
-            selected = [player_col, club_col]
-            for col in (qid_col, nationality_col, position_col, league_col, season_col, confidence_col):
-                if col and col not in selected:
-                    selected.append(col)
-            sql_cols = ", ".join('"' + c.replace('"', '""') + '"' for c in selected)
-            rows = []
-            for squad_file in squad_files:
-                file_path = "'" + str(squad_file).replace("'", "''") + "'"
-                season_match = re.search(r"(20\d{2})[-/](\d{2,4})", squad_file.name)
-                path_season = (season_match.group(1) + "-" + season_match.group(2)) if season_match else ""
-                file_rows = con.execute(
-                    f"SELECT {sql_cols} FROM read_parquet({file_path}, union_by_name=true)"
-                ).fetchall()
-                rows.extend(tuple(row) + (path_season,) for row in file_rows)
+            career_rows, cc = read_table(con, careers)
+            profile_rows, pc = read_table(con, profiles)
+            club_rows, bc = read_table(con, clubs)
         finally:
             con.close()
 
-        ix = {name: i for i, name in enumerate(selected)}
-        def val(row, col):
-            return row[ix[col]] if col else None
+        # Build identity/name lookups for schemas where career rows only carry IDs.
+        profile_by_id = {}
+        for row in profile_rows:
+            pid = pick(pc, "player_id", "id")
+            if pid and row.get(pid) is not None:
+                profile_by_id[str(row[pid])] = row
+        club_by_id = {}
+        for row in club_rows:
+            cid = pick(bc, "club_id", "id")
+            if cid and row.get(cid) is not None:
+                club_by_id[str(row[cid])] = row
 
-        # Group squad rows by stable Wikidata QID; fall back to a conservative
-        # normalized full name only where the source has no QID.
-        grouped = {}
-        for row in rows:
-            name = str(val(row, player_col) or "").strip()
-            club = str(val(row, club_col) or "").strip()
+        player_name_col = pick(cc, "player_name", "name", "player")
+        club_name_col = pick(cc, "club_name", "name_club", "club")
+        player_id_col = pick(cc, "player_id")
+        club_id_col = pick(cc, "club_id")
+        player_qid_col = pick(cc, "player_qid", "wikidata_qid")
+        club_qid_col = pick(cc, "club_qid")
+        start_col = pick(cc, "start_year", "year_start", "from_year")
+        end_col = pick(cc, "end_year", "year_end", "to_year")
+        if not player_name_col and not (player_id_col and profile_by_id):
+            raise RuntimeError("Career schema has no player name or joinable player_id. "
+                               f"Columns: {', '.join(cc.values())}")
+        if not club_name_col and not (club_id_col and club_by_id):
+            raise RuntimeError("Career schema has no club name or joinable club_id. "
+                               f"Columns: {', '.join(cc.values())}")
+
+        def profile_name(row):
+            if player_name_col and row.get(player_name_col):
+                return str(row[player_name_col]).strip()
+            profile = profile_by_id.get(str(row.get(player_id_col)))
+            if not profile:
+                return ""
+            return str(profile.get(pick(pc, "name_en", "name", "label", "name_fr")) or "").strip()
+
+        def club_name(row):
+            if club_name_col and row.get(club_name_col):
+                return str(row[club_name_col]).strip()
+            club = club_by_id.get(str(row.get(club_id_col)))
+            if not club:
+                return ""
+            return str(club.get(pick(bc, "name_en", "name", "label", "name_fr")) or "").strip()
+
+        grouped: dict[str, dict] = {}
+        source_rows = 0
+        for row in career_rows:
+            name, club = profile_name(row), club_name(row)
             if not name or not club:
                 continue
-            qid = val(row, qid_col)
+            qid = row.get(player_qid_col) if player_qid_col else None
+            if not qid and player_id_col:
+                profile = profile_by_id.get(str(row.get(player_id_col)), {})
+                qid_col = pick(pc, "wikidata_qid", "player_qid")
+                qid = profile.get(qid_col) if qid_col else None
             key = "qid:" + str(qid) if qid else "name:" + norm(name)
             if key == "name:":
                 continue
-            season = val(row, season_col) or row[-1]
-            season = str(season or "")
-            item = grouped.setdefault(key, {
-                "id": "ofb:" + str(qid) if qid else "ofb-name:" + norm(name),
-                "name": name, "firstname": None, "lastname": None,
-                "nationality": None, "team": {"id": None, "name": club, "logo": None},
-                "league": {"id": None, "name": None, "country": None, "season": None},
-                "statistics": {"position": None},
-                "league_stats": [], "openfootballbase": True,
-                "wikidata_qid": str(qid) if qid else None,
-            })
-            if not item["nationality"] and nationality_col:
-                item["nationality"] = val(row, nationality_col)
-            position = val(row, position_col) if position_col else None
-            league = val(row, league_col) if league_col else None
-            snapshot = {
-                "league": {"id": None, "name": str(league) if league else None, "country": None, "season": season},
-                "team": {"id": None, "name": club, "logo": None},
-                "statistics": {"position": str(position) if position else None},
-                "season": season,
-            }
-            signature = (club.casefold(), season, str(position or "").casefold())
-            if not any((x.get("team", {}).get("name", "").casefold(), str(x.get("season", "")), str(x.get("statistics", {}).get("position") or "").casefold()) == signature for x in item["league_stats"]):
-                item["league_stats"].append(snapshot)
-            if season and (not item["league"].get("season") or season > str(item["league"].get("season"))):
-                item["team"] = snapshot["team"]
-                item["league"] = snapshot["league"]
-                item["statistics"] = snapshot["statistics"]
+            start = row.get(start_col) if start_col else None
+            end = row.get(end_col) if end_col else None
+            years = [str(x) for x in (start, end) if x is not None]
+            season = "-".join(years) if len(years) == 2 and years[0] != years[1] else (years[0] if years else "")
+            item = grouped.setdefault(key, {"name": name, "qid": str(qid) if qid else None, "clubs": {}})
+            club_key = norm(club)
+            entry = item["clubs"].setdefault(club_key, {"name": club, "seasons": set()})
+            if season:
+                entry["seasons"].add(season)
+            source_rows += 1
 
-        # Merge exact full-name matches into API-Football records; never merge
-        # ambiguous names. QID remains the OpenFootballBase identity.
-        api_by_name = defaultdict(list)
-        for player in existing:
-            full = " ".join(x for x in (player.get("firstname"), player.get("lastname")) if x)
-            if full:
-                api_by_name[norm(full)].append(player)
-            if player.get("name"):
-                api_by_name[norm(player["name"])].append(player)
         imported = 0
+        merged = 0
+        career_clubs = 0
         for item in grouped.values():
-            qid = item.get("wikidata_qid")
-            target = next((p for p in existing if qid and p.get("wikidata_qid") == qid), None)
+            qid = item["qid"]
+            target = by_qid.get(qid) if qid else None
             if target is None:
-                matches = api_by_name.get(norm(item["name"]), [])
-                unique = {id(p): p for p in matches}
-                if len(unique) == 1:
-                    target = next(iter(unique.values()))
-                else:
-                    existing.append(item)
-                    imported += 1
-                    continue
-            target["openfootballbase"] = True
+                matches = {id(p): p for p in by_name.get(norm(item["name"]), [])}
+                if len(matches) == 1:
+                    target = next(iter(matches.values()))
+            if target is None:
+                target = {
+                    "id": "ofb:" + qid if qid else "ofb-name:" + norm(item["name"]),
+                    "name": item["name"], "firstname": None, "lastname": None,
+                    "nationality": None, "team": {"id": None, "name": None, "logo": None},
+                    "league": {"id": None, "name": None, "country": None, "season": None},
+                    "statistics": {"position": None}, "league_stats": [],
+                    "openfootballbase": True
+                }
+                existing.append(target)
+                imported += 1
+            else:
+                merged += 1
             if qid:
                 target["wikidata_qid"] = qid
-            target["openfootballbase_stats"] = item["league_stats"]
-            if not target.get("nationality"):
-                target["nationality"] = item.get("nationality")
+                by_qid[qid] = target
+            target["openfootballbase"] = True
+            target["career_history"] = []
             history = list(target.get("league_stats") or [])
-            for snap in item["league_stats"]:
-                key = (snap["team"]["name"], snap.get("season"))
-                if not any((x.get("team") or {}).get("name") == key[0] and str(x.get("season", "")) == str(key[1]) for x in history):
-                    history.append(snap)
+            for club in item["clubs"].values():
+                seasons = sorted(club["seasons"])
+                career_clubs += 1
+                target["career_history"].append({
+                    "club": club["name"], "seasons": seasons,
+                    "source": "OpenFootballBase"
+                })
+                # The game's existing club-vs-club matcher reads team.name
+                # from league_stats. Add one deduplicated historical club entry.
+                snapshot = {
+                    "league": {"id": None, "name": "Karriere (OpenFootballBase)",
+                               "country": None, "season": seasons[-1] if seasons else None},
+                    "team": {"id": None, "name": club["name"], "logo": None},
+                    "statistics": {"position": None},
+                    "season": seasons[-1] if seasons else None,
+                    "source": "OpenFootballBase career"
+                }
+                if not any((x.get("team") or {}).get("name", "").casefold() == club["name"].casefold()
+                           and x.get("source") == "OpenFootballBase career" for x in history):
+                    history.append(snapshot)
             target["league_stats"] = history
 
     old.update({
-        "source": "API-Football v3 + OpenFootballBase",
-        "openfootballbase_release": release.get("tag_name"),
-        "openfootballbase_release_url": release.get("html_url"),
+        "source": "API-Football v3 + OpenFootballBase careers",
+        "openfootballbase_release": manifest.get("release") or manifest.get("version") or "latest",
         "openfootballbase_updated_at": datetime.now(timezone.utc).isoformat(),
-        "openfootballbase_players_imported": imported,
+        "openfootballbase_career_rows_read": source_rows,
+        "openfootballbase_players_matched": merged,
+        "openfootballbase_players_added": imported,
+        "openfootballbase_career_clubs": career_clubs,
         "players_count": len(existing),
         "players": sorted(existing, key=lambda p: (p.get("name") or "").casefold()),
     })
     old.setdefault("limitations", [])
-    old["limitations"] = [x for x in old["limitations"] if "OpenFootballBase" not in x]
+    old["limitations"] = [x for x in old["limitations"]
+                          if "OpenFootballBase" not in x]
     old["limitations"].append(
-        "OpenFootballBase adds historical squad membership, club, position and nationality where available. Coverage is limited to published squads; career statistics, transfers and honours are not all represented as playable categories."
+        "OpenFootballBase career spells add historical club membership. Career coverage "
+        "depends on source pages and is not proof of match appearances in every season."
     )
     OUTPUT.write_text(json.dumps(old, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"OpenFootballBase {release.get('tag_name')}: {len(grouped)} unique squad players; {imported} added; total {len(existing)}.")
+    print(f"OpenFootballBase: {source_rows} career rows read; {len(grouped)} players; "
+          f"{merged} matched; {imported} added; {career_clubs} club spells; "
+          f"{len(existing)} total players.")
     return 0
 
 
