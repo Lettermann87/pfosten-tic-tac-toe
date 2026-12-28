@@ -11,7 +11,8 @@
           "name": "Guillermo Stábile",
           "goals": 8
         }
-      ]
+      ],
+      "winner_country_english": "Uruguay"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -22,7 +23,8 @@
           "name": "Oldřich Nejedlý",
           "goals": 5
         }
-      ]
+      ],
+      "winner_country_english": "Italy"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -33,7 +35,8 @@
           "name": "Leônidas",
           "goals": 7
         }
-      ]
+      ],
+      "winner_country_english": "Italy"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -44,7 +47,8 @@
           "name": "Ademir",
           "goals": 9
         }
-      ]
+      ],
+      "winner_country_english": "Uruguay"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -55,7 +59,8 @@
           "name": "Sándor Kocsis",
           "goals": 11
         }
-      ]
+      ],
+      "winner_country_english": "Germany"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -66,7 +71,8 @@
           "name": "Just Fontaine",
           "goals": 13
         }
-      ]
+      ],
+      "winner_country_english": "Brazil"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -97,7 +103,8 @@
           "name": "Vavá",
           "goals": 4
         }
-      ]
+      ],
+      "winner_country_english": "Brazil"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -108,7 +115,8 @@
           "name": "Eusébio",
           "goals": 9
         }
-      ]
+      ],
+      "winner_country_english": "England"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -119,7 +127,8 @@
           "name": "Gerd Müller",
           "goals": 10
         }
-      ]
+      ],
+      "winner_country_english": "Brazil"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -130,7 +139,8 @@
           "name": "Grzegorz Lato",
           "goals": 7
         }
-      ]
+      ],
+      "winner_country_english": "Germany"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -141,7 +151,8 @@
           "name": "Mario Kempes",
           "goals": 6
         }
-      ]
+      ],
+      "winner_country_english": "Argentina"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -152,7 +163,8 @@
           "name": "Paolo Rossi",
           "goals": 6
         }
-      ]
+      ],
+      "winner_country_english": "Italy"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -163,7 +175,8 @@
           "name": "Gary Lineker",
           "goals": 6
         }
-      ]
+      ],
+      "winner_country_english": "Argentina"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -174,7 +187,8 @@
           "name": "Salvatore Schillaci",
           "goals": 6
         }
-      ]
+      ],
+      "winner_country_english": "Germany"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -189,7 +203,8 @@
           "name": "Oleg Salenko",
           "goals": 6
         }
-      ]
+      ],
+      "winner_country_english": "Brazil"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -200,7 +215,8 @@
           "name": "Davor Šuker",
           "goals": 6
         }
-      ]
+      ],
+      "winner_country_english": "France"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -211,7 +227,8 @@
           "name": "Ronaldo",
           "goals": 8
         }
-      ]
+      ],
+      "winner_country_english": "Brazil"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -222,7 +239,8 @@
           "name": "Miroslav Klose",
           "goals": 5
         }
-      ]
+      ],
+      "winner_country_english": "Italy"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -245,7 +263,8 @@
           "name": "Diego Forlán",
           "goals": 5
         }
-      ]
+      ],
+      "winner_country_english": "Spain"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -256,7 +275,8 @@
           "name": "James Rodríguez",
           "goals": 6
         }
-      ]
+      ],
+      "winner_country_english": "Germany"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -267,7 +287,8 @@
           "name": "Harry Kane",
           "goals": 6
         }
-      ]
+      ],
+      "winner_country_english": "France"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -278,7 +299,8 @@
           "name": "Kylian Mbappé",
           "goals": 8
         }
-      ]
+      ],
+      "winner_country_english": "Argentina"
     },
     {
       "competition": "FIFA-Weltmeisterschaft",
@@ -319,7 +341,8 @@
           "name": "Pau Cubarsí",
           "award": "Young Player Award"
         }
-      ]
+      ],
+      "winner_country_english": "Spain"
     }
   ],
   "euro": [
@@ -348,7 +371,8 @@
           "name": "Milan Galić",
           "goals": 2
         }
-      ]
+      ],
+      "winner_country_english": "Soviet Union"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -367,7 +391,8 @@
           "name": "Dezső Novák",
           "goals": 2
         }
-      ]
+      ],
+      "winner_country_english": "Spain"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -378,7 +403,8 @@
           "name": "Dragan Džajić",
           "goals": 2
         }
-      ]
+      ],
+      "winner_country_english": "Italy"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -389,7 +415,8 @@
           "name": "Gerd Müller",
           "goals": 4
         }
-      ]
+      ],
+      "winner_country_english": "Germany"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -400,7 +427,8 @@
           "name": "Dieter Müller",
           "goals": 4
         }
-      ]
+      ],
+      "winner_country_english": "Czechoslovakia"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -411,7 +439,8 @@
           "name": "Klaus Allofs",
           "goals": 3
         }
-      ]
+      ],
+      "winner_country_english": "Germany"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -422,7 +451,8 @@
           "name": "Michel Platini",
           "goals": 9
         }
-      ]
+      ],
+      "winner_country_english": "France"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -433,7 +463,8 @@
           "name": "Marco van Basten",
           "goals": 5
         }
-      ]
+      ],
+      "winner_country_english": "Netherlands"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -456,7 +487,8 @@
           "name": "Tomas Brolin",
           "goals": 3
         }
-      ]
+      ],
+      "winner_country_english": "Denmark"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -473,7 +505,8 @@
           "name": "Matthias Sammer",
           "award": "Player of the Tournament"
         }
-      ]
+      ],
+      "winner_country_english": "Germany"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -494,7 +527,8 @@
           "name": "Zinédine Zidane",
           "award": "Player of the Tournament"
         }
-      ]
+      ],
+      "winner_country_english": "France"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -511,7 +545,8 @@
           "name": "Theodoros Zagorakis",
           "award": "Player of the Tournament"
         }
-      ]
+      ],
+      "winner_country_english": "Greece"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -528,7 +563,8 @@
           "name": "Xavi Hernández",
           "award": "Player of the Tournament"
         }
-      ]
+      ],
+      "winner_country_english": "Spain"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -565,7 +601,8 @@
           "name": "Andrés Iniesta",
           "award": "Player of the Tournament"
         }
-      ]
+      ],
+      "winner_country_english": "Spain"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -582,7 +619,8 @@
           "name": "Antoine Griezmann",
           "award": "Player of the Tournament"
         }
-      ]
+      ],
+      "winner_country_english": "Portugal"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -603,7 +641,8 @@
           "name": "Gianluigi Donnarumma",
           "award": "Player of the Tournament"
         }
-      ]
+      ],
+      "winner_country_english": "Italy"
     },
     {
       "competition": "UEFA-Europameisterschaft",
@@ -640,7 +679,8 @@
           "name": "Rodri",
           "award": "Player of the Tournament"
         }
-      ]
+      ],
+      "winner_country_english": "Spain"
     }
   ],
   "sources": [
@@ -729,7 +769,7 @@
   "statistics_sources": [
     "https://www.fifa.com/en/tournaments/mens/worldcup/articles/fifa-world-cup-all-time-leading-scorers",
     "https://www.uefa.com/uefaeuro/history/news/0257-0e0605d428b4-25e24d26a092-1000--euro-records-most-appearances-top-scorers-key-stats/",
-    "https://www.uefa.com/uefaeuro/history/news/0259-0e6c1891bd10-d54f17cfd5b6-1000--euro-top-scorers-all-time-and-for-every-tournament/",
+    "https://www.uefa.com/uefaeuro/history/news/0259-0e6c1891bd10-d54f17cfd501-1000--euro-top-scorers-all-time-and-for-every-tournament/",
     "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/award-winners"
   ]
 }
