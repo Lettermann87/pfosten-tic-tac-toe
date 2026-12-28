@@ -49,7 +49,9 @@ def main() -> None:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     if not OUT.exists() and OUT.with_suffix(".json.gz").exists():
-        with gzip.open(OUT.with_suffix(".json.gz"), "rt", encoding="utf-8") as source:\n            OUT.write_text(source.read(), encoding="utf-8")\n    old = json.loads(OUT.read_text(encoding="utf-8"))
+        with gzip.open(OUT.with_suffix(".json.gz"), "rt", encoding="utf-8") as source:
+            OUT.write_text(source.read(), encoding="utf-8")
+    old = json.loads(OUT.read_text(encoding="utf-8"))
     legacy = old.get("players", [])
     legacy_ids = {str(p.get("id")) for p in legacy}
     release = args.release or "provided-archive"
