@@ -23,7 +23,22 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .cell:disabled{opacity:1;color:#fff}.cell .versus{font-size:12px;color:#d4e2ed;line-height:1.4;font-weight:700}.cell .answer{font-size:14px;font-weight:850;color:#fff;overflow-wrap:anywhere}.cell .pick{font-size:11px;color:#b8c9d8;text-transform:uppercase;letter-spacing:.08em}.cell:disabled .pick{display:none}.cell .by{font-size:11px;font-weight:800;color:#fff;background:#07111dcc;border:1px solid #ffffff55;border-radius:7px;padding:4px 5px;overflow-wrap:anywhere}.cell.claimed{border-width:2px;box-shadow:inset 0 0 0 1px #ffffff22,0 3px 8px #0005}.cell.owner-0{background:linear-gradient(145deg,#075985,#0c2940);border-color:var(--p0)}.cell.owner-1{background:linear-gradient(145deg,#9a3412,#3b211c);border-color:var(--p1)}.cell.owner-2{background:linear-gradient(145deg,#6b21a8,#302044);border-color:var(--p2)}.cell.owner-3{background:linear-gradient(145deg,#9d174d,#3b1b32);border-color:var(--p3)}.cell.owner-4{background:linear-gradient(145deg,#854d0e,#382d16);border-color:var(--p4)}.cell.owner-5{background:linear-gradient(145deg,#166534,#17382a);border-color:var(--p5)}
 .small{font-size:12px;color:var(--muted)}.status{min-height:24px;margin-top:10px;color:var(--accent)}.error{color:var(--danger)}
 details{color:var(--muted)}summary{cursor:pointer}.hidden{display:none!important}
-@media(max-width:520px){main{padding:16px 10px 32px}.panel{padding:12px}.board{grid-template-columns:minmax(62px,.75fr) repeat(3,minmax(0,1fr));gap:4px;padding:5px}.axis-head{font-size:10px;padding:5px 2px;min-height:48px}.cell{min-height:96px;padding:6px 3px}.cell .versus{font-size:10px}.cell .answer{font-size:12px}}
+.board{grid-template-columns:minmax(88px,.82fr) repeat(3,minmax(0,1fr));gap:7px;padding:10px;background:linear-gradient(145deg,#102b29,#102039);border:1px solid #326454}
+.axis-head{position:relative;display:flex;flex-direction:column;gap:6px;min-height:94px;padding:9px 5px;background:linear-gradient(160deg,#24483f,#1a3540);border:1px solid #477b68;border-radius:12px;color:#e4fff2;font-size:12px;line-height:1.2;font-weight:800;box-shadow:0 3px 8px #0003}
+.axis-head .axis-logo{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
+.axis-head .axis-name{display:block;max-width:100%;overflow-wrap:anywhere}
+.axis-head.corner{justify-content:center;min-height:94px;background:#172a38;border-color:#344b5e;color:#aabaca;font-size:11px}
+.cell{position:relative;min-height:132px;padding:9px 5px;align-items:center;justify-content:center;gap:7px;background:linear-gradient(160deg,#20384a,#142638);border:1px solid #49677a;border-radius:14px;box-shadow:0 4px 10px #0005}
+.cell .versus{font-size:10px;color:#c5d6e5;line-height:1.25;font-weight:750;opacity:.8}
+.cell .answer{font-size:13px;font-weight:850;line-height:1.2}
+.cell .player-photo{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #ffffffa8;background:#0b1724;box-shadow:0 2px 8px #0007}
+.cell .answer-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;width:100%}
+.cell .by{font-size:10px;padding:4px 6px}
+.cell .pick{font-size:10px;letter-spacing:.07em}
+.cell .possible{font-size:10px;color:#c1d2df}
+.cell.selected{outline:3px solid var(--accent);outline-offset:1px;transform:translateY(-2px);background:linear-gradient(160deg,#28534b,#173449)}
+.cell:disabled{cursor:default}
+@media(max-width:520px){main{padding:14px 8px 28px}.panel{padding:11px}.board{grid-template-columns:minmax(64px,.72fr) repeat(3,minmax(0,1fr));gap:4px;padding:5px;border-radius:13px}.axis-head{font-size:10px;padding:6px 2px;min-height:76px;gap:5px;border-radius:9px}.axis-head .axis-logo{width:29px;height:29px}.axis-head.corner{min-height:76px;font-size:9px}.cell{min-height:112px;padding:6px 2px;border-radius:10px;gap:5px}.cell .versus{font-size:9px}.cell .answer{font-size:11px}.cell .player-photo{width:34px;height:34px}.cell .by{font-size:9px;padding:3px 4px}.cell .possible{font-size:9px}.cell .pick{font-size:9px}}
 </style></head>
 <body><main>
 <div class="top"><div><h1>⚽ Pfosten Tic Tac Toe</h1><div class="sub">Fußballwissen trifft auf drei gewinnt. · Jetzt spielbereit</div></div><span id="dbCount" class="small">Datenbank wird geladen …</span></div>
@@ -136,23 +151,25 @@ if(!grid){
  for(const pair of alternatives){const candidate=buildValidGrid(pair[0],pair[1],$("difficulty").value);if(candidate){a=pair[0];b=pair[1];grid=candidate;fallbackNote="Für die gewählten Kategorien gab es nicht genügend passende Kombinationen. Das Spiel hat automatisch ein gültiges Grid mit "+a+" × "+b+" erstellt.";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;break}}
 }
 if(!grid){$("status").textContent="Noch kein gültiges Grid in dieser Schwierigkeit. Bitte wähle Leicht oder ändere die Kategorien.";$("back").classList.remove("hidden");$("back").textContent="Einstellungen ändern";return}
-game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cells=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=0;
+game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cells=Array(9).fill(null);game.cellPhotos=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=0;
 $("roundLabel").textContent="Runde "+round+(game.mode==="series"?" · Best of 3":"")+" · "+$("difficulty").selectedOptions[0].textContent+" · "+a+" × "+b;
 $("status").textContent=fallbackNote||("Grid geprüft: Alle 9 Felder haben mindestens "+Math.min(...grid.counts)+" passende Spieler.");render();if(fallbackNote)$("status").textContent=fallbackNote}
+function axisHeader(key,value){const h=document.createElement("div");h.className="axis-head";const logo=key==="Verein"?clubLogo(value):"";h.innerHTML=(logo?'<img class="axis-logo" src="'+escapeAttr(logo)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"")+'<span class="axis-name">'+escapeHtml(value)+'</span>';return h}
+function clubLogo(value){for(const p of players){if(p.team?.name===value&&p.team.logo)return p.team.logo;for(const x of (p.league_stats||[])){if(x.team?.name===value&&x.team.logo)return x.team.logo}}return ""}
 function render(){const [a,b]=game.axes;$("scoreboard").innerHTML=game.names.map((name,i)=>'<div class="player '+(i===game.turn?'active':'')+'" style="--pc:var(--p'+i+')"><b><span class="player-dot"></span>'+escapeHtml(name)+'</b><div class="score">'+game.scores[i]+' Punkt(e)</div></div>').join("");
 $("turn").textContent="Am Zug: "+game.names[game.turn];$("board").innerHTML="";
 $("answer").disabled=game.vsComputer&&game.turn===1;$("submit").disabled=game.vsComputer&&game.turn===1;
-const corner=document.createElement("div");corner.className="axis-head corner";corner.textContent="Kriterien";$("board").append(corner);
-for(let c=0;c<3;c++){const h=document.createElement("div");h.className="axis-head";h.textContent=game.cols[c];$("board").append(h)}
-for(let r=0;r<3;r++){const rh=document.createElement("div");rh.className="axis-head";rh.textContent=game.rows[r];$("board").append(rh);
-for(let c=0;c<3;c++){const i=r*3+c,cell=document.createElement("button");const owner=game.owners[i];cell.className="cell secondary"+(game.cells[i]?" claimed owner-"+owner:"");cell.disabled=!!game.cells[i];cell.innerHTML='<span class="versus">'+escapeHtml(a)+' × '+escapeHtml(b)+'</span><span class="answer">'+(game.cells[i]?escapeHtml(game.cells[i]):'<span class="pick">Antwort eingeben</span>')+'</span>'+(game.cells[i]?'<span class="by">Antwort von: '+escapeHtml(game.names[owner])+'</span>':'<span class="small">'+game.validCounts[i]+' mögliche Spieler</span>');cell.onclick=()=>{if(game.vsComputer&&game.turn===1)return;selected=i;$("selectedCell").textContent="Gesucht: "+a+" „"+game.rows[r]+"“ und "+b+" „"+game.cols[c]+"“ · "+game.validCounts[i]+" mögliche Spieler";$("answer").focus()};$("board").append(cell)}}
+const corner=document.createElement("div");corner.className="axis-head corner";corner.innerHTML='<span>SPIELFELD</span><span class="axis-name">'+escapeHtml(a)+' × '+escapeHtml(b)+'</span>';$("board").append(corner);
+for(let c=0;c<3;c++)$("board").append(axisHeader(b,game.cols[c]));
+for(let r=0;r<3;r++){$("board").append(axisHeader(a,game.rows[r]));
+for(let c=0;c<3;c++){const i=r*3+c,cell=document.createElement("button");const owner=game.owners[i],claimed=!!game.cells[i];cell.className="cell secondary"+(claimed?" claimed owner-"+owner:"")+(selected===i?" selected":"");cell.disabled=claimed;const photo=claimed&&game.cellPhotos?.[i]?'<img class="player-photo" src="'+escapeAttr(game.cellPhotos[i])+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"";cell.innerHTML='<span class="versus">'+escapeHtml(a)+' × '+escapeHtml(b)+'</span>'+(claimed?'<span class="answer-wrap">'+photo+'<span class="answer">'+escapeHtml(game.cells[i])+'</span></span><span class="by">Antwort von: '+escapeHtml(game.names[owner])+'</span>':'<span class="answer"><span class="pick">＋ Feld auswählen</span></span><span class="possible">'+game.validCounts[i]+' mögliche Spieler</span>');cell.onclick=()=>{if(game.vsComputer&&game.turn===1)return;selected=i;render();$("selectedCell").textContent="Gesucht: "+a+" „"+game.rows[r]+"“ und "+b+" „"+game.cols[c]+"“ · "+game.validCounts[i]+" mögliche Spieler";$("answer").focus()};$("board").append(cell)}}
 $("playerOptions").innerHTML=players.map(p=>'<option value="'+escapeAttr(p.name)+'">').join("")}
 function norm(s){return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]/g,"")}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function escapeAttr(s){return escapeHtml(s)}
 function winningLines(){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]}
 function finishMove(p,owner,cellIndex){
-game.cells[cellIndex]=p.name;game.owners[cellIndex]=owner;used.add(p.id);game.scores[owner]++;
+game.cells[cellIndex]=p.name;game.cellPhotos[cellIndex]=p.photo||"";game.owners[cellIndex]=owner;used.add(p.id);game.scores[owner]++;
 const won=winningLines().some(line=>line.every(i=>game.owners[i]===owner)),full=game.cells.every(Boolean);
 selected=-1;$("answer").value="";
 if(won||full){game.finished=true;render();$("status").textContent=won?game.names[owner]+" gewinnt mit drei Feldern in einer Reihe!":"Unentschieden – das Spielfeld ist voll.";$("back").classList.remove("hidden");$("back").textContent=game.mode==="series"&&round<3?"Nächste Runde":"Zur Spielauswahl";return}
