@@ -124,6 +124,51 @@ def main() -> None:
                     "source": "11footy player_season_totals"
                 })
 
+            # National-team finals: only positive appearances in the
+            # FIFA World Cup (WC) and UEFA EURO (EURO) count. Squad membership
+            # or unused bench presence is not sufficient.
+            national_rows = con.execute("""
+                SELECT pst.player_id,pst.team_id,pst.season_id,pst.appearances,
+                       pst.starts,pst.minutes,pst.goals,pst.assists,
+                       c.code AS competition_code
+                FROM player_season_totals pst
+                JOIN seasons s ON s.season_id=pst.season_id
+                JOIN competitions c ON c.competition_id=s.competition_id
+                ORDER BY pst.player_id,pst.season_id,pst.team_id
+            """).fetchall()
+            tournament_file = Path("data/tournaments.json")
+            tournament_data = json.loads(tournament_file.read_text(encoding="utf-8")) if tournament_file.exists() else {}
+            winner_lookup = {}
+            for key in ("world_cup", "euro"):
+                for tournament in tournament_data.get(key, []):
+                    code = "WC" if key == "world_cup" else "EURO"
+                    winner_lookup[(code, int(tournament["year"]))] = tournament.get("winner_country_english") or tournament.get("winner")
+            national_by_player: dict[int, list[dict]] = {}
+            for row in national_rows:
+                pid, tid = int(row["player_id"]), int(row["team_id"])
+                team = teams.get(tid)
+                season = seasons.get(int(row["season_id"]))
+                code = row["competition_code"]
+                if not team or team.get("kind") != "nation" or not season or code not in ("WC", "EURO"):
+                    continue
+                appearances = int(row["appearances"] or 0)
+                if appearances <= 0:
+                    continue
+                year = int(season["season"])
+                competition = "FIFA-Weltmeisterschaft" if code == "WC" else "UEFA-Europameisterschaft"
+                title = "Weltmeister" if code == "WC" else "Europameister"
+                winner = winner_lookup.get((code, year))
+                stat = {
+                    "competition": competition, "competition_code": code,
+                    "year": year, "team": team["name"], "team_country": team.get("country"),
+                    "appearances": appearances, "starts": int(row["starts"] or 0),
+                    "minutes": int(row["minutes"] or 0), "goals": int(row["goals"] or 0),
+                    "assists": int(row["assists"] or 0),
+                    "champion": bool(winner and (team.get("name") == winner or team.get("country") == winner)),
+                    "source": "11footy player_season_totals"
+                }
+                national_by_player.setdefault(pid, []).append(stat)
+
             # Memberships are explicitly NOT treated as appearances.
             membership_rows = con.execute("""
                 SELECT player_id,team_id,from_date,to_date,shirt_number
@@ -179,7 +224,40 @@ def main() -> None:
                     "appearance_evidence": stats
                 })
 
+            # Merge national-team tournament appearances into existing
+            # legacy/source records only on an unambiguous normalized name.
+            by_name = {}
+            for person in players.values():
+                by_name.setdefault(norm_name(person.get("name") or person.get("short_name") or ""), []).append(int(person["player_id"]))
+            for person in legacy:
+                matched = by_name.get(norm_name(person.get("name", "")), [])
+                if len(matched) != 1:
+                    continue
+                stats = national_by_player.get(matched[0], [])
+                if not stats:
+                    continue
+                person["national_tournament_stats"] = stats
+                person.setdefault("achievements", [])
+                for stat in stats:
+                    if stat["champion"]:
+                        title = "Weltmeister" if stat["competition_code"] == "WC" else "Europameister"
+                        detail = f'{stat["year"]} mit {stat["team"]}'
+                        if not any(x.get("title") == title and x.get("detail") == detail for x in person["achievements"]):
+                            person["achievements"].append({"title": title, "detail": detail, "source": stat["source"]})
+
             merged = legacy + additions
+            for person in additions:
+                pid = person.get("source_player_id")
+                stats = national_by_player.get(int(pid), []) if pid is not None else []
+                if stats:
+                    person["national_tournament_stats"] = stats
+                    person["achievements"] = person.get("achievements", [])
+                    for stat in stats:
+                        if stat["champion"]:
+                            title = "Weltmeister" if stat["competition_code"] == "WC" else "Europameister"
+                            detail = f'{stat["year"]} mit {stat["team"]}'
+                            if not any(x.get("title") == title and x.get("detail") == detail for x in person["achievements"]):
+                                person["achievements"].append({"title": title, "detail": detail, "source": stat["source"]})
             old["players"] = sorted(merged, key=lambda p: norm_name(p.get("name", "")))
             old["players_count"] = len(merged)
             old["elevenfooty"] = {
