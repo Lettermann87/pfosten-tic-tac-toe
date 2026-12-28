@@ -75,6 +75,10 @@
         {
           "title": "WM-Torschützenkönig",
           "detail": "1970 mit 10 Toren"
+        },
+        {
+          "title": "Weltmeister",
+          "detail": "1974 mit Deutschland"
         }
       ],
       "clubs": [
@@ -95,6 +99,14 @@
         {
           "title": "WM-Torschützenkönig",
           "detail": "2010 mit 5 Toren"
+        },
+        {
+          "title": "Weltmeister",
+          "detail": "2014 mit Deutschland"
+        },
+        {
+          "title": "Champions-League-Sieger",
+          "detail": "2012/13 und 2019/20 mit Bayern München"
         }
       ],
       "clubs": [
@@ -178,6 +190,10 @@
         {
           "title": "WM-Torschützenkönig",
           "detail": "2006 mit 5 Toren"
+        },
+        {
+          "title": "Weltmeister",
+          "detail": "2014 mit Deutschland"
         }
       ],
       "clubs": [
@@ -185,10 +201,16 @@
           "name": "SV Werder Bremen",
           "verified": true,
           "period": "2004–2007"
+        },
+        {
+          "name": "FC Bayern München",
+          "verified": true,
+          "period": "2007–2011"
         }
       ],
       "sources": [
-        "https://www.werder.de/news/maenner/berichte-archiv/bundesliga/importiert/importierte-news-8694"
+        "https://www.werder.de/news/maenner/berichte-archiv/bundesliga/importiert/importierte-news-8694",
+        "https://datencenter.dfb.de/personen/miroslav-klose/spieler/spiele-in-wettbewerb/weltmeisterschaft/deutschland"
       ]
     },
     {
