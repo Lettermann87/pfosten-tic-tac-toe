@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "description": "Kuratierte Titel- und Vereinsnachweise. Nur dokumentierte Titel und nachgewiesene Pflichtspieleinsätze zählen als Antworten.",
+  "players": [
+    {
+      "name": "Thomas Häßler",
+      "achievements": [
+        {
+          "title": "Weltmeister",
+          "detail": "1990 mit Deutschland"
+        }
+      ],
+      "clubs": [
+        {
+          "name": "TSV 1860 München",
+          "appearances": 133,
+          "period": "1999–2003"
+        }
+      ],
+      "sources": [
+        "https://datencenter.dfb.de/personen/thomas-haessler/spieler/spiele-in-saison/bundesliga/2000-2001/tsv-1860-muenchen"
+      ]
+    },
+    {
+      "name": "Karl-Heinz Riedle",
+      "achievements": [
+        {
+          "title": "Weltmeister",
+          "detail": "1990 mit Deutschland"
+        },
+        {
+          "title": "Champions-League-Sieger",
+          "detail": "1996/97 mit Borussia Dortmund"
+        }
+      ],
+      "clubs": [
+        {
+          "name": "SV Werder Bremen",
+          "appearances": 126,
+          "period": "1987–1990"
+        }
+      ],
+      "sources": [
+        "https://datencenter.dfb.de/personen/karl-heinz-riedle/spieler/spiele-in-saison/bundesliga/1989-1990/werder-bremen",
+        "https://www.uefa.com/uefachampionsleague/news/0218-0e8bea6f926e-0e5f869a7dcb-1000--karl-heinz-riedle/"
+      ]
+    },
+    {
+      "name": "Claudio Pizarro",
+      "achievements": [
+        {
+          "title": "Champions-League-Sieger",
+          "detail": "2012/13 mit Bayern München"
+        }
+      ],
+      "clubs": [
+        {
+          "name": "SV Werder Bremen",
+          "appearances": 216,
+          "period": "1999–2001 und 2008–2012"
+        },
+        {
+          "name": "FC Bayern München",
+          "appearances": 253,
+          "period": "2001–2007 und 2012–2015"
+        }
+      ],
+      "sources": [
+        "https://datencenter.dfb.de/personen/claudio-pizarro/spieler"
+      ]
+    },
+    {
+      "name": "Gerd Müller",
+      "achievements": [
+        {
+          "title": "WM-Torschützenkönig",
+          "detail": "1970 mit 10 Toren"
+        }
+      ],
+      "clubs": [
+        {
+          "name": "FC Bayern München",
+          "appearances": 453,
+          "period": "1964–1979"
+        }
+      ],
+      "sources": [
+        "https://www.fifa.com/en/tournaments/mens/worldcup/articles/fontaine-mbappe-ronaldo-and-more-every-world-cup-top-scorer",
+        "https://www.bundesliga.com/en/bundesliga/news/bayern-munich-top-club-chart-for-most-world-cup-goals-real-madrid-barcelona-37841"
+      ]
+    },
+    {
+      "name": "Thomas Müller",
+      "achievements": [
+        {
+          "title": "WM-Torschützenkönig",
+          "detail": "2010 mit 5 Toren"
+        }
+      ],
+      "clubs": [
+        {
+          "name": "FC Bayern München",
+          "appearances": 250,
+          "period": "2008–2025"
+        }
+      ],
+      "sources": [
+        "https://fbref.com/en/awards/wc_golden_boot/FIFA-World-Cup-Golden-Boot",
+        "https://www.bundesliga.com/en/bundesliga/news/bayern-munich-top-club-chart-for-most-world-cup-goals-real-madrid-barcelona-37841"
+      ]
+    }
+  ]
+}
