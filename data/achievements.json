@@ -13,7 +13,8 @@
       "clubs": [
         {
           "name": "TSV 1860 München",
-          "period": "1999–2003"
+          "period": "1999–2003",
+          "verified": true
         }
       ],
       "sources": [
@@ -35,7 +36,8 @@
       "clubs": [
         {
           "name": "SV Werder Bremen",
-          "period": "1987–1990"
+          "period": "1987–1990",
+          "verified": true
         }
       ],
       "sources": [
@@ -54,11 +56,13 @@
       "clubs": [
         {
           "name": "SV Werder Bremen",
-          "period": "1999–2001 und 2008–2012"
+          "period": "1999–2001 und 2008–2012",
+          "verified": true
         },
         {
           "name": "FC Bayern München",
-          "period": "2001–2007 und 2012–2015"
+          "period": "2001–2007 und 2012–2015",
+          "verified": true
         }
       ],
       "sources": [
