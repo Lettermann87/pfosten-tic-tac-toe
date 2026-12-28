@@ -46,7 +46,8 @@ details{color:var(--muted)}summary{cursor:pointer}.hidden{display:none!important
 <h2>Neues Spiel</h2>
 <div class="row"><div><label for="opponentMode">Gegner</label><select id="opponentMode"><option value="human">Menschliche Spieler</option><option value="computer">Gegen den Computer</option></select></div><div><label for="playerCount">Anzahl Spieler</label><select id="playerCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><label for="roundMode">Spielmodus</label><select id="roundMode"><option value="single">Eine Runde</option><option value="series">Best of 3</option></select></div></div>
 <div id="nameFields" class="row"></div>
-<div class="row"><div><label for="difficulty">Grid-Schwierigkeit</label><select id="difficulty"><option value="easy">Viele Lösungen – mindestens 5 je Feld</option><option value="medium">Normal – mindestens 2 je Feld</option><option value="hard" selected>Knifflig – mindestens 1 je Feld</option></select></div><div><label for="humanName">Dein Name (gegen Computer)</label><input id="humanName" value="Du" maxlength="24"></div><div><label for="axisA">Zeilen-Kategorie</label><select id="axisA"></select></div><div><label for="axisB">Spalten-Kategorie</label><select id="axisB"></select></div></div>
+<div class="row"><div><label for="difficulty">Grid-Schwierigkeit</label><select id="difficulty"><option value="easy">Viele Lösungen – mindestens 5 je Feld</option><option value="medium">Normal – mindestens 2 je Feld</option><option value="hard" selected>Knifflig – mindestens 2 je Feld</option><option value="expert">Experte – mindestens 1 je Feld</option></select></div><div><label for="humanName">Dein Name (gegen Computer)</label><input id="humanName" value="Du" maxlength="24"></div><div><label for="axisA">Zeilen-Kategorie</label><select id="axisA"></select></div><div><label for="axisB">Spalten-Kategorie</label><select id="axisB"></select></div></div>
+<div class="row"><div><label for="gridPreset">Grid-Vorlage</label><select id="gridPreset"><option value="auto">Automatisch</option><option value="titles-clubs">Titel × 1860 München / Werder Bremen / FC Bayern</option></select></div></div>
 <button id="start">Spiel starten</button><div id="setupStatus" class="status" aria-live="polite"></div><div class="small" style="margin-top:9px">Jedes Feld verlangt einen Spieler, der beide angezeigten Kriterien erfüllt. Ein Spieler darf pro Runde nur einmal verwendet werden.</div>
 </section>
 <section class="panel hidden" id="game">
@@ -70,7 +71,7 @@ function categoryValues(p,key){
  // Wikidata P54 links without match statistics are deliberately excluded.
  if(key==="Verein"){
   if(Number(p.statistics?.appearances)>0&&p.team?.name)found.push(p.team.name);
-  for(const club of (p.verified_clubs||[]))if(club?.name&&club?.appearances>0)found.push(club.name);
+  for(const club of (p.verified_clubs||[]))if(club?.name&&club?.verified===true)found.push(club.name);
   for(const entry of history){
    if(Number(entry.statistics?.appearances)>0&&entry.team?.name)found.push(entry.team.name);
   }
@@ -99,9 +100,15 @@ $("axisB").addEventListener("change",checkAxes);
 checkAxes();
 }
 function startGame(){if(players.length<10){$("setupStatus").textContent="Zu wenige Spielerdaten – Datenbank prüfen.";return}$("setupStatus").textContent="";
-const vsComputer=$("opponentMode").value==="computer",n=vsComputer?2:+$("playerCount").value;game={vsComputer,names:vsComputer?[$("humanName").value.trim()||"Du","Computer"]:Array.from({length:n},(_,i)=>$("pname"+i).value.trim()||"Spieler "+(i+1)),scores:Array(n).fill(0),turn:0,mode:$("roundMode").value,axes:[$("axisA").value,$("axisB").value]};round=1;roundWins=[];$("setup").classList.add("hidden");$("game").classList.remove("hidden");newRound()}
+const vsComputer=$("opponentMode").value==="computer",n=vsComputer?2:+$("playerCount").value;game={vsComputer,preset:$("gridPreset").value,names:vsComputer?[$("humanName").value.trim()||"Du","Computer"]:Array.from({length:n},(_,i)=>$("pname"+i).value.trim()||"Spieler "+(i+1)),scores:Array(n).fill(0),turn:0,mode:$("roundMode").value,axes:[$("axisA").value,$("axisB").value]};round=1;roundWins=[];$("setup").classList.add("hidden");$("game").classList.remove("hidden");newRound()}
+function buildFixedGrid(rows,cols,difficulty){
+ const min={easy:5,medium:3,hard:2,expert:1}[difficulty]||3;
+ const counts=rows.flatMap(x=>cols.map(y=>players.filter(p=>hasCategory(p,"Verein",x)&&hasCategory(p,"Titel",y)).length));
+ if(counts.some(n=>n<min))return null;
+ return {rows,cols,counts};
+}
 function buildValidGrid(a,b,difficulty){
- const min={easy:5,medium:3,hard:2}[difficulty]||3;
+ const min={easy:5,medium:3,hard:2,expert:1}[difficulty]||3;
  const rowValues=values(a),colValues=values(b);
  if(rowValues.length<3||colValues.length<3)return null;
  const lookup=new Map();
@@ -154,12 +161,12 @@ function buildValidGrid(a,b,difficulty){
  return null;
 }
 function newRound(){selected=-1;used=new Set();$("answer").value="";$("status").textContent="Prüfe ein neues Grid …";$("back").classList.add("hidden");
-let [a,b]=game.axes;let grid=buildValidGrid(a,b,$("difficulty").value);let fallbackNote="";
+let [a,b]=game.axes;let grid=game.preset==="titles-clubs"?buildFixedGrid(["TSV 1860 München","SV Werder Bremen","FC Bayern München"],["Weltmeister","Champions-League-Sieger","WM-Torschützenkönig"],$("difficulty").value):buildValidGrid(a,b,$("difficulty").value);let fallbackNote="";if(game.preset==="titles-clubs"){a="Verein";b="Titel";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;}
 if(!grid && !(a==="Verein"&&b==="Verein") && a!=="Titel" && b!=="Titel"){
  const alternatives=$("difficulty").value==="easy"?[["Position","Liga"],["Nationalität","Position"],["Verein","Nationalität"]]:[["Nationalität","Position"],["Position","Liga"],["Verein","Nationalität"]];
  for(const pair of alternatives){const candidate=buildValidGrid(pair[0],pair[1],$("difficulty").value);if(candidate){a=pair[0];b=pair[1];grid=candidate;fallbackNote="Für die gewählten Kategorien gab es nicht genügend passende Kombinationen. Das Spiel hat automatisch ein gültiges Grid mit "+a+" × "+b+" erstellt.";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;break}}
 }
-if(!grid){$("status").textContent=(a==="Verein"&&b==="Verein"?"Kein gültiges Verein × Verein-Grid: Für mindestens ein Feld fehlen belegte Spieler mit Einsätzen für beide Vereine. Die Datenbank wird nicht durch andere Kategorien ersetzt. ":"Noch kein gültiges Grid in dieser Schwierigkeit. Bitte wähle Leicht oder ändere die Kategorien.");$("back").classList.remove("hidden");$("back").textContent="Einstellungen ändern";return}
+if(!grid){$("status").textContent=game.preset==="titles-clubs"?"Die feste Titel-Vereins-Vorlage erfüllt die gewählte Mindestzahl noch nicht. Bitte Schwierigkeit „Experte“ wählen oder die Datenbasis erweitern.":"+(a==="Verein"&&b==="Verein"?"Kein gültiges Verein × Verein-Grid: Für mindestens ein Feld fehlen belegte Spieler mit Einsätzen für beide Vereine. Die Datenbank wird nicht durch andere Kategorien ersetzt. ":"Noch kein gültiges Grid in dieser Schwierigkeit. Bitte wähle Leicht oder ändere die Kategorien.");$("back").classList.remove("hidden");$("back").textContent="Einstellungen ändern";return}
 game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cells=Array(9).fill(null);game.cellPhotos=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=0;
 $("roundLabel").textContent="Runde "+round+(game.mode==="series"?" · Best of 3":"")+" · "+$("difficulty").selectedOptions[0].textContent+" · "+a+" × "+b;
 $("status").textContent=fallbackNote||("Grid geprüft: Alle 9 Felder haben mindestens "+Math.min(...grid.counts)+" passende Spieler.");render();if(fallbackNote)$("status").textContent=fallbackNote}
