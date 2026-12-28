@@ -235,6 +235,41 @@
       "sources": [
         "https://www.dfb.de/fileadmin/_dfbdam/105866-FCN-Broschuere_EM_2016_-_final.pdf#page=28"
       ]
+    },
+    {
+      "name": "Rudi Völler",
+      "achievements": [
+        {
+          "title": "Weltmeister",
+          "detail": "1990 mit Deutschland"
+        },
+        {
+          "title": "Champions-League-Sieger",
+          "detail": "1992/93 mit Olympique Marseille"
+        }
+      ],
+      "clubs": [
+        {
+          "name": "TSV 1860 München",
+          "verified": true,
+          "period": "1980–1982"
+        },
+        {
+          "name": "SV Werder Bremen",
+          "verified": true,
+          "period": "1982–1987"
+        },
+        {
+          "name": "Olympique Marseille",
+          "verified": true,
+          "period": "1992–1994"
+        }
+      ],
+      "sources": [
+        "https://datencenter.dfb.de/personen/rudi-voeller/spieler/spiele-in-saison/bundesliga/1980-1981/tsv-1860-muenchen",
+        "https://www.fussballmuseum.de/hall-of-fame/rudi-voeller",
+        "https://www.bfv.de/news/ehrenamt/2023/11/bfv-ehrenamtspreisverleihung-weltmeister-rudi-voller-ehrt-bayerische-alltagshelden"
+      ]
     }
   ]
 }
