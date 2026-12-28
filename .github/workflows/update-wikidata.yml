@@ -3,7 +3,7 @@ name: Update football data from Wikidata
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 5 1 * *"
+    - cron: "23 5 * * *"
   push:
     branches: [main]
     paths:
