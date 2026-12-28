@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Import the 11footy dataset without overwriting legacy player records.
+
+11footy is CC BY-NC 4.0. This importer keeps source IDs namespaced and
+stores roster membership separately from competitive appearances.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import lzma
+import sqlite3
+import urllib.request
+from pathlib import Path
+
+OUT = Path("data/players.json")
+RELEASE_API = "https://api.github.com/repos/fm-devlab/11footy-dataset/releases/latest"
+ASSET_NAME = "11footy.db.xz"
+
+
+def get_asset_url() -> tuple[str, str]:
+    req = urllib.request.Request(RELEASE_API, headers={"Accept": "application/vnd.github+json", "User-Agent": "pfosten-tic-tac-toe"})
+    with urllib.request.urlopen(req, timeout=60) as response:
+        release = json.load(response)
+    asset = next((a for a in release.get("assets", []) if a.get("name") == ASSET_NAME), None)
+    if not asset:
+        raise RuntimeError(f"Latest release has no {ASSET_NAME} asset")
+    return asset["browser_download_url"], release.get("tag_name", "unknown")
+
+
+def download(url: str, dest: Path) -> None:
+    req = urllib.request.Request(url, headers={"User-Agent": "pfosten-tic-tac-toe"})
+    with urllib.request.urlopen(req, timeout=180) as response, dest.open("wb") as target:
+        while chunk := response.read(1024 * 1024):
+            target.write(chunk)
+
+
+def norm_name(value: str) -> str:
+    return " ".join((value or "").casefold().split())
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--archive", type=Path)
+    parser.add_argument("--release", default=None)
+    args = parser.parse_args()
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    old = json.loads(OUT.read_text(encoding="utf-8"))
+    legacy = old.get("players", [])
+    legacy_ids = {str(p.get("id")) for p in legacy}
+    release = args.release or "provided-archive"
+
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="11footy-") as tmp:
+        tmpdir = Path(tmp)
+        archive = args.archive
+        if archive is None:
+            url, release = get_asset_url()
+            archive = tmpdir / ASSET_NAME
+            print(f"Downloading 11footy release {release}")
+            download(url, archive)
+
+        db_path = tmpdir / "11footy.db"
+        with lzma.open(archive, "rb") as src, db_path.open("wb") as dst:
+            while chunk := src.read(1024 * 1024):
+                dst.write(chunk)
+
+        con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        con.row_factory = sqlite3.Row
+        try:
+            tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            required = {"players", "teams", "competitions", "seasons", "player_season_totals", "squad_memberships"}
+            missing = required - tables
+            if missing:
+                raise RuntimeError("11footy schema missing tables: " + ", ".join(sorted(missing)))
+
+            players = {int(r["player_id"]): dict(r) for r in con.execute(
+                "SELECT player_id,name,short_name,birth_date,usual_position_group FROM players"
+            )}
+            teams = {int(r["team_id"]): dict(r) for r in con.execute(
+                "SELECT team_id,name,kind,country FROM teams"
+            )}
+            comps = {int(r["competition_id"]): dict(r) for r in con.execute(
+                "SELECT competition_id,code,name,country,kind,tier FROM competitions"
+            )}
+            seasons = {int(r["season_id"]): dict(r) for r in con.execute(
+                "SELECT season_id,competition_id,season,name,first_match_on,last_match_on FROM seasons"
+            )}
+
+            # Only club competitions; appearances must be greater than zero.
+            appearance_rows = con.execute("""
+                SELECT pst.player_id,pst.team_id,pst.season_id,pst.appearances,
+                       pst.starts,pst.minutes,pst.goals,
+                       s.competition_id
+                FROM player_season_totals pst
+                JOIN seasons s ON s.season_id=pst.season_id
+                ORDER BY pst.player_id,pst.season_id,pst.team_id
+            """).fetchall()
+
+            by_player: dict[int, list[dict]] = {}
+            for row in appearance_rows:
+                player_id, team_id = int(row["player_id"]), int(row["team_id"])
+                team = teams.get(team_id)
+                season = seasons.get(int(row["season_id"]))
+                comp = comps.get(int(row["competition_id"]))
+                if not team or team.get("kind") != "club" or not season or not comp:
+                    continue
+                appearances = int(row["appearances"] or 0)
+                if appearances <= 0:
+                    continue
+                by_player.setdefault(player_id, []).append({
+                    "team": team["name"], "team_id": team_id,
+                    "competition": comp["name"], "competition_code": comp["code"],
+                    "season": season["name"] or str(season["season"]),
+                    "season_year": season["season"],
+                    "appearances": appearances, "starts": int(row["starts"] or 0),
+                    "minutes": int(row["minutes"] or 0), "goals": int(row["goals"] or 0),
+                    "source": "11footy player_season_totals"
+                })
+
+            # Memberships are explicitly NOT treated as appearances.
+            membership_rows = con.execute("""
+                SELECT player_id,team_id,from_date,to_date,shirt_number
+                FROM squad_memberships ORDER BY player_id,from_date
+            """).fetchall()
+            memberships: dict[int, list[dict]] = {}
+            for row in membership_rows:
+                pid, tid = int(row["player_id"]), int(row["team_id"])
+                team = teams.get(tid)
+                if not team or team.get("kind") != "club":
+                    continue
+                memberships.setdefault(pid, []).append({
+                    "team": team["name"], "team_id": tid,
+                    "from_date": row["from_date"], "to_date": row["to_date"],
+                    "shirt_number": row["shirt_number"],
+                    "source": "11footy squad_memberships"
+                })
+
+            additions = []
+            for pid, person in players.items():
+                if not by_player.get(pid) and not memberships.get(pid):
+                    continue
+                external_id = f"11footy:{pid}"
+                if external_id in legacy_ids:
+                    continue
+                stats = by_player.get(pid, [])
+                unique_teams = {}
+                for item in stats:
+                    unique_teams[item["team_id"]] = item["team"]
+                # Keep the existing game's data contract; only positive
+                # competitive appearance rows populate league_stats.
+                league_stats = [{
+                    "league": {"id": None, "name": item["competition"], "country": None, "season": item["season"]},
+                    "team": {"id": item["team_id"], "name": item["team"], "logo": None},
+                    "statistics": {"appearances": item["appearances"], "position": None},
+                    "season": item["season"], "source": item["source"],
+                    "starts": item["starts"], "minutes": item["minutes"], "goals": item["goals"]
+                } for item in stats]
+                additions.append({
+                    "id": external_id,
+                    "name": person.get("name") or person.get("short_name") or f"Spieler {pid}",
+                    "firstname": None, "lastname": None,
+                    "nationality": None,
+                    "team": {"id": None, "name": None, "logo": None},
+                    "league": {"id": None, "name": None, "country": None, "season": None},
+                    "statistics": {"position": person.get("usual_position_group")},
+                    "league_stats": league_stats,
+                    "birth_date": person.get("birth_date"),
+                    "source": "11footy",
+                    "source_player_id": pid,
+                    "career_history": [{"team": name, "source": "11footy verified appearances"} for name in sorted(set(unique_teams.values()))],
+                    "squad_memberships": memberships.get(pid, []),
+                    "appearance_evidence": stats
+                })
+
+            merged = legacy + additions
+            old["players"] = sorted(merged, key=lambda p: norm_name(p.get("name", "")))
+            old["players_count"] = len(merged)
+            old["elevenfooty"] = {
+                "release": release,
+                "imported_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                "players_added": len(additions),
+                "appearance_records": sum(len(by_player.get(pid, [])) for pid in players),
+                "license": "CC BY-NC 4.0",
+                "attribution": "11footy",
+                "coverage_note": "Club appearance records are competition-season totals; squad_memberships are stored separately and do not qualify as game answers."
+            }
+            old["source"] = old.get("source", "Legacy database") + " + 11footy (CC BY-NC 4.0)"
+            limitations = old.setdefault("limitations", [])
+            note = "11footy is licensed CC BY-NC 4.0; use is limited to non-commercial purposes and requires attribution to 11footy."
+            if note not in limitations:
+                limitations.append(note)
+            OUT.write_text(json.dumps(old, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(json.dumps({"release": release, "legacy_players_preserved": len(legacy),
+                              "players_added": len(additions), "total_players": len(merged),
+                              "appearance_records": old["elevenfooty"]["appearance_records"]}, ensure_ascii=False))
+        finally:
+            con.close()
+
+
+if __name__ == "__main__":
+    main()
