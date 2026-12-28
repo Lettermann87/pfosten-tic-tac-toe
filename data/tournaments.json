@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "description": "Historische Männer-Endrunden der FIFA-Weltmeisterschaft und UEFA-Europameisterschaft. Sieger und Endrunden-Torschützen; individuelle Vereinsverknüpfungen werden nur mit separatem Nachweis ergänzt.",
+  "world_cup": [
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1930,
+      "winner": "Uruguay",
+      "top_scorers": [
+        {
+          "name": "Guillermo Stábile",
+          "goals": 8
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1934,
+      "winner": "Italien",
+      "top_scorers": [
+        {
+          "name": "Oldřich Nejedlý",
+          "goals": 5
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1938,
+      "winner": "Italien",
+      "top_scorers": [
+        {
+          "name": "Leônidas",
+          "goals": 7
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1950,
+      "winner": "Uruguay",
+      "top_scorers": [
+        {
+          "name": "Ademir",
+          "goals": 9
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1954,
+      "winner": "Deutschland",
+      "top_scorers": [
+        {
+          "name": "Sándor Kocsis",
+          "goals": 11
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1958,
+      "winner": "Brasilien",
+      "top_scorers": [
+        {
+          "name": "Just Fontaine",
+          "goals": 13
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1962,
+      "winner": "Brasilien",
+      "top_scorers": [
+        {
+          "name": "Florian Albert",
+          "goals": 4
+        },
+        {
+          "name": "Garrincha",
+          "goals": 4
+        },
+        {
+          "name": "Valentin Ivanov",
+          "goals": 4
+        },
+        {
+          "name": "Dražan Jerković",
+          "goals": 4
+        },
+        {
+          "name": "Leonel Sánchez",
+          "goals": 4
+        },
+        {
+          "name": "Vavá",
+          "goals": 4
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1966,
+      "winner": "England",
+      "top_scorers": [
+        {
+          "name": "Eusébio",
+          "goals": 9
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1970,
+      "winner": "Brasilien",
+      "top_scorers": [
+        {
+          "name": "Gerd Müller",
+          "goals": 10
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1974,
+      "winner": "Deutschland",
+      "top_scorers": [
+        {
+          "name": "Grzegorz Lato",
+          "goals": 7
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1978,
+      "winner": "Argentinien",
+      "top_scorers": [
+        {
+          "name": "Mario Kempes",
+          "goals": 6
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1982,
+      "winner": "Italien",
+      "top_scorers": [
+        {
+          "name": "Paolo Rossi",
+          "goals": 6
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1986,
+      "winner": "Argentinien",
+      "top_scorers": [
+        {
+          "name": "Gary Lineker",
+          "goals": 6
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1990,
+      "winner": "Deutschland",
+      "top_scorers": [
+        {
+          "name": "Salvatore Schillaci",
+          "goals": 6
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1994,
+      "winner": "Brasilien",
+      "top_scorers": [
+        {
+          "name": "Hristo Stoichkov",
+          "goals": 6
+        },
+        {
+          "name": "Oleg Salenko",
+          "goals": 6
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 1998,
+      "winner": "Frankreich",
+      "top_scorers": [
+        {
+          "name": "Davor Šuker",
+          "goals": 6
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 2002,
+      "winner": "Brasilien",
+      "top_scorers": [
+        {
+          "name": "Ronaldo",
+          "goals": 8
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 2006,
+      "winner": "Italien",
+      "top_scorers": [
+        {
+          "name": "Miroslav Klose",
+          "goals": 5
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 2010,
+      "winner": "Spanien",
+      "top_scorers": [
+        {
+          "name": "Thomas Müller",
+          "goals": 5
+        },
+        {
+          "name": "David Villa",
+          "goals": 5
+        },
+        {
+          "name": "Wesley Sneijder",
+          "goals": 5
+        },
+        {
+          "name": "Diego Forlán",
+          "goals": 5
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 2014,
+      "winner": "Deutschland",
+      "top_scorers": [
+        {
+          "name": "James Rodríguez",
+          "goals": 6
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 2018,
+      "winner": "Frankreich",
+      "top_scorers": [
+        {
+          "name": "Harry Kane",
+          "goals": 6
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 2022,
+      "winner": "Argentinien",
+      "top_scorers": [
+        {
+          "name": "Kylian Mbappé",
+          "goals": 8
+        }
+      ]
+    },
+    {
+      "competition": "FIFA-Weltmeisterschaft",
+      "year": 2026,
+      "winner": "Spanien",
+      "top_scorers": [
+        {
+          "name": "Kylian Mbappé",
+          "goals": 10
+        }
+      ]
+    }
+  ],
+  "euro": [
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 1960,
+      "winner": "Sowjetunion",
+      "top_scorers": [
+        {
+          "name": "François Heutte",
+          "goals": 2
+        },
+        {
+          "name": "Viktor Ponedelnik",
+          "goals": 2
+        },
+        {
+          "name": "Valentin Ivanov",
+          "goals": 2
+        },
+        {
+          "name": "Dražan Jerković",
+          "goals": 2
+        },
+        {
+          "name": "Milan Galić",
+          "goals": 2
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 1964,
+      "winner": "Spanien",
+      "top_scorers": [
+        {
+          "name": "Jesús María Pereda",
+          "goals": 2
+        },
+        {
+          "name": "Ferenc Bene",
+          "goals": 2
+        },
+        {
+          "name": "Dezső Novák",
+          "goals": 2
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 1968,
+      "winner": "Italien",
+      "top_scorers": [
+        {
+          "name": "Dragan Džajić",
+          "goals": 2
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 1972,
+      "winner": "Deutschland",
+      "top_scorers": [
+        {
+          "name": "Gerd Müller",
+          "goals": 4
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 1976,
+      "winner": "Tschechoslowakei",
+      "top_scorers": [
+        {
+          "name": "Dieter Müller",
+          "goals": 4
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 1980,
+      "winner": "Deutschland",
+      "top_scorers": [
+        {
+          "name": "Klaus Allofs",
+          "goals": 3
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 1984,
+      "winner": "Frankreich",
+      "top_scorers": [
+        {
+          "name": "Michel Platini",
+          "goals": 9
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 1988,
+      "winner": "Niederlande",
+      "top_scorers": [
+        {
+          "name": "Marco van Basten",
+          "goals": 5
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 1992,
+      "winner": "Dänemark",
+      "top_scorers": [
+        {
+          "name": "Henrik Larsen",
+          "goals": 3
+        },
+        {
+          "name": "Karl-Heinz Riedle",
+          "goals": 3
+        },
+        {
+          "name": "Dennis Bergkamp",
+          "goals": 3
+        },
+        {
+          "name": "Tomas Brolin",
+          "goals": 3
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 1996,
+      "winner": "Deutschland",
+      "top_scorers": [
+        {
+          "name": "Alan Shearer",
+          "goals": 5
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 2000,
+      "winner": "Frankreich",
+      "top_scorers": [
+        {
+          "name": "Patrick Kluivert",
+          "goals": 5
+        },
+        {
+          "name": "Savo Milošević",
+          "goals": 5
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 2004,
+      "winner": "Griechenland",
+      "top_scorers": [
+        {
+          "name": "Milan Baroš",
+          "goals": 5
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 2008,
+      "winner": "Spanien",
+      "top_scorers": [
+        {
+          "name": "David Villa",
+          "goals": 4
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 2012,
+      "winner": "Spanien",
+      "top_scorers": [
+        {
+          "name": "Fernando Torres",
+          "goals": 3
+        },
+        {
+          "name": "Alan Dzagoev",
+          "goals": 3
+        },
+        {
+          "name": "Mario Gómez",
+          "goals": 3
+        },
+        {
+          "name": "Mario Mandžukić",
+          "goals": 3
+        },
+        {
+          "name": "Mario Balotelli",
+          "goals": 3
+        },
+        {
+          "name": "Cristiano Ronaldo",
+          "goals": 3
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 2016,
+      "winner": "Portugal",
+      "top_scorers": [
+        {
+          "name": "Antoine Griezmann",
+          "goals": 6
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 2020,
+      "winner": "Italien",
+      "top_scorers": [
+        {
+          "name": "Cristiano Ronaldo",
+          "goals": 5
+        },
+        {
+          "name": "Patrik Schick",
+          "goals": 5
+        }
+      ]
+    },
+    {
+      "competition": "UEFA-Europameisterschaft",
+      "year": 2024,
+      "winner": "Spanien",
+      "top_scorers": [
+        {
+          "name": "Cody Gakpo",
+          "goals": 3
+        },
+        {
+          "name": "Harry Kane",
+          "goals": 3
+        },
+        {
+          "name": "Jamal Musiala",
+          "goals": 3
+        },
+        {
+          "name": "Georges Mikautadze",
+          "goals": 3
+        },
+        {
+          "name": "Dani Olmo",
+          "goals": 3
+        },
+        {
+          "name": "Ivan Schranz",
+          "goals": 3
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.fifa.com/en/articles/fontaine-mbappe-ronaldo-and-more-every-world-cup-top-scorer",
+    "https://www.uefa.com/uefaeuro/history/news/0259-0e6c1891bd10-d54f17cfd501-1000--every-euro-finals-top-scorer/",
+    "https://www.uefa.com/news/0253-0d81c56ff408-45bf000cd5b6-1000--euro-roll-of-honour/"
+  ]
+}
