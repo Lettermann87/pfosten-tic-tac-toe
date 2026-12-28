@@ -26,7 +26,7 @@
   ],
   "leagues_loaded": 3,
   "requests_used": 3,
-  "players_count": 597,
+  "players_count": 641,
   "new_players_this_run": 17,
   "players": [
     {
@@ -2926,6 +2926,49 @@
       "wikidata_qid": "Q101682306"
     },
     {
+      "id": "wikidata:Q100266285",
+      "name": "Anders Nygaard",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Norway",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "IL Stjørdals-Blink",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100266285"
+    },
+    {
       "id": "wikidata:Q1007872",
       "name": "Anderson Roberto da Silva Luiz",
       "firstname": null,
@@ -4200,6 +4243,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q101310788"
+    },
+    {
+      "id": "wikidata:Q1000513",
+      "name": "Anna Ferenczi",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Hungary",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "forward"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Q1471445",
+            "logo": null
+          },
+          "statistics": {
+            "position": "forward"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1000513"
     },
     {
       "id": "wikidata:Q101003187",
@@ -11580,6 +11666,49 @@
       "wikidata_qid": "Q101477741"
     },
     {
+      "id": "wikidata:Q100269544",
+      "name": "Christian Røer",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Norway",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "defender"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Kongsvinger IL Toppfotball",
+            "logo": null
+          },
+          "statistics": {
+            "position": "defender"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100269544"
+    },
+    {
       "id": "wikidata:Q1000190",
       "name": "Christoph Behr",
       "firstname": null,
@@ -13912,6 +14041,49 @@
       "wikidata_qid": "Q10264362"
     },
     {
+      "id": "wikidata:Q100140986",
+      "name": "Davi Machado dos Santos Araújo",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Brazil",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "forward"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "FC Barcelona",
+            "logo": null
+          },
+          "statistics": {
+            "position": "forward"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100140986"
+    },
+    {
       "id": "wikidata:Q100525096",
       "name": "Deji Sotona",
       "firstname": null,
@@ -15117,6 +15289,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q102251306"
+    },
+    {
+      "id": "wikidata:Q100272599",
+      "name": "Dimităr Mitkov",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Bulgaria",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "forward"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Rubin Kazan",
+            "logo": null
+          },
+          "statistics": {
+            "position": "forward"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100272599"
     },
     {
       "id": "wikidata:Q1024153",
@@ -17097,6 +17312,49 @@
       "wikidata_qid": "Q102197345"
     },
     {
+      "id": "wikidata:Q100166532",
+      "name": "Edoardo Colombo",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Italy",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "goalkeeper"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Gżira United F.C.",
+            "logo": null
+          },
+          "statistics": {
+            "position": "goalkeeper"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100166532"
+    },
+    {
       "id": "wikidata:Q1017284",
       "name": "Edson Minga",
       "firstname": null,
@@ -17957,6 +18215,49 @@
       "wikidata_qid": "Q102429868"
     },
     {
+      "id": "wikidata:Q100235669",
+      "name": "Ernst Albihn",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Sweden",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": null
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "IFK Norrköping FK",
+            "logo": null
+          },
+          "statistics": {
+            "position": null
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100235669"
+    },
+    {
       "id": "wikidata:Q101681",
       "name": "Ernst Otterbach",
       "firstname": null,
@@ -18133,6 +18434,49 @@
       "wikidata_qid": "Q101765"
     },
     {
+      "id": "wikidata:Q1002278",
+      "name": "Erzsébet Fodor",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Hungary",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "defender"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Hungary women's national football team",
+            "logo": null
+          },
+          "statistics": {
+            "position": "defender"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1002278"
+    },
+    {
       "id": "wikidata:Q100156210",
       "name": "Eugenio Chemp",
       "firstname": null,
@@ -18192,6 +18536,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q100156210"
+    },
+    {
+      "id": "wikidata:Q1000464",
+      "name": "Evelin Ferencsik",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Hungary",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "defender"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Viktória Szombathely",
+            "logo": null
+          },
+          "statistics": {
+            "position": "defender"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1000464"
     },
     {
       "id": "wikidata:Q1008088",
@@ -19150,6 +19537,49 @@
       ]
     },
     {
+      "id": "wikidata:Q1001748",
+      "name": "Ferenc Fister",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Hungary",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "forward"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Videoton FC Fehérvár",
+            "logo": null
+          },
+          "statistics": {
+            "position": "forward"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1001748"
+    },
+    {
       "id": "wikidata:Q1003881",
       "name": "Ferenc Frida",
       "firstname": null,
@@ -19946,6 +20376,92 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q100497395"
+    },
+    {
+      "id": "wikidata:Q1002121",
+      "name": "Florin Răducu",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Romania",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "defender"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Kecskeméti TE",
+            "logo": null
+          },
+          "statistics": {
+            "position": "defender"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1002121"
+    },
+    {
+      "id": "wikidata:Q100103810",
+      "name": "Florinel Sandu",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Romania",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": null
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "ACS Flacăra Horezu",
+            "logo": null
+          },
+          "statistics": {
+            "position": null
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100103810"
     },
     {
       "id": "wikidata:Q1002186",
@@ -21524,6 +22040,49 @@
       "wikidata_qid": "Q101002672"
     },
     {
+      "id": "wikidata:Q100136127",
+      "name": "Gabriel Plumbuitu",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Romania",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": null
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Știința Poli Timișoara",
+            "logo": null
+          },
+          "statistics": {
+            "position": null
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100136127"
+    },
+    {
       "id": "wikidata:Q1008379",
       "name": "Gary Martin",
       "firstname": null,
@@ -22252,6 +22811,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q1009479"
+    },
+    {
+      "id": "wikidata:Q100271103",
+      "name": "Georgios Theocharis",
+      "firstname": null,
+      "lastname": null,
+      "nationality": null,
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "goalkeeper"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "AEK Athens F.C.",
+            "logo": null
+          },
+          "statistics": {
+            "position": "goalkeeper"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100271103"
     },
     {
       "id": "wikidata:Q1009567",
@@ -24303,6 +24905,49 @@
       "wikidata_qid": "Q101195972"
     },
     {
+      "id": "wikidata:Q100307901",
+      "name": "Guille Rosas",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Spain",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "defender"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Sporting de Gijón",
+            "logo": null
+          },
+          "statistics": {
+            "position": "defender"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100307901"
+    },
+    {
       "id": "wikidata:Q1000488",
       "name": "Gyula Ferencz",
       "firstname": null,
@@ -24362,6 +25007,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q1000488"
+    },
+    {
+      "id": "wikidata:Q1001312",
+      "name": "György Filip",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Hungary",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "defender"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Dorogi FC",
+            "logo": null
+          },
+          "statistics": {
+            "position": "defender"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1001312"
     },
     {
       "id": "wikidata:Q1008968",
@@ -25267,6 +25955,49 @@
       "wikidata_qid": "Q101748"
     },
     {
+      "id": "wikidata:Q100177400",
+      "name": "Hassan Pinto",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "United States",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": null
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Duke Blue Devils men's soccer",
+            "logo": null
+          },
+          "statistics": {
+            "position": null
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100177400"
+    },
+    {
       "id": "wikidata:Q102419934",
       "name": "Hernán Pérez Cuesta",
       "firstname": null,
@@ -25362,6 +26093,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q102419934"
+    },
+    {
+      "id": "wikidata:Q1000560",
+      "name": "Hikaru Matsuyama",
+      "firstname": null,
+      "lastname": null,
+      "nationality": null,
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Hokkaido Consadole Sapporo",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1000560"
     },
     {
       "id": "wikidata:Q100973539",
@@ -25815,6 +26589,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q101210609"
+    },
+    {
+      "id": "wikidata:Q100149476",
+      "name": "Håkon Stavrum",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Norway",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "KFUM-Kameratene Oslo",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100149476"
     },
     {
       "id": 683,
@@ -26505,6 +27322,49 @@
       "wikidata_qid": "Q100287932"
     },
     {
+      "id": "wikidata:Q1002303",
+      "name": "Imre Fodor",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Hungary",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "MTK Budapest FC",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1002303"
+    },
+    {
       "id": "wikidata:Q100565190",
       "name": "Iqraam Rayners",
       "firstname": null,
@@ -26618,6 +27478,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q100565190"
+    },
+    {
+      "id": "wikidata:Q10019989",
+      "name": "Isaac Bronstein",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Soviet Union",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "FSC Bukovyna Chernivtsi",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q10019989"
     },
     {
       "id": "wikidata:Q102113484",
@@ -29303,6 +30206,49 @@
       ]
     },
     {
+      "id": "wikidata:Q100227876",
+      "name": "James Johnson",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Nigeria",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "forward"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Nigeria women's national football team",
+            "logo": null
+          },
+          "statistics": {
+            "position": "forward"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100227876"
+    },
+    {
       "id": "wikidata:Q101695119",
       "name": "Jan Hedén",
       "firstname": null,
@@ -30731,6 +31677,49 @@
       "wikidata_qid": "Q100997752"
     },
     {
+      "id": "wikidata:Q100252028",
+      "name": "Jovan Lukić",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Serbia",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Philadelphia Union",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100252028"
+    },
+    {
       "id": "wikidata:Q102357913",
       "name": "Jozef Hanák",
       "firstname": null,
@@ -31657,6 +32646,49 @@
       "wikidata_qid": "Q1025599"
     },
     {
+      "id": "wikidata:Q100149709",
+      "name": "Judah García",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Trinidad and Tobago",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": null
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "AEK Athens F.C.",
+            "logo": null
+          },
+          "statistics": {
+            "position": null
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100149709"
+    },
+    {
       "id": "wikidata:Q1026901",
       "name": "Jukka Hakala",
       "firstname": null,
@@ -31964,6 +32996,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q101477764"
+    },
+    {
+      "id": "wikidata:Q1000540",
+      "name": "János Ferenczi",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Hungary",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Debreceni VSC",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1000540"
     },
     {
       "id": "wikidata:Q1006755",
@@ -32311,6 +33386,49 @@
       "wikidata_qid": "Q1002463"
     },
     {
+      "id": "wikidata:Q1002945",
+      "name": "József Forintos",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Hungary",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Ferencvárosi TC",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1002945"
+    },
+    {
       "id": "wikidata:Q1008138",
       "name": "József Garai",
       "firstname": null,
@@ -32510,6 +33628,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q1011164"
+    },
+    {
+      "id": "wikidata:Q100292820",
+      "name": "Jørgen Myhre",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Norway",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "forward"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "FK Jerv",
+            "logo": null
+          },
+          "statistics": {
+            "position": "forward"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100292820"
     },
     {
       "id": 213,
@@ -33425,6 +34586,49 @@
       "wikidata_qid": "Q1000242"
     },
     {
+      "id": "wikidata:Q1002335",
+      "name": "Katalin Fodor",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Hungary",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Hungary women's national football team",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1002335"
+    },
+    {
       "id": "wikidata:Q1002462",
       "name": "Katalin Fogl",
       "firstname": null,
@@ -33502,6 +34706,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q1002462"
+    },
+    {
+      "id": "wikidata:Q100233320",
+      "name": "Kelvin John",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Tanzania",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "forward"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "K.R.C. Genk",
+            "logo": null
+          },
+          "statistics": {
+            "position": "forward"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100233320"
     },
     {
       "id": "wikidata:Q100554855",
@@ -34845,6 +36092,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q101013697"
+    },
+    {
+      "id": "wikidata:Q1001595",
+      "name": "Károly Finta",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Hungary",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "forward"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Ferencvárosi TC",
+            "logo": null
+          },
+          "statistics": {
+            "position": "forward"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1001595"
     },
     {
       "id": "wikidata:Q1008896",
@@ -37002,6 +38292,49 @@
       "wikidata_qid": "Q1024135"
     },
     {
+      "id": "wikidata:Q100318691",
+      "name": "Loïc Bessilé",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "France",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "defender"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Royal Charleroi S.C.",
+            "logo": null
+          },
+          "statistics": {
+            "position": "defender"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100318691"
+    },
+    {
       "id": "wikidata:Q101084011",
       "name": "Lucas Esquivel",
       "firstname": null,
@@ -37273,6 +38606,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q101002213"
+    },
+    {
+      "id": "wikidata:Q100271491",
+      "name": "Lukáš Horníček",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Czech Republic",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "goalkeeper"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Newcastle United F.C.",
+            "logo": null
+          },
+          "statistics": {
+            "position": "goalkeeper"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100271491"
     },
     {
       "id": "wikidata:Q100327617",
@@ -39616,6 +40992,49 @@
       ]
     },
     {
+      "id": "wikidata:Q100271093",
+      "name": "Mario Mitaj",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Greece",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "full-back"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Genoa CFC",
+            "logo": null
+          },
+          "statistics": {
+            "position": "full-back"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100271093"
+    },
+    {
       "id": "wikidata:Q101499685",
       "name": "Mario Moscatelli",
       "firstname": null,
@@ -41134,6 +42553,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q1008114"
+    },
+    {
+      "id": "wikidata:Q1000050",
+      "name": "Mayk Bullerjahn",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Germany",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": null
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "F.C. Hansa Rostock",
+            "logo": null
+          },
+          "statistics": {
+            "position": null
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1000050"
     },
     {
       "id": "wikidata:Q101002665",
@@ -42918,6 +44380,135 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q1018476"
+    },
+    {
+      "id": "wikidata:Q100166444",
+      "name": "Nick Bätzner",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Germany",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Rot-Weiss Essen",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100166444"
+    },
+    {
+      "id": "wikidata:Q100144350",
+      "name": "Nicolas Jackson",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Senegal",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": null
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Aston Villa F.C.",
+            "logo": null
+          },
+          "statistics": {
+            "position": null
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100144350"
+    },
+    {
+      "id": "wikidata:Q100146652",
+      "name": "Nicolás Quagliata",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Uruguay",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "PAOK FC",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100146652"
     },
     {
       "id": "wikidata:Q100920444",
@@ -46381,6 +47972,49 @@
       "wikidata_qid": "Q101682040"
     },
     {
+      "id": "wikidata:Q1001182",
+      "name": "Péter Ficzere",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Hungary",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "Budapesti TC",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1001182"
+    },
+    {
       "id": 119,
       "name": "R. Falcao",
       "firstname": "Radamel Falcao",
@@ -47241,6 +48875,49 @@
       "wikidata_qid": "Q102190"
     },
     {
+      "id": "wikidata:Q100315535",
+      "name": "Remi-André Svindland",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Norway",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "KFUM-Kameratene Oslo",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100315535"
+    },
+    {
       "id": "wikidata:Q100788913",
       "name": "Richard Finley",
       "firstname": null,
@@ -47742,6 +49419,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q102035"
+    },
+    {
+      "id": "wikidata:Q100268135",
+      "name": "Robin Rasch",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Norway",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "KFUM-Kameratene Oslo",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100268135"
     },
     {
       "id": 44,
@@ -52723,6 +54443,49 @@
       "wikidata_qid": "Q102482"
     },
     {
+      "id": "wikidata:Q100151797",
+      "name": "Timothé Rupil",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Luxembourg",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "midfielder"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "1. FSV Mainz 05",
+            "logo": null
+          },
+          "statistics": {
+            "position": "midfielder"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100151797"
+    },
+    {
       "id": "wikidata:Q1015498",
       "name": "Tom Kåre Staurvik",
       "firstname": null,
@@ -53294,6 +55057,49 @@
       "wikidata_qid": "Q1006445"
     },
     {
+      "id": "wikidata:Q100271111",
+      "name": "Vedad Radonja",
+      "firstname": null,
+      "lastname": null,
+      "nationality": null,
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": null
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "AEK Athens F.C.",
+            "logo": null
+          },
+          "statistics": {
+            "position": null
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100271111"
+    },
+    {
       "id": "wikidata:Q101123849",
       "name": "Vegard Strønen Skeie",
       "firstname": null,
@@ -53716,6 +55522,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q100533279"
+    },
+    {
+      "id": "wikidata:Q100318981",
+      "name": "Vladimir Trostenyuk",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Russia",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": "goalkeeper"
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "FC Karpaty Lviv",
+            "logo": null
+          },
+          "statistics": {
+            "position": "goalkeeper"
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q100318981"
     },
     {
       "id": "wikidata:Q100795001",
@@ -54702,6 +56551,49 @@
       ],
       "wikidata": true,
       "wikidata_qid": "Q100775823"
+    },
+    {
+      "id": "wikidata:Q1001218",
+      "name": "Willy Meyer",
+      "firstname": null,
+      "lastname": null,
+      "nationality": "Germany",
+      "team": {
+        "id": null,
+        "name": null,
+        "logo": null
+      },
+      "league": {
+        "id": null,
+        "name": null,
+        "country": null,
+        "season": null
+      },
+      "statistics": {
+        "position": null
+      },
+      "league_stats": [
+        {
+          "league": {
+            "id": null,
+            "name": "Karriere (Wikidata)",
+            "country": null,
+            "season": null
+          },
+          "team": {
+            "id": null,
+            "name": "SpVgg Weiden",
+            "logo": null
+          },
+          "statistics": {
+            "position": null
+          },
+          "season": null,
+          "source": "Wikidata career"
+        }
+      ],
+      "wikidata": true,
+      "wikidata_qid": "Q1001218"
     },
     {
       "id": 454,
@@ -56366,8 +58258,8 @@
   },
   "last_run_completed_leagues": [],
   "api_football_disabled": true,
-  "wikidata_updated_at": "2026-12-27T22:40:53.906389+00:00",
+  "wikidata_updated_at": "2026-12-28T12:34:01.134010+00:00",
   "wikidata_players_matched": 0,
-  "wikidata_players_added": 399,
-  "wikidata_career_clubs_added": 1895
+  "wikidata_players_added": 44,
+  "wikidata_career_clubs_added": 44
 }
