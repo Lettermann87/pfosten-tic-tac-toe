@@ -1,6 +1,10 @@
 name: Import 11footy player and appearance data
 
 on:
+  push:
+    paths:
+      - '.github/workflows/import-11footy.yml'
+      - 'scripts/sync_11footy.py'
   workflow_dispatch:
   schedule:
     - cron: "30 4 1 * *"
