@@ -265,9 +265,10 @@ def main() -> None:
                 "imported_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "players_added": len(additions),
                 "appearance_records": sum(len(by_player.get(pid, [])) for pid in players),
+                "national_tournament_appearance_records": sum(len(national_by_player.get(pid, [])) for pid in players),
                 "license": "CC BY-NC 4.0",
                 "attribution": "11footy",
-                "coverage_note": "Club appearance records are competition-season totals; squad_memberships are stored separately and do not qualify as game answers."
+                "coverage_note": "Club and senior national-team World Cup/EURO appearance totals are stored separately; only positive competitive appearances qualify as game answers. Squad memberships do not qualify."
             }
             old["source"] = old.get("source", "Legacy database") + " + 11footy (CC BY-NC 4.0)"
             limitations = old.setdefault("limitations", [])
@@ -277,7 +278,8 @@ def main() -> None:
             OUT.write_text(json.dumps(old, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(json.dumps({"release": release, "legacy_players_preserved": len(legacy),
                               "players_added": len(additions), "total_players": len(merged),
-                              "appearance_records": old["elevenfooty"]["appearance_records"]}, ensure_ascii=False))
+                              "appearance_records": old["elevenfooty"]["appearance_records"],
+                              "national_tournament_appearance_records": old["elevenfooty"]["national_tournament_appearance_records"]}, ensure_ascii=False))
         finally:
             con.close()
 
