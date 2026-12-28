@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import football career/team links from Wikidata in small, retryable batches."""
+"""Import football player/team links from Wikidata in small, retryable batches."""
 import json,re,sys,time,unicodedata
 from datetime import datetime,timezone
 from pathlib import Path
@@ -7,15 +7,14 @@ import requests
 
 OUT=Path("data/players.json")
 ENDPOINT="https://query.wikidata.org/sparql"
-BATCH=50
-MAX_PLAYERS=2000
+BATCH=100
+MAX_PLAYERS=1500
 
 def query(offset):
  return f"""
 SELECT ?player ?playerLabel ?club ?clubLabel ?countryLabel ?positionLabel WHERE {{
  {{ SELECT DISTINCT ?player WHERE {{
-   ?player wdt:P106 wd:Q937857; wdt:P54 ?c1,?c2.
-   FILTER(?c1 != ?c2)
+   ?player wdt:P106 wd:Q937857; wdt:P54 ?c1.
  }} ORDER BY ?player LIMIT {BATCH} OFFSET {offset} }}
  ?player wdt:P54 ?club.
  OPTIONAL {{?player wdt:P27 ?country.}}
