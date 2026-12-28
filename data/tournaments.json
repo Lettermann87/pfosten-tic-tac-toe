@@ -289,6 +289,36 @@
           "name": "Kylian Mbappé",
           "goals": 10
         }
+      ],
+      "individual_awards": [
+        {
+          "name": "Rodri",
+          "award": "Golden Ball"
+        },
+        {
+          "name": "Kylian Mbappé",
+          "award": "Bronze Ball"
+        },
+        {
+          "name": "Kylian Mbappé",
+          "award": "Golden Boot"
+        },
+        {
+          "name": "Lionel Messi",
+          "award": "Silver Boot"
+        },
+        {
+          "name": "Jude Bellingham",
+          "award": "Bronze Boot"
+        },
+        {
+          "name": "Unai Simón",
+          "award": "Golden Glove"
+        },
+        {
+          "name": "Pau Cubarsí",
+          "award": "Young Player Award"
+        }
       ]
     }
   ],
@@ -437,6 +467,12 @@
           "name": "Alan Shearer",
           "goals": 5
         }
+      ],
+      "individual_awards": [
+        {
+          "name": "Matthias Sammer",
+          "award": "Player of the Tournament"
+        }
       ]
     },
     {
@@ -452,6 +488,12 @@
           "name": "Savo Milošević",
           "goals": 5
         }
+      ],
+      "individual_awards": [
+        {
+          "name": "Zinédine Zidane",
+          "award": "Player of the Tournament"
+        }
       ]
     },
     {
@@ -463,6 +505,12 @@
           "name": "Milan Baroš",
           "goals": 5
         }
+      ],
+      "individual_awards": [
+        {
+          "name": "Theodoros Zagorakis",
+          "award": "Player of the Tournament"
+        }
       ]
     },
     {
@@ -473,6 +521,12 @@
         {
           "name": "David Villa",
           "goals": 4
+        }
+      ],
+      "individual_awards": [
+        {
+          "name": "Xavi Hernández",
+          "award": "Player of the Tournament"
         }
       ]
     },
@@ -505,6 +559,12 @@
           "name": "Cristiano Ronaldo",
           "goals": 3
         }
+      ],
+      "individual_awards": [
+        {
+          "name": "Andrés Iniesta",
+          "award": "Player of the Tournament"
+        }
       ]
     },
     {
@@ -515,6 +575,12 @@
         {
           "name": "Antoine Griezmann",
           "goals": 6
+        }
+      ],
+      "individual_awards": [
+        {
+          "name": "Antoine Griezmann",
+          "award": "Player of the Tournament"
         }
       ]
     },
@@ -530,6 +596,12 @@
         {
           "name": "Patrik Schick",
           "goals": 5
+        }
+      ],
+      "individual_awards": [
+        {
+          "name": "Gianluigi Donnarumma",
+          "award": "Player of the Tournament"
         }
       ]
     },
@@ -562,6 +634,12 @@
           "name": "Ivan Schranz",
           "goals": 3
         }
+      ],
+      "individual_awards": [
+        {
+          "name": "Rodri",
+          "award": "Player of the Tournament"
+        }
       ]
     }
   ],
@@ -569,5 +647,89 @@
     "https://www.fifa.com/en/articles/fontaine-mbappe-ronaldo-and-more-every-world-cup-top-scorer",
     "https://www.uefa.com/uefaeuro/history/news/0259-0e6c1891bd10-d54f17cfd501-1000--every-euro-finals-top-scorer/",
     "https://www.uefa.com/news/0253-0d81c56ff408-45bf000cd5b6-1000--euro-roll-of-honour/"
+  ],
+  "world_cup_all_time_top_scorers": [
+    {
+      "name": "Kylian Mbappé",
+      "goals": 22
+    },
+    {
+      "name": "Lionel Messi",
+      "goals": 21
+    },
+    {
+      "name": "Miroslav Klose",
+      "goals": 16
+    },
+    {
+      "name": "Ronaldo",
+      "goals": 15
+    },
+    {
+      "name": "Gerd Müller",
+      "goals": 14
+    },
+    {
+      "name": "Harry Kane",
+      "goals": 14
+    },
+    {
+      "name": "Just Fontaine",
+      "goals": 13
+    },
+    {
+      "name": "Pelé",
+      "goals": 12
+    },
+    {
+      "name": "Sándor Kocsis",
+      "goals": 11
+    },
+    {
+      "name": "Jürgen Klinsmann",
+      "goals": 11
+    },
+    {
+      "name": "Cristiano Ronaldo",
+      "goals": 11
+    }
+  ],
+  "euro_all_time_top_scorers": [
+    {
+      "name": "Cristiano Ronaldo",
+      "goals": 14,
+      "scope": "Endrunden"
+    },
+    {
+      "name": "Michel Platini",
+      "goals": 9,
+      "scope": "Endrunden"
+    },
+    {
+      "name": "Antoine Griezmann",
+      "goals": 7,
+      "scope": "Endrunden"
+    },
+    {
+      "name": "Alan Shearer",
+      "goals": 7,
+      "scope": "Endrunden"
+    },
+    {
+      "name": "Álvaro Morata",
+      "goals": 7,
+      "scope": "Endrunden"
+    },
+    {
+      "name": "Harry Kane",
+      "goals": 7,
+      "scope": "Endrunden"
+    }
+  ],
+  "statistics_sources": [
+    "https://www.fifa.com/en/tournaments/mens/worldcup/articles/fifa-world-cup-all-time-leading-scorers",
+    "https://www.uefa.com/uefaeuro/history/news/0257-0e0605d428b4-25e24d26a092-1000--euro-records-most-appearances-top-scorers-key-stats/",
+    "https://www.uefa.com/uefaeuro/history/news/0259-0e6c1891bd10-d54f17cfd5b6-1000--euro-top-scorers-all-time-and-for-every-tournament/",
+    "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/award-winners"
   ]
 }
