@@ -39,6 +39,61 @@ details{color:var(--muted)}summary{cursor:pointer}.hidden{display:none!important
 .cell.selected{outline:3px solid var(--accent);outline-offset:1px;transform:translateY(-2px);background:linear-gradient(160deg,#28534b,#173449)}
 .cell:disabled{cursor:default}
 @media(max-width:520px){main{padding:14px 8px 28px}.panel{padding:11px}.board{grid-template-columns:minmax(64px,.72fr) repeat(3,minmax(0,1fr));gap:4px;padding:5px;border-radius:13px}.axis-head{font-size:10px;padding:6px 2px;min-height:76px;gap:5px;border-radius:9px}.axis-head .axis-logo{width:29px;height:29px}.axis-head.corner{min-height:76px;font-size:9px}.cell{min-height:112px;padding:6px 2px;border-radius:10px;gap:5px}.cell .versus{font-size:9px}.cell .answer{font-size:11px}.cell .player-photo{width:34px;height:34px}.cell .by{font-size:9px;padding:3px 4px}.cell .possible{font-size:9px}.cell .pick{font-size:9px}}
+
+/* Matchday visual refresh */
+:root{--accent:#b7f36b;--panel:#101d2d;--line:#31465d;--muted:#a9bbcf}
+body{background:radial-gradient(ellipse at 50% -18%,#315d50 0,#142b35 34%,#08121f 75%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;background-image:linear-gradient(90deg,transparent 49.7%,#b7f36b 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#b7f36b 50%,transparent 50.3%);background-size:120px 120px;mask-image:linear-gradient(to bottom,black,transparent 72%)}
+main{max-width:980px;padding-top:28px}
+.top{padding:18px 20px;margin-bottom:16px;border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(115deg,#102b31dd,#14243add);box-shadow:0 16px 42px #0005;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;right:-28px;top:-60px;width:210px;height:210px;border:1px solid #b7f36b35;border-radius:50%;box-shadow:0 0 0 22px #b7f36b0b,0 0 0 44px #b7f36b08}
+h1{letter-spacing:-.045em;font-weight:900;text-shadow:0 3px 18px #0007}
+.sub{margin-bottom:0;color:#c0d3d5}
+#dbCount{position:relative;z-index:1;padding:9px 13px;border:1px solid #b7f36b55;border-radius:999px;background:#172b25;color:#d9ffad;font-weight:800}
+.panel{background:linear-gradient(145deg,#17283bdF,#0d1a2bdF);border:1px solid #ffffff1b;border-radius:22px;padding:19px;box-shadow:0 12px 30px #0004;backdrop-filter:blur(12px)}
+.panel h2{margin:0 0 12px;font-size:21px;letter-spacing:-.02em}
+label{font-weight:750;color:#c4d4e4}
+input,select{background:#091522;border:1px solid #3a526a;box-shadow:inset 0 1px 3px #0006;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #b7f36b22}
+button{background:linear-gradient(135deg,#d4ff8a,#a8e85b);box-shadow:0 5px 16px #a8e85b25;transition:transform .15s,filter .15s,box-shadow .15s}
+button:not(:disabled):hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 8px 20px #a8e85b30}
+button.secondary{background:linear-gradient(145deg,#263d53,#1a2b3d);border:1px solid #54708b;box-shadow:0 4px 12px #0003}
+.players{gap:10px}
+.player{background:linear-gradient(145deg,#172b40,#0e1c2c);border:1px solid #ffffff20;border-left:4px solid var(--pc);border-radius:14px;box-shadow:0 5px 14px #0003;transition:transform .15s,background .15s}
+.player.active{background:linear-gradient(145deg,#234239,#152c32);border-color:var(--pc);box-shadow:0 0 0 2px color-mix(in srgb,var(--pc) 45%,transparent),0 8px 20px #0005;transform:translateY(-2px)}
+.board{position:relative;isolation:isolate;gap:9px;padding:12px;border:1px solid #75b98a80;border-radius:20px;background:linear-gradient(145deg,#174a3a,#10342f 55%,#10283a);box-shadow:inset 0 0 0 1px #ffffff12,inset 0 0 45px #061b16,0 12px 28px #0006}
+.board:before{content:"";position:absolute;inset:8px;border:1px solid #b5e5c033;border-radius:13px;pointer-events:none;z-index:-1}
+.axis-head{min-height:100px;border-radius:14px;border:1px solid #75a990;background:linear-gradient(160deg,#2c6250,#1b3d45);box-shadow:inset 0 1px #ffffff24,0 5px 12px #0004;color:#effff4;font-size:12px}
+.axis-head .axis-logo{width:42px;height:42px;padding:3px;border-radius:10px;background:#f4f7f2;box-shadow:0 3px 10px #0006}
+.axis-head.corner{background:linear-gradient(145deg,#1b3041,#122334);border-color:#4b667a;color:#c6d6e5}
+.cell{min-height:142px;border-radius:16px;border:1px solid #66849a;background:linear-gradient(155deg,#29465b,#152a3d 78%);box-shadow:inset 0 1px #ffffff18,0 6px 14px #0005;overflow:hidden}
+.cell:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,#ffffff0b,transparent 42%);opacity:.8}
+.cell:not(:disabled):hover{border-color:var(--accent);box-shadow:0 0 0 2px #b7f36b35,0 9px 20px #0006}
+.cell .versus{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#b9d1df}
+.cell .answer{font-size:14px;text-shadow:0 2px 6px #0008}
+.cell .player-photo{width:52px;height:52px;border:2px solid #f3ffe5;box-shadow:0 4px 12px #0008}
+.cell .by{border-radius:999px;padding:5px 9px;background:#06111ddd;border:1px solid #ffffff45;box-shadow:0 2px 6px #0005;letter-spacing:.02em}
+.cell.claimed{border-width:2px}
+.cell.owner-0{background:linear-gradient(145deg,#0879a8,#10304a)}
+.cell.owner-1{background:linear-gradient(145deg,#b64c18,#48251d)}
+.cell.owner-2{background:linear-gradient(145deg,#7837bd,#33234c)}
+.cell.owner-3{background:linear-gradient(145deg,#b32665,#48203a)}
+.cell.owner-4{background:linear-gradient(145deg,#a16a0c,#453617)}
+.cell.owner-5{background:linear-gradient(145deg,#21834b,#1a4030)}
+.status{padding:9px 12px;border-radius:12px;background:#b7f36b12;border:1px solid #b7f36b30;color:#d9ffb5}
+#selectedCell{padding:9px 11px;margin-top:8px;border-radius:10px;background:#ffffff08;color:#c4d5e5}
+details summary{font-weight:800;color:#d9e7f2}
+@media(max-width:520px){
+ main{padding:12px 8px 26px}.top{padding:14px 12px;border-radius:17px}.panel{padding:12px;border-radius:17px}
+ .board{gap:5px;padding:7px;border-radius:15px}.board:before{inset:5px}
+ .axis-head{min-height:79px;padding:6px 2px;border-radius:10px;font-size:10px}
+ .axis-head .axis-logo{width:31px;height:31px;border-radius:8px}
+ .axis-head.corner{min-height:79px}
+ .cell{min-height:116px;padding:6px 2px;border-radius:11px}
+ .cell .player-photo{width:36px;height:36px}.cell .answer{font-size:11px}.cell .by{font-size:8px;padding:4px 5px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
 </style></head>
 <body><main>
 <div class="top"><div><h1>⚽ Pfosten Tic Tac Toe</h1><div class="sub">Fußballwissen trifft auf drei gewinnt. · Jetzt spielbereit</div></div><span id="dbCount" class="small">Datenbank wird geladen …</span></div>
