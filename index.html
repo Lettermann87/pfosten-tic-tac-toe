@@ -66,7 +66,14 @@ const categories=["Verein","Nationalität","Position","Liga"];
 function categoryValues(p,key){
  const history=Array.isArray(p.league_stats)?p.league_stats:[];
  let found=[];
- if(key==="Verein") found=[p.team?.name,...history.map(x=>x.team?.name)];
+ // A club counts in Verein × Verein only with a positive appearance count.
+ // Wikidata P54 links without match statistics are deliberately excluded.
+ if(key==="Verein"){
+  if(Number(p.statistics?.appearances)>0&&p.team?.name)found.push(p.team.name);
+  for(const entry of history){
+   if(Number(entry.statistics?.appearances)>0&&entry.team?.name)found.push(entry.team.name);
+  }
+ }
  if(key==="Nationalität") found=[p.nationality];
  if(key==="Position") found=[p.statistics?.position,...history.map(x=>x.statistics?.position)];
  if(key==="Liga") found=[p.league?.name,...history.map(x=>x.league?.name)];
@@ -146,11 +153,11 @@ function buildValidGrid(a,b,difficulty){
 }
 function newRound(){selected=-1;used=new Set();$("answer").value="";$("status").textContent="Prüfe ein neues Grid …";$("back").classList.add("hidden");
 let [a,b]=game.axes;let grid=buildValidGrid(a,b,$("difficulty").value);let fallbackNote="";
-if(!grid){
+if(!grid && !(a==="Verein"&&b==="Verein")){
  const alternatives=$("difficulty").value==="easy"?[["Position","Liga"],["Nationalität","Position"],["Verein","Nationalität"]]:[["Nationalität","Position"],["Position","Liga"],["Verein","Nationalität"]];
  for(const pair of alternatives){const candidate=buildValidGrid(pair[0],pair[1],$("difficulty").value);if(candidate){a=pair[0];b=pair[1];grid=candidate;fallbackNote="Für die gewählten Kategorien gab es nicht genügend passende Kombinationen. Das Spiel hat automatisch ein gültiges Grid mit "+a+" × "+b+" erstellt.";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;break}}
 }
-if(!grid){$("status").textContent="Noch kein gültiges Grid in dieser Schwierigkeit. Bitte wähle Leicht oder ändere die Kategorien.";$("back").classList.remove("hidden");$("back").textContent="Einstellungen ändern";return}
+if(!grid){$("status").textContent=(a==="Verein"&&b==="Verein"?"Kein gültiges Verein × Verein-Grid: Für mindestens ein Feld fehlen belegte Spieler mit Einsätzen für beide Vereine. Die Datenbank wird nicht durch andere Kategorien ersetzt. ":"Noch kein gültiges Grid in dieser Schwierigkeit. Bitte wähle Leicht oder ändere die Kategorien.");$("back").classList.remove("hidden");$("back").textContent="Einstellungen ändern";return}
 game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cells=Array(9).fill(null);game.cellPhotos=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=0;
 $("roundLabel").textContent="Runde "+round+(game.mode==="series"?" · Best of 3":"")+" · "+$("difficulty").selectedOptions[0].textContent+" · "+a+" × "+b;
 $("status").textContent=fallbackNote||("Grid geprüft: Alle 9 Felder haben mindestens "+Math.min(...grid.counts)+" passende Spieler.");render();if(fallbackNote)$("status").textContent=fallbackNote}
