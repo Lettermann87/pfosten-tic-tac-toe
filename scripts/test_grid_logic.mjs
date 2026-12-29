@@ -1,0 +1,74 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import vm from "node:vm";
+
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const inline = html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
+assert.ok(inline, "index.html must contain the application script");
+const syntax = spawnSync(process.execPath, ["--check"], { input: inline, encoding: "utf8" });
+assert.equal(syntax.status, 0, syntax.stderr || "Application JavaScript syntax check failed");
+
+const categoryStart = inline.indexOf("function categoryValues");
+const categoryEnd = inline.indexOf("function makeNames", categoryStart);
+const gridStart = inline.indexOf("function buildFixedGrid");
+const gridEnd = inline.indexOf("function newRound", gridStart);
+const normStart = inline.indexOf("function norm(");
+const normEnd = inline.indexOf("\\n", normStart);
+assert.ok(categoryStart >= 0 && categoryEnd > categoryStart, "category helpers must be present");
+assert.ok(gridStart >= 0 && gridEnd > gridStart, "grid builders must be present");
+assert.ok(normStart >= 0, "player name normalizer must be present");
+
+const players = [];
+const rows = ["Club A", "Club B", "Club C"];
+const cols = ["Club D", "Club E", "Club F"];
+let serial = 0;
+for (const row of rows) {
+  for (const col of cols) {
+    for (let n = 0; n < 2; n++) {
+      const name = `Player ${++serial}`;
+      const stats = [row, col].map((club) => ({
+        team: { name: club },
+        statistics: { appearances: 4 },
+      }));
+      players.push({ id: `source:${serial}`, name, statistics: {}, league_stats: stats });
+      // Simulate the same player arriving from a second source under another ID.
+      players.push({ id: `duplicate:${serial}`, name, statistics: {}, league_stats: stats });
+    }
+  }
+}
+// Membership/career rows without positive match appearances must never count.
+players.push({
+  id: "membership-only",
+  name: "Membership Only",
+  statistics: {},
+  league_stats: [],
+  career_history: [{ club: "Club A" }, { club: "Club D" }],
+  squad_memberships: [{ team: "Club A" }, { team: "Club D" }],
+});
+
+const context = {
+  players,
+  categoryCache: new WeakMap(),
+  Math,
+  norm: (value) => (value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase().replace(/[^a-z0-9]/g, ""),
+};
+vm.createContext(context);
+vm.runInContext(inline.slice(categoryStart, categoryEnd) + inline.slice(gridStart, gridEnd), context);
+
+assert.equal(context.playersForCell("Verein", "Club A", "Verein", "Club D").length, 2,
+  "duplicate source records must count as two unique players, not four");
+assert.equal(context.playersForCell("Verein", "Club A", "Verein", "Club D")
+  .some((p) => p.name === "Membership Only"), false,
+  "squad membership without appearance evidence must not count");
+
+const grid = context.buildValidGrid("Verein", "Verein", "hard");
+assert.ok(grid, "a valid 3x3 club-vs-club grid should be generated");
+assert.equal(grid.rows.length, 3);
+assert.equal(grid.cols.length, 3);
+assert.equal(new Set(grid.rows).size, 3, "row clubs must be distinct");
+assert.equal(new Set(grid.cols).size, 3, "column clubs must be distinct");
+assert.ok(grid.rows.every((club) => !grid.cols.includes(club)), "row and column clubs must not overlap");
+assert.equal(grid.counts.length, 9);
+assert.ok(grid.counts.every((count) => count >= 2), "all nine cells must meet hard difficulty");
+console.log("Grid logic tests passed: unique players, appearance evidence, and 3x3 club grid.");
