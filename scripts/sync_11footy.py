@@ -220,6 +220,13 @@ def main() -> None:
                     "source": "11footy",
                     "source_player_id": pid,
                     "career_history": [{"team": name, "source": "11footy verified appearances"} for name in sorted(set(unique_teams.values()))],
+                    "club_spells": [{
+                        "club_id": item["team_id"], "club_name": item["team"],
+                        "from": item["season"], "to": item["season"],
+                        "appearance_count": item["appearances"],
+                        "evidence_type": "competitive_appearances",
+                        "source": "11footy", "verified": True
+                    } for item in stats],
                     "squad_memberships": memberships.get(pid, []),
                     "appearance_evidence": stats
                 })
