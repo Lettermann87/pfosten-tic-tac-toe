@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Import football player/team links from Wikidata in small, retryable batches."""
-import json,re,sys,time,unicodedata
+import gzip,json,re,sys,time,unicodedata
 from datetime import datetime,timezone
 from pathlib import Path
 import requests
 
 OUT=Path("data/players.json")
+GZ=Path("data/players.json.gz")
 ENDPOINT="https://query.wikidata.org/sparql"
 BATCH=100
 MAX_PLAYERS=1500
@@ -42,6 +43,8 @@ def fetch_batch(session,offset):
  raise RuntimeError(f"Wikidata batch offset {offset} failed after retries")
 
 def main():
+ if not OUT.exists() and GZ.exists():
+  with gzip.open(GZ,"rt",encoding="utf-8") as source: OUT.write_text(source.read(),encoding="utf-8")
  data=json.loads(OUT.read_text(encoding="utf-8")); players=data.get("players",[])
  byq={str(p.get("wikidata_qid")):p for p in players if p.get("wikidata_qid")}
  byn={}
