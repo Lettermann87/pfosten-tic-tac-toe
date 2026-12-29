@@ -352,6 +352,7 @@ def main() -> None:
                 "release": release,
                 "imported_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "players_added": len(additions),
+                "players_updated": updated_existing,
                 "appearance_records": sum(len(by_player.get(pid, [])) for pid in players),
                 "national_tournament_appearance_records": sum(len(national_by_player.get(pid, [])) for pid in players),
                 "license": "CC BY-NC 4.0",
@@ -365,7 +366,7 @@ def main() -> None:
                 limitations.append(note)
             OUT.write_text(json.dumps(old, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(json.dumps({"release": release, "legacy_players_preserved": len(legacy),
-                              "players_added": len(additions), "total_players": len(merged),
+                              "players_added": len(additions), "players_updated": updated_existing, "total_players": len(merged),
                               "appearance_records": old["elevenfooty"]["appearance_records"],
                               "national_tournament_appearance_records": old["elevenfooty"]["national_tournament_appearance_records"]}, ensure_ascii=False))
         finally:
