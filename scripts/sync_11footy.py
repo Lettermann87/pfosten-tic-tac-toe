@@ -241,7 +241,7 @@ def main() -> None:
                         "firstname": None, "lastname": None, "nationality": None,
                         "team": {"id": None, "name": None, "logo": None},
                         "league": {"id": None, "name": None, "country": None, "season": None},
-                        "statistics": {"position": person.get("usual_position_group)},
+                        "statistics": {"position": person.get("usual_position_group")},
                         "league_stats": [], "birth_date": person.get("birth_date"),
                         "source": "11footy", "source_player_id": pid,
                         "career_history": [], "club_spells": [],
