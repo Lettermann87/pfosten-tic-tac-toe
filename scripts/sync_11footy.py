@@ -188,18 +188,37 @@ def main() -> None:
                 })
 
             additions = []
+            updated_existing = 0
+            by_name = {}
+            for person in players.values():
+                by_name.setdefault(norm_name(person.get("name") or person.get("short_name") or ""), []).append(int(person["player_id"]))
+            legacy_by_external_id = {str(p.get("id")): p for p in legacy if p.get("id") is not None}
+            legacy_by_source_id = {}
+            legacy_by_name = {}
+            for record in legacy:
+                if record.get("source") == "11footy" and record.get("source_player_id") is not None:
+                    legacy_by_source_id[int(record["source_player_id"])] = record
+                legacy_by_name.setdefault(norm_name(record.get("name", "")), []).append(record)
+
             for pid, person in players.items():
-                if not by_player.get(pid) and not memberships.get(pid):
+                stats = by_player.get(pid, [])
+                member_rows = memberships.get(pid, [])
+                if not stats and not member_rows and not national_by_player.get(pid):
                     continue
                 external_id = f"11footy:{pid}"
-                if external_id in legacy_ids:
-                    continue
-                stats = by_player.get(pid, [])
+                target = (legacy_by_external_id.get(external_id)
+                          or legacy_by_source_id.get(pid))
+                # Match a different-source legacy player only when the name
+                # is unique in BOTH datasets. Ambiguous names are never merged.
+                if target is None:
+                    source_matches = by_name.get(norm_name(person.get("name") or person.get("short_name") or ""), [])
+                    legacy_matches = legacy_by_name.get(norm_name(person.get("name") or person.get("short_name") or ""), [])
+                    if len(source_matches) == 1 and len(legacy_matches) == 1:
+                        target = legacy_matches[0]
+
                 unique_teams = {}
                 for item in stats:
                     unique_teams[item["team_id"]] = item["team"]
-                # Keep the existing game's data contract; only positive
-                # competitive appearance rows populate league_stats.
                 league_stats = [{
                     "league": {"id": None, "name": item["competition"], "country": None, "season": item["season"]},
                     "team": {"id": item["team_id"], "name": item["team"], "logo": None},
@@ -207,35 +226,75 @@ def main() -> None:
                     "season": item["season"], "source": item["source"],
                     "starts": item["starts"], "minutes": item["minutes"], "goals": item["goals"]
                 } for item in stats]
-                additions.append({
-                    "id": external_id,
-                    "name": person.get("name") or person.get("short_name") or f"Spieler {pid}",
-                    "firstname": None, "lastname": None,
-                    "nationality": None,
-                    "team": {"id": None, "name": None, "logo": None},
-                    "league": {"id": None, "name": None, "country": None, "season": None},
-                    "statistics": {"position": person.get("usual_position_group")},
-                    "league_stats": league_stats,
-                    "birth_date": person.get("birth_date"),
-                    "source": "11footy",
-                    "source_player_id": pid,
-                    "career_history": [{"team": name, "source": "11footy verified appearances"} for name in sorted(set(unique_teams.values()))],
-                    "club_spells": [{
-                        "club_id": item["team_id"], "club_name": item["team"],
-                        "from": item["season"], "to": item["season"],
-                        "appearance_count": item["appearances"],
-                        "evidence_type": "competitive_appearances",
-                        "source": "11footy", "verified": True
-                    } for item in stats],
-                    "squad_memberships": memberships.get(pid, []),
-                    "appearance_evidence": stats
-                })
+                club_spells = [{
+                    "club_id": item["team_id"], "club_name": item["team"],
+                    "from": item["season"], "to": item["season"],
+                    "appearance_count": item["appearances"],
+                    "evidence_type": "competitive_appearances",
+                    "source": "11footy", "verified": True
+                } for item in stats]
 
-            # Merge national-team tournament appearances into existing
-            # legacy/source records only on an unambiguous normalized name.
-            by_name = {}
-            for person in players.values():
-                by_name.setdefault(norm_name(person.get("name") or person.get("short_name") or ""), []).append(int(person["player_id"]))
+                if target is None:
+                    target = {
+                        "id": external_id,
+                        "name": person.get("name") or person.get("short_name") or f"Spieler {pid}",
+                        "firstname": None, "lastname": None, "nationality": None,
+                        "team": {"id": None, "name": None, "logo": None},
+                        "league": {"id": None, "name": None, "country": None, "season": None},
+                        "statistics": {"position": person.get("usual_position_group)},
+                        "league_stats": [], "birth_date": person.get("birth_date"),
+                        "source": "11footy", "source_player_id": pid,
+                        "career_history": [], "club_spells": [],
+                        "squad_memberships": [], "appearance_evidence": []
+                    }
+                    additions.append(target)
+                else:
+                    updated_existing += 1
+
+                # Append source evidence idempotently; never replace API-Football
+                # or other providers' rows/fields in the existing player record.
+                target.setdefault("league_stats", [])
+                known_league_rows = {(str(x.get("team", {}).get("id")), str(x.get("season")),
+                                      str(x.get("league", {}).get("name")), str(x.get("source")))
+                                     for x in target["league_stats"]}
+                for row in league_stats:
+                    key = (str(row["team"]["id"]), str(row["season"]), str(row["league"]["name"]), str(row["source"]))
+                    if key not in known_league_rows:
+                        target["league_stats"].append(row)
+                        known_league_rows.add(key)
+                target.setdefault("club_spells", [])
+                known_spells = {(str(x.get("club_id")), str(x.get("from")), str(x.get("source")))
+                                for x in target["club_spells"]}
+                for spell in club_spells:
+                    key = (str(spell["club_id"]), str(spell["from"]), str(spell["source"]))
+                    if key not in known_spells:
+                        target["club_spells"].append(spell)
+                        known_spells.add(key)
+                target.setdefault("career_history", [])
+                for club_name in sorted(set(unique_teams.values())):
+                    if not any(x.get("team") == club_name and x.get("source") == "11footy verified appearances"
+                               for x in target["career_history"]):
+                        target["career_history"].append({"team": club_name, "source": "11footy verified appearances"})
+                target.setdefault("squad_memberships", [])
+                known_memberships = {(str(x.get("team_id")), str(x.get("from_date")), str(x.get("to_date")))
+                                     for x in target["squad_memberships"]}
+                for row in member_rows:
+                    key = (str(row.get("team_id")), str(row.get("from_date")), str(row.get("to_date")))
+                    if key not in known_memberships:
+                        target["squad_memberships"].append(row)
+                        known_memberships.add(key)
+                target.setdefault("appearance_evidence", [])
+                known_evidence = {(str(x.get("team_id")), str(x.get("season_year")), str(x.get("competition_code")),
+                                   str(x.get("appearances"))) for x in target["appearance_evidence"]}
+                for row in stats:
+                    key = (str(row.get("team_id")), str(row.get("season_year")), str(row.get("competition_code")),
+                           str(row.get("appearances")))
+                    if key not in known_evidence:
+                        target["appearance_evidence"].append(row)
+                        known_evidence.add(key)
+
+            # Merge national-team tournament appearances only on a unique name
+            # match, while preserving any tournament data already present.
             for person in legacy:
                 matched = by_name.get(norm_name(person.get("name", "")), [])
                 if len(matched) != 1:
@@ -243,7 +302,13 @@ def main() -> None:
                 stats = national_by_player.get(matched[0], [])
                 if not stats:
                     continue
-                person["national_tournament_stats"] = stats
+                person.setdefault("national_tournament_stats", [])
+                known = {(x.get("competition_code"), x.get("year"), x.get("team")) for x in person["national_tournament_stats"]}
+                for stat in stats:
+                    key = (stat.get("competition_code"), stat.get("year"), stat.get("team"))
+                    if key not in known:
+                        person["national_tournament_stats"].append(stat)
+                        known.add(key)
                 person.setdefault("achievements", [])
                 for stat in stats:
                     if stat["champion"]:
@@ -251,6 +316,22 @@ def main() -> None:
                         detail = f'{stat["year"]} mit {stat["team"]}'
                         if not any(x.get("title") == title and x.get("detail") == detail for x in person["achievements"]):
                             person["achievements"].append({"title": title, "detail": detail, "source": stat["source"]})
+
+            # Ensure new records also receive their tournament achievements.
+            for person in additions:
+                pid = person.get("source_player_id")
+                stats = national_by_player.get(int(pid), []) if pid is not None else []
+                if stats:
+                    person.setdefault("national_tournament_stats", [])
+                    person.setdefault("achievements", [])
+                    for stat in stats:
+                        if stat not in person["national_tournament_stats"]:
+                            person["national_tournament_stats"].append(stat)
+                        if stat["champion"]:
+                            title = "Weltmeister" if stat["competition_code"] == "WC" else "Europameister"
+                            detail = f'{stat["year"]} mit {stat["team"]}'
+                            if not any(x.get("title") == title and x.get("detail") == detail for x in person["achievements"]):
+                                person["achievements"].append({"title": title, "detail": detail, "source": stat["source"]})
 
             merged = legacy + additions
             for person in additions:
@@ -271,6 +352,7 @@ def main() -> None:
                 "release": release,
                 "imported_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "players_added": len(additions),
+                "players_updated": updated_existing,
                 "appearance_records": sum(len(by_player.get(pid, [])) for pid in players),
                 "national_tournament_appearance_records": sum(len(national_by_player.get(pid, [])) for pid in players),
                 "license": "CC BY-NC 4.0",
@@ -284,7 +366,7 @@ def main() -> None:
                 limitations.append(note)
             OUT.write_text(json.dumps(old, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(json.dumps({"release": release, "legacy_players_preserved": len(legacy),
-                              "players_added": len(additions), "total_players": len(merged),
+                              "players_added": len(additions), "players_updated": updated_existing, "total_players": len(merged),
                               "appearance_records": old["elevenfooty"]["appearance_records"],
                               "national_tournament_appearance_records": old["elevenfooty"]["national_tournament_appearance_records"]}, ensure_ascii=False))
         finally:
