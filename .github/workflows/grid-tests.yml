@@ -28,3 +28,5 @@ jobs:
         run: python -m py_compile scripts/sync_11footy.py scripts/sync_openfootballbase.py scripts/build_player_chunks.py
       - name: Test grid generation and evidence rules
         run: node scripts/test_grid_logic.mjs
+      - name: Test 11footy import merging and data preservation
+        run: python scripts/test_11footy_merge.py
