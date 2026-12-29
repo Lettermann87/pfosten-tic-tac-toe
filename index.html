@@ -177,14 +177,17 @@ checkAxes();
 }
 function startGame(){if(players.length<10){$("setupStatus").textContent="Zu wenige Spielerdaten – Datenbank prüfen.";return}$("setupStatus").textContent="";
 const vsComputer=$("opponentMode").value==="computer",n=vsComputer?2:+$("playerCount").value;game={vsComputer,preset:$("gridPreset").value,names:vsComputer?[$("humanName").value.trim()||"Du","Computer"]:Array.from({length:n},(_,i)=>$("pname"+i).value.trim()||"Spieler "+(i+1)),scores:Array(n).fill(0),turn:0,mode:$("roundMode").value,axes:[$("axisA").value,$("axisB").value]};round=1;roundWins=[];$("gameDifficulty").value=$("difficulty").value;$("setup").classList.add("hidden");$("game").classList.remove("hidden");newRound()}
-function buildFixedGrid(rows,cols,difficulty){
+function solutionRange(difficulty){return {easy:[5,30],medium:[3,18],hard:[2,10],expert:[1,5]}[difficulty]||[3,18]}
+function fitsRealism(counts,difficulty){const [min,max]=solutionRange(difficulty);return counts.every(n=>n>=min&&n<=max)}
+function buildFixedGrid(rows,cols,difficulty,realism=true){
  const min={easy:5,medium:3,hard:2,expert:1}[difficulty]||3;
  const counts=rows.flatMap(x=>cols.map(y=>playersForCell("Verein",x,"Titel",y).length));
- if(counts.some(n=>n<min))return null;
+ if(counts.some(n=>n<min)||(realism&&!fitsRealism(counts,difficulty)))return null;
  return {rows,cols,counts};
 }
-function buildValidGrid(a,b,difficulty){
+function buildValidGrid(a,b,difficulty,realism=true){
  const min={easy:5,medium:3,hard:2,expert:1}[difficulty]||3;
+ const max=realism?solutionRange(difficulty)[1]:Infinity;
  const rowValues=values(a),colValues=values(b);
  if(rowValues.length<3||colValues.length<3)return null;
  const lookup=new Map();
@@ -196,7 +199,7 @@ function buildValidGrid(a,b,difficulty){
  if(a===b){
   const adjacent=new Map(),reverse=new Map();
   for(const x of rowValues){adjacent.set(x,new Set());reverse.set(x,new Set())}
-  for(const [key,identities] of lookup){if(identities.size<min)continue;const [x,y]=JSON.parse(key);if(x===y||!adjacent.has(x)||!adjacent.has(y))continue;adjacent.get(x).add(y);reverse.get(y).add(x)}
+  for(const [key,identities] of lookup){if(identities.size<min||identities.size>max)continue;const [x,y]=JSON.parse(key);if(x===y||!adjacent.has(x)||!adjacent.has(y))continue;adjacent.get(x).add(y);reverse.get(y).add(x)}
   for(let attempt=0;attempt<5000;attempt++){
    const first=rowValues[Math.floor(Math.random()*rowValues.length)],second=rowValues[Math.floor(Math.random()*rowValues.length)];if(first===second)continue;
    const common=[...adjacent.get(first)].filter(y=>y!==second&&adjacent.get(second).has(y));if(common.length<3)continue;
@@ -208,7 +211,7 @@ function buildValidGrid(a,b,difficulty){
  for(let attempt=0;attempt<4000;attempt++){
   const rows=[];
   while(rows.length<3){const v=rowValues[Math.floor(Math.random()*rowValues.length)];if(!rows.includes(v))rows.push(v)}
-  const eligible=colValues.filter(y=>(a!==b||!rows.includes(y))&&rows.every(x=>(lookup.get(JSON.stringify([x,y]))?.size||0)>=min));
+  const eligible=colValues.filter(y=>(a!==b||!rows.includes(y))&&rows.every(x=>{const n=lookup.get(JSON.stringify([x,y]))?.size||0;return n>=min&&n<=max}));
   if(eligible.length>=3){
    const cols=random3(eligible);
    const counts=rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))?.size||0));
@@ -218,7 +221,7 @@ function buildValidGrid(a,b,difficulty){
  return null;
 }
 function newRound(){selected=-1;used=new Set();$("answer").value="";$("status").textContent="Prüfe ein neues Grid …";$("back").classList.add("hidden");
-let [a,b]=game.axes;let grid=game.preset==="titles-clubs"?buildFixedGrid(["TSV 1860 München","SV Werder Bremen","FC Bayern München"],["Weltmeister","Champions-League-Sieger","WM-Torschützenkönig"],$("difficulty").value):buildValidGrid(a,b,$("difficulty").value);let fallbackNote="";if(game.preset==="titles-clubs"){a="Verein";b="Titel";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;}
+let [a,b]=game.axes;const difficulty=$("difficulty").value,fixedRows=["TSV 1860 München","SV Werder Bremen","FC Bayern München"],fixedCols=["Weltmeister","Champions-League-Sieger","WM-Torschützenkönig"];let grid=game.preset==="titles-clubs"?buildFixedGrid(fixedRows,fixedCols,difficulty,true):buildValidGrid(a,b,difficulty,true);let fallbackNote="";if(!grid){grid=game.preset==="titles-clubs"?buildFixedGrid(fixedRows,fixedCols,difficulty,false):buildValidGrid(a,b,difficulty,false);if(grid)fallbackNote="Die Datenlage erlaubt kein ideales Lösungsband für diese Stufe. Das Grid nutzt die nächstpassende gültige Auswahl.";if(game.preset==="titles-clubs"){a="Verein";b="Titel";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;}
 if(!grid && !(a==="Verein"&&b==="Verein") && a!=="Titel" && b!=="Titel"){
  const alternatives=$("difficulty").value==="easy"?[["Position","Liga"],["Nationalität","Position"],["Verein","Nationalität"]]:[["Nationalität","Position"],["Position","Liga"],["Verein","Nationalität"]];
  for(const pair of alternatives){const candidate=buildValidGrid(pair[0],pair[1],$("difficulty").value);if(candidate){a=pair[0];b=pair[1];grid=candidate;fallbackNote="Für die gewählten Kategorien gab es nicht genügend passende Kombinationen. Das Spiel hat automatisch ein gültiges Grid mit "+a+" × "+b+" erstellt.";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;break}}
@@ -243,6 +246,7 @@ function updatePlayerOptions(){const q=norm($("answer").value.trim());const list
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function escapeAttr(s){return escapeHtml(s)}
 function winningLines(){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]}
+function wrongAnswer(message){$("answer").value="";selected=-1;game.turn=(game.turn+1)%game.names.length;render();$("status").textContent=message+" Zug geht an "+game.names[game.turn]+".";if(game.vsComputer&&game.turn===1){$("status").textContent+=" Der Computer ist dran …";setTimeout(computerMove,650)}}
 function finishMove(p,owner,cellIndex){
 game.cells[cellIndex]=p.name;game.cellPhotos[cellIndex]=p.photo||"";game.owners[cellIndex]=owner;used.add(playerKey(p));game.scores[owner]++;
 const won=winningLines().some(line=>line.every(i=>game.owners[i]===owner)),full=game.cells.every(Boolean);
@@ -254,12 +258,12 @@ else $("status").textContent="Richtig! "+p.name+" passt in dieses Feld."
 }
 function submit(){if(game.finished)return;if(game.vsComputer&&game.turn===1)return;if(selected<0){$("status").textContent="Bitte zuerst ein Feld auswählen.";return}if(game.cells[selected])return;
 const name=$("answer").value.trim(),matches=players.filter(x=>norm(x.name)===norm(name)||norm((x.firstname||"")+" "+(x.lastname||""))===norm(name));
-if(!matches.length){$("status").textContent="Spieler nicht in der Datenbank gefunden.";return}
+if(!matches.length){wrongAnswer("Spieler nicht in der Datenbank gefunden.");return}
 const r=Math.floor(selected/3),c=selected%3,a=game.axes[0],b=game.axes[1];
 const p=matches.find(x=>!used.has(playerKey(x))&&hasCategory(x,a,game.rows[r])&&hasCategory(x,b,game.cols[c]));
 if(!p){
- if(matches.some(x=>used.has(playerKey(x))))$("status").textContent="Dieser Spieler wurde in dieser Runde bereits verwendet.";
- else $("status").textContent="Leider falsch: Der Spieler erfüllt nicht beide Kriterien.";
+ if(matches.some(x=>used.has(playerKey(x))))wrongAnswer("Dieser Spieler wurde in dieser Runde bereits verwendet.");
+ else wrongAnswer("Leider falsch: Der Spieler erfüllt nicht beide Kriterien.");
  return;
 }
 finishMove(p,game.turn,selected)
