@@ -186,8 +186,11 @@ const internationalTopClubs=new Set([
  "lazio","as roma","napoli","feyenoord","galatasaray","fenerbahce","besiktas",
  "boca juniors","river plate","flamengo","santos","corinthians"
 ].map(x=>norm(x)));
+function clubNameKey(club){
+ return norm(club).replace(/^(fc|afc|ss|as|ac|olympique)\\s+/,"").replace(/\\s+(fc|cf|sc|ac|ss|afc)$/,"").trim();
+}
 function isGermanClub(club,countries){return countries.get(club)==="germany"}
-function isInternationalTopClub(club){return internationalTopClubs.has(norm(club))}
+function isInternationalTopClub(club){return internationalTopClubs.has(norm(club))||internationalTopClubs.has(clubNameKey(club))}
 function gridClubDiversityOk(rows,cols,a,b){
  const clubs=[...new Set([...(a==="Verein"?rows:[]),...(b==="Verein"?cols:[])])];
  if(!clubs.length)return true;
