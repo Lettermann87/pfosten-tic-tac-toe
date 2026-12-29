@@ -161,27 +161,51 @@ function playersForCell(a,x,b,y){
 }
 const values=(key)=>[...new Set(players.flatMap(p=>categoryValues(p,key)))].sort((a,b)=>a.localeCompare(b,"de"));
 let clubCountryCache=null;
-function countryKey(value){return norm(value||"").replace(/[^a-z]/g,"")}
+function countryKey(value){
+ const c=norm(value||"").replace(/[^a-z]/g,"");
+ const aliases={de:"germany",deu:"germany",deutschland:"germany",eng:"england",esp:"spain",ita:"italy",fra:"france",ned:"netherlands",nld:"netherlands",por:"portugal",bra:"brazil",arg:"argentina"};
+ return aliases[c]||c;
+}
 function clubCountries(){
  if(clubCountryCache)return clubCountryCache;
  const map=new Map();
- const add=(name,country)=>{if(!name||!country)return;const c=countryKey(country);if(!map.has(name)||c==="israel"||c==="il")map.set(name,c)};
+ const add=(name,country)=>{if(!name||!country)return;const c=countryKey(country);if(c&&!map.has(name))map.set(name,c)};
  for(const p of players){
-  add(p.team?.name,p.team?.country);
-  for(const x of (p.league_stats||[])){add(x.team?.name,x.team?.country);add(x.team?.name,x.league?.country)}
-  for(const x of (p.verified_clubs||[]))add(x.name||x.club_name,x.country||x.country_name);
-  for(const x of (p.club_spells||[]))add(x.club_name,x.country||x.country_name);
+  add(p.team?.name,p.team?.country||p.team?.country_code);
+  for(const x of (p.league_stats||[])){add(x.team?.name,x.team?.country||x.team?.country_code||x.league?.country)}
+  for(const x of (p.verified_clubs||[]))add(x.name||x.club_name,x.country||x.country_name||x.country_code);
+  for(const x of (p.club_spells||[]))add(x.club_name,x.country||x.country_name||x.country_code);
  }
  clubCountryCache=map;return map;
 }
+const internationalTopClubs=new Set([
+ // Spain
+ "real madrid","fc barcelona","barcelona","atletico madrid","athletic bilbao","valencia cf","sevilla fc",
+ // Italy
+ "juventus","inter milan","internazionale","ac milan","milan","as roma","roma","lazio","napoli","ssc napoli",
+ // England
+ "liverpool","manchester united","manchester city","arsenal","chelsea","tottenham hotspur","newcastle united",
+ "everton","aston villa",
+ // France, Netherlands, Portugal, Scotland and other widely known European sides
+ "paris saint-germain","psg","olympique marseille","ajax","psv eindhoven","benfica","porto","sporting cp",
+ "celtic","rangers","feyenoord","galatasaray","fenerbahce","besiktas",
+ // South American giants
+ "boca juniors","river plate","flamengo","santos","corinthians"
+].map(x=>norm(x)));
+function clubNameKey(club){
+ return norm(club).replace(/^(fc|afc|ss|as|ac|olympique)\\s+/,"").replace(/\\s+(fc|cf|sc|ac|ss|afc)$/,"").trim();
+}
+function isInternationalTopClub(club){return internationalTopClubs.has(norm(club))||internationalTopClubs.has(clubNameKey(club))}
 function gridClubDiversityOk(rows,cols,a,b){
- const clubs=new Set([...(a==="Verein"?rows:[]),...(b==="Verein"?cols:[])]);
- if(!clubs.size)return true;
+ const clubs=[...new Set([...(a==="Verein"?rows:[]),...(b==="Verein"?cols:[])])];
+ if(!clubs.length)return true;
  const countries=clubCountries();
- // A grid should not be dominated by one small domestic league. Israel is
- // capped at one club; unknown country metadata is never guessed.
- let israel=0;for(const club of clubs){const c=countries.get(club);if(c==="israel"||c==="il")israel++}
- return israel<=1;
+ // German clubs of every level remain eligible. Foreign clubs must be familiar
+ // top sides, but grids may be domestic (e.g. Real-Barca) or mixed-country.
+ return clubs.every(club=>{
+  const country=countries.get(club);
+  return !country||country==="germany"||isInternationalTopClub(club);
+ });
 }
 function random3(arr){if(arr.length<3)return arr;const copy=[...arr];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy.slice(0,3)}
 function makeNames(){const n=+$("playerCount").value; $("nameFields").innerHTML="";for(let i=0;i<n;i++){const wrap=document.createElement("div");wrap.innerHTML='<label>Spieler '+(i+1)+'</label><input id="pname'+i+'" value="Spieler '+(i+1)+'" maxlength="24">';$("nameFields").append(wrap)}}
