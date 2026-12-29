@@ -1,4 +1,5 @@
 name: Deploy football game to GitHub Pages
+# Deploy compact gzip player shards and the browser loader.
 
 on:
   workflow_dispatch:
