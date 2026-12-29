@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import vm from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const inline = html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
+const inline = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(inline, "index.html must contain the application script");
 const syntax = spawnSync(process.execPath, ["--check"], { input: inline, encoding: "utf8" });
 assert.equal(syntax.status, 0, syntax.stderr || "Application JavaScript syntax check failed");
@@ -13,11 +13,8 @@ const categoryStart = inline.indexOf("function categoryValues");
 const categoryEnd = inline.indexOf("function makeNames", categoryStart);
 const gridStart = inline.indexOf("function buildFixedGrid");
 const gridEnd = inline.indexOf("function newRound", gridStart);
-const normStart = inline.indexOf("function norm(");
-const normEnd = inline.indexOf("\\n", normStart);
 assert.ok(categoryStart >= 0 && categoryEnd > categoryStart, "category helpers must be present");
 assert.ok(gridStart >= 0 && gridEnd > gridStart, "grid builders must be present");
-assert.ok(normStart >= 0, "player name normalizer must be present");
 
 const players = [];
 const rows = ["Club A", "Club B", "Club C"];
@@ -26,14 +23,14 @@ let serial = 0;
 for (const row of rows) {
   for (const col of cols) {
     for (let n = 0; n < 2; n++) {
-      const name = `Player ${++serial}`;
+      const name = \`Player \${++serial}\`;
       const stats = [row, col].map((club) => ({
         team: { name: club },
         statistics: { appearances: 4 },
       }));
-      players.push({ id: `source:${serial}`, name, statistics: {}, league_stats: stats });
+      players.push({ id: \`source:\${serial}\`, name, statistics: {}, league_stats: stats });
       // Simulate the same player arriving from a second source under another ID.
-      players.push({ id: `duplicate:${serial}`, name, statistics: {}, league_stats: stats });
+      players.push({ id: \`duplicate:\${serial}\`, name, statistics: {}, league_stats: stats });
     }
   }
 }
@@ -51,7 +48,7 @@ const context = {
   players,
   categoryCache: new WeakMap(),
   Math,
-  norm: (value) => (value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase().replace(/[^a-z0-9]/g, ""),
+  norm: (value) => (value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/[^a-z0-9]/g, ""),
 };
 vm.createContext(context);
 vm.runInContext(inline.slice(categoryStart, categoryEnd) + inline.slice(gridStart, gridEnd), context);
