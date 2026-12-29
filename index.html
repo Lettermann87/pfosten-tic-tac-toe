@@ -179,30 +179,33 @@ function clubCountries(){
  clubCountryCache=map;return map;
 }
 const internationalTopClubs=new Set([
- "real madrid","fc barcelona","barcelona","atletico madrid","juventus","inter milan","ac milan",
- "liverpool","manchester united","manchester city","arsenal","chelsea","tottenham hotspur",
- "bayern munich","borussia dortmund","paris saint-germain","psg","olympique marseille",
- "ajax","psv eindhoven","benfica","porto","sporting cp","celtic","rangers",
- "lazio","as roma","napoli","feyenoord","galatasaray","fenerbahce","besiktas",
+ // Spain
+ "real madrid","fc barcelona","barcelona","atletico madrid","athletic bilbao","valencia cf","sevilla fc",
+ // Italy
+ "juventus","inter milan","internazionale","ac milan","milan","as roma","roma","lazio","napoli","ssc napoli",
+ // England
+ "liverpool","manchester united","manchester city","arsenal","chelsea","tottenham hotspur","newcastle united",
+ "everton","aston villa",
+ // France, Netherlands, Portugal, Scotland and other widely known European sides
+ "paris saint-germain","psg","olympique marseille","ajax","psv eindhoven","benfica","porto","sporting cp",
+ "celtic","rangers","feyenoord","galatasaray","fenerbahce","besiktas",
+ // South American giants
  "boca juniors","river plate","flamengo","santos","corinthians"
 ].map(x=>norm(x)));
 function clubNameKey(club){
  return norm(club).replace(/^(fc|afc|ss|as|ac|olympique)\\s+/,"").replace(/\\s+(fc|cf|sc|ac|ss|afc)$/,"").trim();
 }
-function isGermanClub(club,countries){return countries.get(club)==="germany"}
 function isInternationalTopClub(club){return internationalTopClubs.has(norm(club))||internationalTopClubs.has(clubNameKey(club))}
 function gridClubDiversityOk(rows,cols,a,b){
  const clubs=[...new Set([...(a==="Verein"?rows:[]),...(b==="Verein"?cols:[])])];
  if(!clubs.length)return true;
  const countries=clubCountries();
- const known=clubs.map(club=>countries.get(club)).filter(Boolean);
- const nonGerman=clubs.filter(club=>{const c=countries.get(club);return c&&c!=="germany"});
- // German grids may include clubs from every level. Foreign clubs are restricted
- // to recognizable top sides; mixing countries is preferred and required when
- // at least one foreign club is present and country metadata is available.
- if(!nonGerman.every(isInternationalTopClub))return false;
- if(nonGerman.length&&new Set(known).size<2)return false;
- return true;
+ // German clubs of every level remain eligible. Foreign clubs must be familiar
+ // top sides, but grids may be domestic (e.g. Real-Barca) or mixed-country.
+ return clubs.every(club=>{
+  const country=countries.get(club);
+  return !country||country==="germany"||isInternationalTopClub(club);
+ });
 }
 function random3(arr){if(arr.length<3)return arr;const copy=[...arr];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy.slice(0,3)}
 function makeNames(){const n=+$("playerCount").value; $("nameFields").innerHTML="";for(let i=0;i<n;i++){const wrap=document.createElement("div");wrap.innerHTML='<label>Spieler '+(i+1)+'</label><input id="pname'+i+'" value="Spieler '+(i+1)+'" maxlength="24">';$("nameFields").append(wrap)}}
