@@ -7,6 +7,9 @@ on:
     paths:
       - "index.html"
       - "data/players.json"
+      - "data/players.json.gz"
+      - "data/players-manifest.json"
+      - "data/players-*.json.gz"
       - "data/achievements.json"
       - "data/tournaments.json"
       - ".github/workflows/deploy-pages.yml"
