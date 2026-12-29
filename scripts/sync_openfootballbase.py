@@ -237,10 +237,13 @@ def main() -> int:
             for club in item["clubs"].values():
                 seasons = sorted(club["seasons"])
                 career_clubs += 1
-                target["career_history"].append({
-                    "club": club["name"], "seasons": seasons,
-                    "source": "OpenFootballBase"
-                })
+                if not any(x.get("club", "").casefold() == club["name"].casefold()
+                           and x.get("source") == "OpenFootballBase"
+                           and x.get("seasons") == seasons for x in target["career_history"]):
+                    target["career_history"].append({
+                        "club": club["name"], "seasons": seasons,
+                        "source": "OpenFootballBase"
+                    })
                 if not any(x.get("club_name", "").casefold() == club["name"].casefold()
                            and x.get("source") == "OpenFootballBase" for x in target["club_spells"]):
                     target["club_spells"].append({
