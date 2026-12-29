@@ -1,5 +1,5 @@
 {
-  "source": "Legacy snapshot + Wikidata (CC0) + 11footy (CC BY-NC 4.0) + 11footy (CC BY-NC 4.0)",
+  "source": "Legacy snapshot + Wikidata (CC0)",
   "season": 2024,
   "updated_at": "2026-12-25T23:31:53.996432+00:00",
   "leagues_requested": [
@@ -33,8 +33,8 @@
     "At most three result pages are imported per league on the free plan.",
     "This is not a complete Transfermarkt database; transfers, honours and full career histories are not imported.",
     "API-Football updates disabled. Existing records are retained as a legacy snapshot; future expansion must use non-API sources.",
-    "Wikidata P54 links show sourced team associations, not proof of competitive first-team appearances.",
-    "11footy is licensed CC BY-NC 4.0; use is limited to non-commercial purposes and requires attribution to 11footy."
+    "11footy is licensed CC BY-NC 4.0; use is limited to non-commercial purposes and requires attribution to 11footy.",
+    "Wikidata P54 links show sourced team associations, not proof of competitive first-team appearances."
   ],
   "league_errors": [],
   "last_run_leagues": [
@@ -70,7 +70,7 @@
   },
   "last_run_completed_leagues": [],
   "api_football_disabled": true,
-  "wikidata_updated_at": "2026-12-28T12:38:53.326601+00:00",
+  "wikidata_updated_at": "2026-12-29T13:16:36.095599+00:00",
   "wikidata_players_matched": 0,
   "wikidata_players_added": 0,
   "wikidata_career_clubs_added": 0,
