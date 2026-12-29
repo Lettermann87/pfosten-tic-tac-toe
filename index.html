@@ -145,6 +145,19 @@ function categoryValues(p,key){
  return result;
 }
 function hasCategory(p,key,value){return categoryValues(p,key).includes(value)}
+// A name is the conservative identity key: duplicate source records must not inflate
+// minimum-solution counts or allow the same footballer to be played twice.
+function playerKey(p){return norm(p.name||((p.firstname||"")+" "+(p.lastname||"")))||String(p.id)}
+function playersForCell(a,x,b,y){
+ const unique=new Map();
+ for(const p of players){
+  if(hasCategory(p,a,x)&&hasCategory(p,b,y)){
+   const key=playerKey(p);
+   if(!unique.has(key))unique.set(key,p);
+  }
+ }
+ return [...unique.values()];
+}
 const values=(key)=>[...new Set(players.flatMap(p=>categoryValues(p,key)))].sort((a,b)=>a.localeCompare(b,"de"));
 function random3(arr){if(arr.length<3)return arr;const copy=[...arr];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy.slice(0,3)}
 function makeNames(){const n=+$("playerCount").value; $("nameFields").innerHTML="";for(let i=0;i<n;i++){const wrap=document.createElement("div");wrap.innerHTML='<label>Spieler '+(i+1)+'</label><input id="pname'+i+'" value="Spieler '+(i+1)+'" maxlength="24">';$("nameFields").append(wrap)}}
@@ -165,7 +178,7 @@ function startGame(){if(players.length<10){$("setupStatus").textContent="Zu weni
 const vsComputer=$("opponentMode").value==="computer",n=vsComputer?2:+$("playerCount").value;game={vsComputer,preset:$("gridPreset").value,names:vsComputer?[$("humanName").value.trim()||"Du","Computer"]:Array.from({length:n},(_,i)=>$("pname"+i).value.trim()||"Spieler "+(i+1)),scores:Array(n).fill(0),turn:0,mode:$("roundMode").value,axes:[$("axisA").value,$("axisB").value]};round=1;roundWins=[];$("gameDifficulty").value=$("difficulty").value;$("setup").classList.add("hidden");$("game").classList.remove("hidden");newRound()}
 function buildFixedGrid(rows,cols,difficulty){
  const min={easy:5,medium:3,hard:2,expert:1}[difficulty]||3;
- const counts=rows.flatMap(x=>cols.map(y=>players.filter(p=>hasCategory(p,"Verein",x)&&hasCategory(p,"Titel",y)).length));
+ const counts=rows.flatMap(x=>cols.map(y=>playersForCell("Verein",x,"Titel",y).length));
  if(counts.some(n=>n<min))return null;
  return {rows,cols,counts};
 }
@@ -176,28 +189,28 @@ function buildValidGrid(a,b,difficulty){
  const lookup=new Map();
  for(const p of players){
   const xs=categoryValues(p,a),ys=categoryValues(p,b);
-  for(const x of xs)for(const y of ys){const key=JSON.stringify([x,y]);lookup.set(key,(lookup.get(key)||0)+1)}
+  for(const x of xs)for(const y of ys){const key=JSON.stringify([x,y]);if(!lookup.has(key))lookup.set(key,new Set());lookup.get(key).add(playerKey(p))}
  }
  // Begrenzte Zufallssuche statt einer unbeschränkten quadratischen Vereinssuche.
  if(a===b){
   const adjacent=new Map(),reverse=new Map();
   for(const x of rowValues){adjacent.set(x,new Set());reverse.set(x,new Set())}
-  for(const [key,count] of lookup){if(count<min)continue;const [x,y]=JSON.parse(key);if(x===y||!adjacent.has(x)||!adjacent.has(y))continue;adjacent.get(x).add(y);reverse.get(y).add(x)}
+  for(const [key,identities] of lookup){if(identities.size<min)continue;const [x,y]=JSON.parse(key);if(x===y||!adjacent.has(x)||!adjacent.has(y))continue;adjacent.get(x).add(y);reverse.get(y).add(x)}
   for(let attempt=0;attempt<5000;attempt++){
    const first=rowValues[Math.floor(Math.random()*rowValues.length)],second=rowValues[Math.floor(Math.random()*rowValues.length)];if(first===second)continue;
    const common=[...adjacent.get(first)].filter(y=>y!==second&&adjacent.get(second).has(y));if(common.length<3)continue;
    const thirdCounts=new Map();for(const col of common)for(const candidate of reverse.get(col)){if(candidate!==first&&candidate!==second)thirdCounts.set(candidate,(thirdCounts.get(candidate)||0)+1)}
-   for(const [third,count] of thirdCounts){if(count<3)continue;const cols=random3(common.filter(y=>adjacent.get(third).has(y)));if(cols.length===3){const rows=[first,second,third];return {rows,cols,counts:rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))||0))}}}
+   for(const [third,count] of thirdCounts){if(count<3)continue;const cols=random3(common.filter(y=>adjacent.get(third).has(y)));if(cols.length===3){const rows=[first,second,third];return {rows,cols,counts:rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))?.size||0))}}}
   }
  }
  // Zufällige Dreiergruppen prüfen, ohne bei hunderten Vereinen alle Kombinationen kubisch zu durchlaufen.
  for(let attempt=0;attempt<4000;attempt++){
   const rows=[];
   while(rows.length<3){const v=rowValues[Math.floor(Math.random()*rowValues.length)];if(!rows.includes(v))rows.push(v)}
-  const eligible=colValues.filter(y=>(a!==b||!rows.includes(y))&&rows.every(x=>(lookup.get(JSON.stringify([x,y]))||0)>=min));
+  const eligible=colValues.filter(y=>(a!==b||!rows.includes(y))&&rows.every(x=>(lookup.get(JSON.stringify([x,y]))?.size||0)>=min));
   if(eligible.length>=3){
    const cols=random3(eligible);
-   const counts=rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))||0));
+   const counts=rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))?.size||0));
    return {rows,cols,counts};
   }
  }
@@ -230,7 +243,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function escapeAttr(s){return escapeHtml(s)}
 function winningLines(){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]}
 function finishMove(p,owner,cellIndex){
-game.cells[cellIndex]=p.name;game.cellPhotos[cellIndex]=p.photo||"";game.owners[cellIndex]=owner;used.add(p.id);game.scores[owner]++;
+game.cells[cellIndex]=p.name;game.cellPhotos[cellIndex]=p.photo||"";game.owners[cellIndex]=owner;used.add(playerKey(p));game.scores[owner]++;
 const won=winningLines().some(line=>line.every(i=>game.owners[i]===owner)),full=game.cells.every(Boolean);
 selected=-1;$("answer").value="";
 if(won||full){game.finished=true;render();$("status").textContent=won?game.names[owner]+" gewinnt mit drei Feldern in einer Reihe!":"Unentschieden – das Spielfeld ist voll.";$("back").classList.remove("hidden");$("back").textContent=game.mode==="series"&&round<3?"Nächste Runde":"Zur Spielauswahl";return}
@@ -239,17 +252,21 @@ if(game.vsComputer&&game.turn===1){$("status").textContent="Der Computer überle
 else $("status").textContent="Richtig! "+p.name+" passt in dieses Feld."
 }
 function submit(){if(game.finished)return;if(game.vsComputer&&game.turn===1)return;if(selected<0){$("status").textContent="Bitte zuerst ein Feld auswählen.";return}if(game.cells[selected])return;
-const name=$("answer").value.trim(),p=players.find(x=>norm(x.name)===norm(name)||norm((x.firstname||"")+" "+(x.lastname||""))===norm(name));
-if(!p){$("status").textContent="Spieler nicht in der Datenbank gefunden.";return}
-if(used.has(p.id)){$("status").textContent="Dieser Spieler wurde in dieser Runde bereits verwendet.";return}
+const name=$("answer").value.trim(),matches=players.filter(x=>norm(x.name)===norm(name)||norm((x.firstname||"")+" "+(x.lastname||""))===norm(name));
+if(!matches.length){$("status").textContent="Spieler nicht in der Datenbank gefunden.";return}
 const r=Math.floor(selected/3),c=selected%3,a=game.axes[0],b=game.axes[1];
-if(!hasCategory(p,a,game.rows[r])||!hasCategory(p,b,game.cols[c])){$("status").textContent="Leider falsch: Der Spieler erfüllt nicht beide Kriterien.";return}
+const p=matches.find(x=>!used.has(playerKey(x))&&hasCategory(x,a,game.rows[r])&&hasCategory(x,b,game.cols[c]));
+if(!p){
+ if(matches.some(x=>used.has(playerKey(x))))$("status").textContent="Dieser Spieler wurde in dieser Runde bereits verwendet.";
+ else $("status").textContent="Leider falsch: Der Spieler erfüllt nicht beide Kriterien.";
+ return;
+}
 finishMove(p,game.turn,selected)
 }
 function computerMove(){
 if(!game||game.finished||!game.vsComputer||game.turn!==1)return;
 const candidates=[];
-for(let i=0;i<9;i++){if(game.cells[i])continue;if(!game.cellCandidates[i]){const r=Math.floor(i/3),c=i%3;game.cellCandidates[i]=players.filter(p=>hasCategory(p,game.axes[0],game.rows[r])&&hasCategory(p,game.axes[1],game.cols[c]))}for(const p of game.cellCandidates[i])if(!used.has(p.id))candidates.push({i,p})}
+for(let i=0;i<9;i++){if(game.cells[i])continue;if(!game.cellCandidates[i]){const r=Math.floor(i/3),c=i%3;game.cellCandidates[i]=playersForCell(game.axes[0],game.rows[r],game.axes[1],game.cols[c])}for(const p of game.cellCandidates[i])if(!used.has(playerKey(p)))candidates.push({i,p})}
 if(!candidates.length){game.finished=true;render();$("status").textContent="Der Computer findet keinen passenden Spieler mehr. Du gewinnst!";$("back").classList.remove("hidden");$("back").textContent="Zur Spielauswahl";return}
 const lines=winningLines();function wouldComplete(owner,move){return lines.some(line=>line.includes(move.i)&&line.filter(i=>i!==move.i).every(i=>game.owners[i]===owner))}
 let move=candidates.find(x=>wouldComplete(1,x));if(!move)move=candidates.find(x=>wouldComplete(0,x));if(!move){const preferred=[4,0,2,6,8,1,3,5,7];for(const idx of preferred){move=candidates.find(x=>x.i===idx);if(move)break}}if(!move)move=candidates[Math.floor(Math.random()*candidates.length)];$("status").textContent="Computer spielt …";finishMove(move.p,1,move.i)
