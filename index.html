@@ -193,18 +193,29 @@ const internationalTopClubs=new Set([
  "boca juniors","river plate","flamengo","santos","corinthians"
 ].map(x=>norm(x)));
 function clubNameKey(club){
- return norm(club).replace(/^(fc|afc|ss|as|ac|olympique)\\s+/,"").replace(/\\s+(fc|cf|sc|ac|ss|afc)$/,"").trim();
+ // norm() removes spaces and punctuation, so normalize common club prefixes/suffixes
+ // without relying on whitespace in the resulting key.
+ return norm(club).replace(/^(fc|afc|ss|as|ac|cf|sc|rc|olympique)/,"").replace(/(fc|cf|sc|ac|ss|afc)$/,"");
 }
-function isInternationalTopClub(club){return internationalTopClubs.has(norm(club))||internationalTopClubs.has(clubNameKey(club))}
+function isInternationalTopClub(club){
+ const key=clubNameKey(club);
+ const aliases={
+  fcinter: "inter milan", fcintermilan:"inter milan", fcbarcelona:"barcelona",
+  atletico: "atletico madrid", atleticodeMadrid:"atletico madrid",
+  real: "real madrid", juventusfc:"juventus", acmilan:"ac milan",
+  manunited:"manchester united", manutd:"manchester united", psg:"paris saint-germain"
+ };
+ return internationalTopClubs.has(norm(club))||internationalTopClubs.has(key)||internationalTopClubs.has(norm(aliases[key]||""));
+}
 function gridClubDiversityOk(rows,cols,a,b){
  const clubs=[...new Set([...(a==="Verein"?rows:[]),...(b==="Verein"?cols:[])])];
  if(!clubs.length)return true;
  const countries=clubCountries();
- // German clubs of every level remain eligible. Foreign clubs must be familiar
- // top sides, but grids may be domestic (e.g. Real-Barca) or mixed-country.
+ // German clubs from every level are welcome. Foreign or unclassified clubs
+ // must be on the recognizable top-club list; domestic top-club grids remain valid.
  return clubs.every(club=>{
   const country=countries.get(club);
-  return !country||country==="germany"||isInternationalTopClub(club);
+  return country==="germany"||isInternationalTopClub(club);
  });
 }
 function random3(arr){if(arr.length<3)return arr;const copy=[...arr];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy.slice(0,3)}
@@ -269,6 +280,7 @@ function buildValidGrid(a,b,difficulty,realism=true){
  return null;
 }
 function newRound(){selected=-1;used=new Set();$("answer").value="";$("status").textContent="Prüfe ein neues Grid …";$("back").classList.add("hidden");
+if($("gameDifficulty")&&game){$("difficulty").value=$("gameDifficulty").value;}
 let [a,b]=game.axes;const difficulty=$("difficulty").value,fixedRows=["TSV 1860 München","SV Werder Bremen","FC Bayern München"],fixedCols=["Weltmeister","Champions-League-Sieger","WM-Torschützenkönig"];let grid=game.preset==="titles-clubs"?buildFixedGrid(fixedRows,fixedCols,difficulty,true):buildValidGrid(a,b,difficulty,true);let fallbackNote="";if(!grid){grid=game.preset==="titles-clubs"?buildFixedGrid(fixedRows,fixedCols,difficulty,false):buildValidGrid(a,b,difficulty,false);if(grid)fallbackNote="Die Datenlage erlaubt kein ideales Lösungsband für diese Stufe. Das Grid nutzt die nächstpassende gültige Auswahl.";}if(game.preset==="titles-clubs"){a="Verein";b="Titel";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;}
 if(!grid && !(a==="Verein"&&b==="Verein") && a!=="Titel" && b!=="Titel"){
  const alternatives=$("difficulty").value==="easy"?[["Position","Liga"],["Nationalität","Position"],["Verein","Nationalität"]]:[["Nationalität","Position"],["Position","Liga"],["Verein","Nationalität"]];
@@ -400,5 +412,5 @@ async function load(){
     $("dbInfo").textContent="Ladefehler: "+(e?.message||String(e));
   }
 }
-$("gridPreset").onchange=()=>{if($("gridPreset").value==="titles-clubs"){$("difficulty").value="expert";$("axisA").value="Verein";$("axisB").value="Titel"}};$("playerCount").onchange=makeNames;$("opponentMode").onchange=()=>{const ai=$("opponentMode").value==="computer";$("playerCount").disabled=ai;$("nameFields").classList.toggle("hidden",ai);$("humanName").parentElement.classList.toggle("hidden",!ai)};$("opponentMode").onchange();$("start").onclick=startGame;$("submit").onclick=submit;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});$("answer").addEventListener("input",()=>{clearTimeout(suggestionTimer);suggestionTimer=setTimeout(updatePlayerOptions,120)});$("newRound").onclick=()=>{round++;newRound()};$("restartGame").onclick=()=>{if(!game)return;const chosen=$("gameDifficulty").value;$("difficulty").value=chosen;game.scores=Array(game.names.length).fill(0);round=1;roundWins=[];newRound();$("status").textContent="Neustart: Punkte zurückgesetzt. Schwierigkeit: "+$("gameDifficulty").selectedOptions[0].textContent;};$("back").onclick=backAction;makeNames();setupAxes();load();
+$("gridPreset").onchange=()=>{if($("gridPreset").value==="titles-clubs"){$("difficulty").value="expert";$("axisA").value="Verein";$("axisB").value="Titel"}};$("playerCount").onchange=makeNames;$("opponentMode").onchange=()=>{const ai=$("opponentMode").value==="computer";$("playerCount").disabled=ai;$("nameFields").classList.toggle("hidden",ai);$("humanName").parentElement.classList.toggle("hidden",!ai)};$("opponentMode").onchange();$("start").onclick=startGame;$("submit").onclick=submit;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});$("answer").addEventListener("input",()=>{clearTimeout(suggestionTimer);suggestionTimer=setTimeout(updatePlayerOptions,120)});$("newRound").onclick=()=>{round++;newRound();};$("restartGame").onclick=()=>{if(!game)return;const chosen=$("gameDifficulty").value;$("difficulty").value=chosen;game.scores=Array(game.names.length).fill(0);round=1;roundWins=[];newRound();$("status").textContent="Neustart: Punkte zurückgesetzt. Schwierigkeit: "+$("gameDifficulty").selectedOptions[0].textContent;};$("back").onclick=backAction;makeNames();setupAxes();load();
 </script></body></html>
