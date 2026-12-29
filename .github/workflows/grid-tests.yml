@@ -5,6 +5,10 @@ on:
     paths:
       - 'index.html'
       - 'scripts/test_grid_logic.mjs'
+      - 'scripts/test_11footy_merge.py'
+      - 'scripts/sync_11footy.py'
+      - 'scripts/sync_openfootballbase.py'
+      - 'scripts/build_player_chunks.py'
       - '.github/workflows/grid-tests.yml'
   pull_request:
     paths:
