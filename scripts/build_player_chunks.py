@@ -10,7 +10,7 @@ KEEP = {
     "id", "name", "firstname", "lastname", "nationality", "team", "league",
     "statistics", "league_stats", "photo", "achievements", "verified_clubs",
     "achievement_sources", "tournament_stats", "national_tournament_stats",
-    "career_history", "squad_memberships", "appearance_evidence", "wikidata_qid",
+    "career_history", "club_spells", "squad_memberships", "appearance_evidence", "wikidata_qid",
     "source", "source_player_id", "birth_date"
 }
 
