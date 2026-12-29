@@ -131,7 +131,7 @@ function categoryValues(p,key){
  // Wikidata P54 links without match statistics are deliberately excluded.
  if(key==="Verein"){
   if(Number(p.statistics?.appearances)>0&&p.team?.name)found.push(p.team.name);
-  for(const club of (p.verified_clubs||[]))if(club?.name&&club?.verified===true)found.push(club.name);
+  for(const club of (p.verified_clubs||[]))if(club?.name&&club?.verified===true&&Number(club.appearance_count)>0)found.push(club.name);
   for(const spell of (p.club_spells||[]))if(spell?.club_name&&spell?.verified===true&&Number(spell.appearance_count)>0)found.push(spell.club_name);
   for(const entry of history){
    if(Number(entry.statistics?.appearances)>0&&entry.team?.name)found.push(entry.team.name);
