@@ -23,14 +23,14 @@ let serial = 0;
 for (const row of rows) {
   for (const col of cols) {
     for (let n = 0; n < 2; n++) {
-      const name = \`Player \${++serial}\`;
+      const name = "Player " + (++serial);
       const stats = [row, col].map((club) => ({
         team: { name: club },
         statistics: { appearances: 4 },
       }));
-      players.push({ id: \`source:\${serial}\`, name, statistics: {}, league_stats: stats });
+      players.push({ id: "source:" + serial, name, statistics: {}, league_stats: stats });
       // Simulate the same player arriving from a second source under another ID.
-      players.push({ id: \`duplicate:\${serial}\`, name, statistics: {}, league_stats: stats });
+      players.push({ id: "duplicate:" + serial, name, statistics: {}, league_stats: stats });
     }
   }
 }
