@@ -25,7 +25,7 @@ for (const row of rows) {
     for (let n = 0; n < 2; n++) {
       const name = "Player " + (++serial);
       const stats = [row, col].map((club) => ({
-        team: { name: club },
+        team: { name: club, country: "Germany" },
         statistics: { appearances: 4 },
       }));
       players.push({ id: "source:" + serial, name, statistics: {}, league_stats: stats });
