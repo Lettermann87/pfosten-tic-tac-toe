@@ -24,5 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Check Python importer syntax
+        run: python -m py_compile scripts/sync_11footy.py scripts/sync_openfootballbase.py scripts/build_player_chunks.py
       - name: Test grid generation and evidence rules
         run: node scripts/test_grid_logic.mjs
