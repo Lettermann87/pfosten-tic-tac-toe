@@ -187,7 +187,7 @@ function buildFixedGrid(rows,cols,difficulty,realism=true){
 }
 function buildValidGrid(a,b,difficulty,realism=true){
  const min={easy:5,medium:3,hard:2,expert:1}[difficulty]||3;
- const max=realism?solutionRange(difficulty)[1]:Infinity;
+ const max=realism?({easy:30,medium:18,hard:10,expert:5}[difficulty]||18):Infinity;
  const rowValues=values(a),colValues=values(b);
  if(rowValues.length<3||colValues.length<3)return null;
  const lookup=new Map();
