@@ -1,5 +1,5 @@
 {
-  "source": "Legacy snapshot + Wikidata (CC0)",
+  "source": "Legacy snapshot + Wikidata (CC0) + 11footy (CC BY-NC 4.0)",
   "season": 2024,
   "updated_at": "2026-12-25T23:31:53.996432+00:00",
   "leagues_requested": [
@@ -76,7 +76,7 @@
   "wikidata_career_clubs_added": 0,
   "elevenfooty": {
     "release": "11footy-2026-11-10",
-    "imported_at": "2026-12-29T19:05:56.086484+00:00",
+    "imported_at": "2026-12-29T19:40:56.887500+00:00",
     "players_added": 0,
     "appearance_records": 191093,
     "national_tournament_appearance_records": 6075,
