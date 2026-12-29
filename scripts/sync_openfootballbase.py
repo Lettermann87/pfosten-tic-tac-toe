@@ -229,15 +229,31 @@ def main() -> int:
                 target["wikidata_qid"] = qid
                 by_qid[qid] = target
             target["openfootballbase"] = True
-            target["career_history"] = []
+            # Preserve career data from other sources; OpenFootballBase career
+            # listings prove historical membership, not competitive appearances.
+            target.setdefault("career_history", [])
+            target.setdefault("club_spells", [])
             history = list(target.get("league_stats") or [])
             for club in item["clubs"].values():
                 seasons = sorted(club["seasons"])
                 career_clubs += 1
-                target["career_history"].append({
-                    "club": club["name"], "seasons": seasons,
-                    "source": "OpenFootballBase"
-                })
+                if not any(x.get("club", "").casefold() == club["name"].casefold()
+                           and x.get("source") == "OpenFootballBase"
+                           and x.get("seasons") == seasons for x in target["career_history"]):
+                    target["career_history"].append({
+                        "club": club["name"], "seasons": seasons,
+                        "source": "OpenFootballBase"
+                    })
+                if not any(x.get("club_name", "").casefold() == club["name"].casefold()
+                           and x.get("source") == "OpenFootballBase" for x in target["club_spells"]):
+                    target["club_spells"].append({
+                        "club_id": None, "club_name": club["name"],
+                        "from": seasons[0] if seasons else None,
+                        "to": seasons[-1] if seasons else None,
+                        "appearance_count": None,
+                        "evidence_type": "career_membership_only",
+                        "source": "OpenFootballBase", "verified": False
+                    })
                 # The game's existing club-vs-club matcher reads team.name
                 # from league_stats. Add one deduplicated historical club entry.
                 snapshot = {

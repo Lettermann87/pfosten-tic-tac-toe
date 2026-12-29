@@ -1,0 +1,30 @@
+name: Grid logic tests
+
+on:
+  push:
+    paths:
+      - 'index.html'
+      - 'scripts/test_grid_logic.mjs'
+      - '.github/workflows/grid-tests.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'scripts/test_grid_logic.mjs'
+      - '.github/workflows/grid-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check Python importer syntax
+        run: python -m py_compile scripts/sync_11footy.py scripts/sync_openfootballbase.py scripts/build_player_chunks.py
+      - name: Test grid generation and evidence rules
+        run: node scripts/test_grid_logic.mjs
