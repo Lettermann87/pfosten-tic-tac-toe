@@ -160,6 +160,29 @@ function playersForCell(a,x,b,y){
  return [...unique.values()];
 }
 const values=(key)=>[...new Set(players.flatMap(p=>categoryValues(p,key)))].sort((a,b)=>a.localeCompare(b,"de"));
+let clubCountryCache=null;
+function countryKey(value){return norm(value||"").replace(/[^a-z]/g,"")}
+function clubCountries(){
+ if(clubCountryCache)return clubCountryCache;
+ const map=new Map();
+ const add=(name,country)=>{if(!name||!country)return;const c=countryKey(country);if(!map.has(name)||c==="israel"||c==="il")map.set(name,c)};
+ for(const p of players){
+  add(p.team?.name,p.team?.country);
+  for(const x of (p.league_stats||[])){add(x.team?.name,x.team?.country);add(x.team?.name,x.league?.country)}
+  for(const x of (p.verified_clubs||[]))add(x.name||x.club_name,x.country||x.country_name);
+  for(const x of (p.club_spells||[]))add(x.club_name,x.country||x.country_name);
+ }
+ clubCountryCache=map;return map;
+}
+function gridClubDiversityOk(rows,cols,a,b){
+ const clubs=new Set([...(a==="Verein"?rows:[]),...(b==="Verein"?cols:[])]);
+ if(!clubs.size)return true;
+ const countries=clubCountries();
+ // A grid should not be dominated by one small domestic league. Israel is
+ // capped at one club; unknown country metadata is never guessed.
+ let israel=0;for(const club of clubs){const c=countries.get(club);if(c==="israel"||c==="il")israel++}
+ return israel<=1;
+}
 function random3(arr){if(arr.length<3)return arr;const copy=[...arr];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy.slice(0,3)}
 function makeNames(){const n=+$("playerCount").value; $("nameFields").innerHTML="";for(let i=0;i<n;i++){const wrap=document.createElement("div");wrap.innerHTML='<label>Spieler '+(i+1)+'</label><input id="pname'+i+'" value="Spieler '+(i+1)+'" maxlength="24">';$("nameFields").append(wrap)}}
 function setupAxes(){
@@ -176,13 +199,13 @@ $("axisB").addEventListener("change",checkAxes);
 checkAxes();
 }
 function startGame(){if(players.length<10){$("setupStatus").textContent="Zu wenige Spielerdaten – Datenbank prüfen.";return}$("setupStatus").textContent="";
-const vsComputer=$("opponentMode").value==="computer",n=vsComputer?2:+$("playerCount").value;game={vsComputer,preset:$("gridPreset").value,names:vsComputer?[$("humanName").value.trim()||"Du","Computer"]:Array.from({length:n},(_,i)=>$("pname"+i).value.trim()||"Spieler "+(i+1)),scores:Array(n).fill(0),turn:0,mode:$("roundMode").value,axes:[$("axisA").value,$("axisB").value]};round=1;roundWins=[];$("gameDifficulty").value=$("difficulty").value;$("setup").classList.add("hidden");$("game").classList.remove("hidden");newRound()}
+const vsComputer=$("opponentMode").value==="computer",n=vsComputer?2:+$("playerCount").value;game={vsComputer,preset:$("gridPreset").value,names:vsComputer?[$("humanName").value.trim()||"Du","Computer"]:Array.from({length:n},(_,i)=>$("pname"+i).value.trim()||"Spieler "+(i+1)),scores:Array(n).fill(0),turn:0,startingPlayer:0,mode:$("roundMode").value,axes:[$("axisA").value,$("axisB").value]};round=1;roundWins=[];$("gameDifficulty").value=$("difficulty").value;$("setup").classList.add("hidden");$("game").classList.remove("hidden");newRound()}
 function solutionRange(difficulty){return {easy:[5,30],medium:[3,18],hard:[2,10],expert:[1,5]}[difficulty]||[3,18]}
 function fitsRealism(counts,difficulty){const [min,max]=solutionRange(difficulty);return counts.every(n=>n>=min&&n<=max)}
 function buildFixedGrid(rows,cols,difficulty,realism=true){
  const min={easy:5,medium:3,hard:2,expert:1}[difficulty]||3;
  const counts=rows.flatMap(x=>cols.map(y=>playersForCell("Verein",x,"Titel",y).length));
- if(counts.some(n=>n<min)||(realism&&!fitsRealism(counts,difficulty)))return null;
+ if(counts.some(n=>n<min)||(realism&&!fitsRealism(counts,difficulty))||!gridClubDiversityOk(rows,cols,"Verein","Titel"))return null;
  return {rows,cols,counts};
 }
 function buildValidGrid(a,b,difficulty,realism=true){
@@ -204,7 +227,7 @@ function buildValidGrid(a,b,difficulty,realism=true){
    const first=rowValues[Math.floor(Math.random()*rowValues.length)],second=rowValues[Math.floor(Math.random()*rowValues.length)];if(first===second)continue;
    const common=[...adjacent.get(first)].filter(y=>y!==second&&adjacent.get(second).has(y));if(common.length<3)continue;
    const thirdCounts=new Map();for(const col of common)for(const candidate of reverse.get(col)){if(candidate!==first&&candidate!==second)thirdCounts.set(candidate,(thirdCounts.get(candidate)||0)+1)}
-   for(const [third,count] of thirdCounts){if(count<3)continue;const cols=random3(common.filter(y=>adjacent.get(third).has(y)));if(cols.length===3){const rows=[first,second,third];return {rows,cols,counts:rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))?.size||0))}}}
+   for(const [third,count] of thirdCounts){if(count<3)continue;const cols=random3(common.filter(y=>adjacent.get(third).has(y)));if(cols.length===3){const rows=[first,second,third];if(!gridClubDiversityOk(rows,cols,a,b))continue;return {rows,cols,counts:rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))?.size||0))}}}
   }
  }
  // Zufällige Dreiergruppen prüfen, ohne bei hunderten Vereinen alle Kombinationen kubisch zu durchlaufen.
@@ -214,6 +237,7 @@ function buildValidGrid(a,b,difficulty,realism=true){
   const eligible=colValues.filter(y=>(a!==b||!rows.includes(y))&&rows.every(x=>{const n=lookup.get(JSON.stringify([x,y]))?.size||0;return n>=min&&n<=max}));
   if(eligible.length>=3){
    const cols=random3(eligible);
+   if(!gridClubDiversityOk(rows,cols,a,b))continue;
    const counts=rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))?.size||0));
    return {rows,cols,counts};
   }
@@ -227,7 +251,7 @@ if(!grid && !(a==="Verein"&&b==="Verein") && a!=="Titel" && b!=="Titel"){
  for(const pair of alternatives){const candidate=buildValidGrid(pair[0],pair[1],$("difficulty").value);if(candidate){a=pair[0];b=pair[1];grid=candidate;fallbackNote="Für die gewählten Kategorien gab es nicht genügend passende Kombinationen. Das Spiel hat automatisch ein gültiges Grid mit "+a+" × "+b+" erstellt.";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;break}}
 }
 if(!grid){$("status").textContent=game.preset==="titles-clubs"?"Die feste Titel-Vereins-Vorlage erfüllt die gewählte Mindestzahl noch nicht. Bitte Schwierigkeit „Experte“ wählen oder die Datenbasis erweitern.":(a==="Verein"&&b==="Verein"?"Kein gültiges Verein × Verein-Grid: Für mindestens ein Feld fehlen belegte Spieler mit Einsätzen für beide Vereine. Die Datenbank wird nicht durch andere Kategorien ersetzt. ":"Noch kein gültiges Grid in dieser Schwierigkeit. Bitte wähle Leicht oder ändere die Kategorien.");$("back").classList.remove("hidden");$("back").textContent="Einstellungen ändern";return}
-game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cellCandidates=Array(9).fill(null);game.cells=Array(9).fill(null);game.cellPhotos=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=0;
+game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cellCandidates=Array(9).fill(null);game.cells=Array(9).fill(null);game.cellPhotos=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=game.vsComputer?0:(game.startingPlayer||0);if(!game.vsComputer)game.startingPlayer=(game.turn+1)%game.names.length;
 $("roundLabel").textContent="Runde "+round+(game.mode==="series"?" · Best of 3":"")+" · "+$("difficulty").selectedOptions[0].textContent+" · "+a+" × "+b;
 $("status").textContent=fallbackNote||("Grid geprüft: Alle 9 Felder haben mindestens "+Math.min(...grid.counts)+" passende Spieler.");render();if(fallbackNote)$("status").textContent=fallbackNote}
 function axisHeader(key,value){const h=document.createElement("div");h.className="axis-head";const logo=key==="Verein"?clubLogo(value):"";h.innerHTML=(logo?'<img class="axis-logo" src="'+escapeAttr(logo)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"")+'<span class="axis-name">'+escapeHtml(value)+'</span>';return h}
