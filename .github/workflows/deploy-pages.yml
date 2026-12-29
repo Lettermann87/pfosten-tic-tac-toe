@@ -15,7 +15,7 @@ on:
       - "data/tournaments.json"
       - ".github/workflows/deploy-pages.yml"
   workflow_run:
-    workflows: ["Update football data from Wikidata"]
+    workflows: ["Update football data from Wikidata", "Import 11footy player and appearance data"]
     types: [completed]
     branches: [main]
 
