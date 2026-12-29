@@ -119,7 +119,10 @@ details summary{font-weight:800;color:#d9e7f2}
 const $=id=>document.getElementById(id);
 let players=[],game=null,selected=-1,used=new Set(),round=1,roundWins=[];
 const categories=["Verein","Titel","Nationalität","Position","Liga"];
+const categoryCache=new WeakMap();
 function categoryValues(p,key){
+ const cached=categoryCache.get(p);
+ if(cached?.has(key))return cached.get(key);
  const history=Array.isArray(p.league_stats)?p.league_stats:[];
  let found=[];
  // A club counts in Verein × Verein only with a positive appearance count.
@@ -135,7 +138,9 @@ function categoryValues(p,key){
  if(key==="Nationalität") found=[p.nationality];
  if(key==="Position") found=[p.statistics?.position,...history.map(x=>x.statistics?.position)];
  if(key==="Liga") found=[p.league?.name,...history.map(x=>x.league?.name)];
- return [...new Set(found.filter(x=>typeof x==="string"&&x.trim()))];
+ const result=[...new Set(found.filter(x=>typeof x==="string"&&x.trim()))];
+ const entry=categoryCache.get(p)||new Map();entry.set(key,result);categoryCache.set(p,entry);
+ return result;
 }
 function hasCategory(p,key,value){return categoryValues(p,key).includes(value)}
 const values=(key)=>[...new Set(players.flatMap(p=>categoryValues(p,key)))].sort((a,b)=>a.localeCompare(b,"de"));
@@ -171,35 +176,16 @@ function buildValidGrid(a,b,difficulty){
   const xs=categoryValues(p,a),ys=categoryValues(p,b);
   for(const x of xs)for(const y of ys){const key=JSON.stringify([x,y]);lookup.set(key,(lookup.get(key)||0)+1)}
  }
- // Bei Verein × Verein gezielt ein 3x3-Netz aus belegten Vereins-Paaren suchen.
+ // Begrenzte Zufallssuche statt einer unbeschränkten quadratischen Vereinssuche.
  if(a===b){
   const adjacent=new Map(),reverse=new Map();
   for(const x of rowValues){adjacent.set(x,new Set());reverse.set(x,new Set())}
-  for(const [key,count] of lookup){
-   if(count<min)continue;
-   const [x,y]=JSON.parse(key);
-   if(x===y||!adjacent.has(x)||!adjacent.has(y))continue;
-   adjacent.get(x).add(y);reverse.get(y).add(x);
-  }
-  for(let i=0;i<rowValues.length-1;i++){
-   const first=rowValues[i],firstSet=adjacent.get(first);
-   for(let j=i+1;j<rowValues.length;j++){
-    const second=rowValues[j],secondSet=adjacent.get(second);
-    const common=[...firstSet].filter(y=>y!==second&&secondSet.has(y));
-    if(common.length<3)continue;
-    const thirdCounts=new Map();
-    for(const col of common)for(const candidate of reverse.get(col)){
-     if(candidate!==first&&candidate!==second)thirdCounts.set(candidate,(thirdCounts.get(candidate)||0)+1);
-    }
-    for(const [third,count] of thirdCounts){
-     if(count<3)continue;
-     const cols=common.filter(y=>adjacent.get(third).has(y)).slice(0,3);
-     if(cols.length===3){
-      const rows=[first,second,third];
-      return {rows,cols,counts:rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))||0))};
-     }
-    }
-   }
+  for(const [key,count] of lookup){if(count<min)continue;const [x,y]=JSON.parse(key);if(x===y||!adjacent.has(x)||!adjacent.has(y))continue;adjacent.get(x).add(y);reverse.get(y).add(x)}
+  for(let attempt=0;attempt<5000;attempt++){
+   const first=rowValues[Math.floor(Math.random()*rowValues.length)],second=rowValues[Math.floor(Math.random()*rowValues.length)];if(first===second)continue;
+   const common=[...adjacent.get(first)].filter(y=>y!==second&&adjacent.get(second).has(y));if(common.length<3)continue;
+   const thirdCounts=new Map();for(const col of common)for(const candidate of reverse.get(col)){if(candidate!==first&&candidate!==second)thirdCounts.set(candidate,(thirdCounts.get(candidate)||0)+1)}
+   for(const [third,count] of thirdCounts){if(count<3)continue;const cols=random3(common.filter(y=>adjacent.get(third).has(y)));if(cols.length===3){const rows=[first,second,third];return {rows,cols,counts:rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))||0))}}}
   }
  }
  // Zufällige Dreiergruppen prüfen, ohne bei hunderten Vereinen alle Kombinationen kubisch zu durchlaufen.
@@ -222,7 +208,7 @@ if(!grid && !(a==="Verein"&&b==="Verein") && a!=="Titel" && b!=="Titel"){
  for(const pair of alternatives){const candidate=buildValidGrid(pair[0],pair[1],$("difficulty").value);if(candidate){a=pair[0];b=pair[1];grid=candidate;fallbackNote="Für die gewählten Kategorien gab es nicht genügend passende Kombinationen. Das Spiel hat automatisch ein gültiges Grid mit "+a+" × "+b+" erstellt.";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;break}}
 }
 if(!grid){$("status").textContent=game.preset==="titles-clubs"?"Die feste Titel-Vereins-Vorlage erfüllt die gewählte Mindestzahl noch nicht. Bitte Schwierigkeit „Experte“ wählen oder die Datenbasis erweitern.":(a==="Verein"&&b==="Verein"?"Kein gültiges Verein × Verein-Grid: Für mindestens ein Feld fehlen belegte Spieler mit Einsätzen für beide Vereine. Die Datenbank wird nicht durch andere Kategorien ersetzt. ":"Noch kein gültiges Grid in dieser Schwierigkeit. Bitte wähle Leicht oder ändere die Kategorien.");$("back").classList.remove("hidden");$("back").textContent="Einstellungen ändern";return}
-game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cells=Array(9).fill(null);game.cellPhotos=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=0;
+game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cellCandidates=Array(9).fill(null);game.cells=Array(9).fill(null);game.cellPhotos=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=0;
 $("roundLabel").textContent="Runde "+round+(game.mode==="series"?" · Best of 3":"")+" · "+$("difficulty").selectedOptions[0].textContent+" · "+a+" × "+b;
 $("status").textContent=fallbackNote||("Grid geprüft: Alle 9 Felder haben mindestens "+Math.min(...grid.counts)+" passende Spieler.");render();if(fallbackNote)$("status").textContent=fallbackNote}
 function axisHeader(key,value){const h=document.createElement("div");h.className="axis-head";const logo=key==="Verein"?clubLogo(value):"";h.innerHTML=(logo?'<img class="axis-logo" src="'+escapeAttr(logo)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"")+'<span class="axis-name">'+escapeHtml(value)+'</span>';return h}
@@ -261,16 +247,10 @@ finishMove(p,game.turn,selected)
 function computerMove(){
 if(!game||game.finished||!game.vsComputer||game.turn!==1)return;
 const candidates=[];
-for(let i=0;i<9;i++){if(game.cells[i])continue;const r=Math.floor(i/3),c=i%3;
-for(const p of players){if(used.has(p.id))continue;if(hasCategory(p,game.axes[0],game.rows[r])&&hasCategory(p,game.axes[1],game.cols[c]))candidates.push({i,p})}}
+for(let i=0;i<9;i++){if(game.cells[i])continue;if(!game.cellCandidates[i]){const r=Math.floor(i/3),c=i%3;game.cellCandidates[i]=players.filter(p=>hasCategory(p,game.axes[0],game.rows[r])&&hasCategory(p,game.axes[1],game.cols[c]))}for(const p of game.cellCandidates[i])if(!used.has(p.id))candidates.push({i,p})}
 if(!candidates.length){game.finished=true;render();$("status").textContent="Der Computer findet keinen passenden Spieler mehr. Du gewinnst!";$("back").classList.remove("hidden");$("back").textContent="Zur Spielauswahl";return}
-const lines=winningLines();
-function wouldComplete(owner,move){return lines.some(line=>line.includes(move.i)&&line.filter(i=>i!==move.i).every(i=>game.owners[i]===owner))}
-let move=candidates.find(x=>wouldComplete(1,x));
-if(!move)move=candidates.find(x=>wouldComplete(0,x));
-if(!move){const preferred=[4,0,2,6,8,1,3,5,7];for(const idx of preferred){move=candidates.find(x=>x.i===idx);if(move)break}}
-if(!move)move=candidates[Math.floor(Math.random()*candidates.length)];
-$("status").textContent="Computer spielt …";finishMove(move.p,1,move.i)
+const lines=winningLines();function wouldComplete(owner,move){return lines.some(line=>line.includes(move.i)&&line.filter(i=>i!==move.i).every(i=>game.owners[i]===owner))}
+let move=candidates.find(x=>wouldComplete(1,x));if(!move)move=candidates.find(x=>wouldComplete(0,x));if(!move){const preferred=[4,0,2,6,8,1,3,5,7];for(const idx of preferred){move=candidates.find(x=>x.i===idx);if(move)break}}if(!move)move=candidates[Math.floor(Math.random()*candidates.length)];$("status").textContent="Computer spielt …";finishMove(move.p,1,move.i)
 }
 function backAction(){if(game.mode==="series"&&game.finished&&round<3){round++;newRound();}else{$("game").classList.add("hidden");$("setup").classList.remove("hidden");}}
 async function load(){try{let data;const manifestRes=await fetch("./data/players-manifest.json",{cache:"no-store"});if(manifestRes.ok&&"DecompressionStream" in window){data=await manifestRes.json();players=[];const loadedChunks=await Promise.all((data.chunks||[]).map(async file=>{const part=await fetch("./data/"+file,{cache:"no-store"});if(!part.ok)throw Error("Datenpaket "+file+": HTTP "+part.status);const stream=new Blob([await part.arrayBuffer()]).stream().pipeThrough(new DecompressionStream("gzip"));const chunk=await new Response(stream).json();return chunk.players||[]}));players=loadedChunks.flat();if(players.length!==Number(data.players_count||players.length))throw Error("Datenbank unvollständig: "+players.length+" von "+data.players_count+" Spielern geladen")}else{const compressed=await fetch("./data/players.json.gz",{cache:"no-store"});if(compressed.ok&&"DecompressionStream" in window){const stream=new Blob([await compressed.arrayBuffer()]).stream().pipeThrough(new DecompressionStream("gzip"));data=await new Response(stream).json()}else{const res=await fetch("./data/players.json",{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);data=await res.json()}players=data.players||[]};const playerIndex=new Map(players.map(p=>[norm(p.name),p]));try{const ar=await fetch("./data/achievements.json",{cache:"no-store"});if(ar.ok){const awards=await ar.json();for(const entry of (awards.players||[])){let p=playerIndex.get(norm(entry.name));if(!p){p={id:"achievement:"+norm(entry.name),name:entry.name,statistics:{},league_stats:[]};players.push(p);playerIndex.set(norm(entry.name),p)}p.achievements=entry.achievements||[];p.verified_clubs=entry.clubs||[];p.achievement_sources=entry.sources||[]}}}catch(e){console.warn("Titel-Daten konnten nicht geladen werden",e)}try{const tr=await fetch("./data/tournaments.json",{cache:"no-store"});if(tr.ok){const history=await tr.json();for(const [list,title] of [[history.world_cup,"WM-Torschützenkönig"],[history.euro,"EM-Torschützenkönig"]])for(const tournament of (list||[]))for(const scorer of (tournament.top_scorers||[])){let p=playerIndex.get(norm(scorer.name));if(!p){p={id:"tournament:"+norm(scorer.name),name:scorer.name,statistics:{},league_stats:[]};players.push(p);playerIndex.set(norm(scorer.name),p)}p.achievements=p.achievements||[];const detail=tournament.year+": "+scorer.goals+" Tore";if(!p.achievements.some(x=>x.title===title&&x.detail===detail))p.achievements.push({title,detail,competition:tournament.competition});p.tournament_stats=p.tournament_stats||[];p.tournament_stats.push({competition:tournament.competition,year:tournament.year,goals:scorer.goals,award:title})}for(const tournament of [...(history.world_cup||[]),...(history.euro||[])])for(const award of (tournament.individual_awards||[])){let p=playerIndex.get(norm(award.name));if(!p){p={id:"tournament:"+norm(award.name),name:award.name,statistics:{},league_stats:[]};players.push(p);playerIndex.set(norm(award.name),p)}p.achievements=p.achievements||[];const detail=tournament.year+": "+award.award;if(!p.achievements.some(x=>x.title===award.award&&x.detail===detail))p.achievements.push({title:award.award,detail,competition:tournament.competition});p.tournament_stats=p.tournament_stats||[];p.tournament_stats.push({competition:tournament.competition,year:tournament.year,award:award.award})}}}catch(e){console.warn("Turnierdaten konnten nicht geladen werden",e)}$("dbCount").textContent=players.length+" Spieler";$("dbInfo").textContent=players.length+" Spieler · "+(data.wikidata_players_added||0)+" neu aus Wikidata · "+(data.wikidata_career_clubs_added||0)+" Vereinsverbindungen · Titel-Datensatz: "+players.filter(p=>(p.achievements||[]).length).length+" Spieler · Stand: "+(data.wikidata_updated_at||data.updated_at||"unbekannt");updatePlayerOptions()}catch(e){$("dbCount").textContent="Datenbank nicht erreichbar";$("dbInfo").textContent="Die Datei data/players.json konnte nicht geladen werden: "+e.message}}
