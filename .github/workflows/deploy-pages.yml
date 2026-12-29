@@ -1,5 +1,6 @@
 name: Deploy football game to GitHub Pages
 # Deploy compact gzip player shards and the browser loader.
+# Workflow-file updates also redeploy the latest published database snapshot.
 
 on:
   workflow_dispatch:
