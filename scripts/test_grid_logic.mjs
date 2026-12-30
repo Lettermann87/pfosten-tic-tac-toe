@@ -46,6 +46,7 @@ players.push({
 
 const context = {
   players,
+  categories: ["Verein", "Titel", "Nationalität", "Position", "Liga"],
   categoryCache: new WeakMap(),
   Math,
   norm: (value) => (value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/[^a-z0-9]/g, ""),
@@ -68,4 +69,22 @@ assert.equal(new Set(grid.cols).size, 3, "column clubs must be distinct");
 assert.ok(grid.rows.every((club) => !grid.cols.includes(club)), "row and column clubs must not overlap");
 assert.equal(grid.counts.length, 9);
 assert.ok(grid.counts.every((count) => count >= 2), "all nine cells must meet hard difficulty");
-console.log("Grid logic tests passed: unique players, appearance evidence, and 3x3 club grid.");
+
+assert.equal(context.hasPossibleThree(Array(9).fill(null), 2), true,
+  "an empty board must still have possible winning lines");
+assert.equal(context.hasPossibleThree([0, 1, 0, 0, 1, 1, 1, 0, 0], 2), false,
+  "a blocked full board with no three-in-a-row must be a draw");
+assert.equal(context.hasPossibleThree([0, 0, null, 1, 1, null, 0, 1, null], 2), true,
+  "a board with at least one reachable line must not be declared a draw");
+
+const randomGrid = context.buildRandomCategoryGrid("Zufall", "Zufall", "hard");
+assert.ok(randomGrid, "random categories must still produce a valid grid");
+assert.equal(randomGrid.grid.counts.length, 9);
+assert.ok(randomGrid.grid.counts.every((count) => count >= 2),
+  "every random grid cell must meet the selected minimum solution count");
+
+assert.match(inline, /if\(won\)game\.scores\[owner\]\+\+/,
+  "a point must be awarded only when a grid is won");
+assert.doesNotMatch(inline.match(/function finishMove\([\s\S]*?\n\}/)?.[0] || "", /game\.scores\[owner\]\+\+;/,
+  "correct answers must not award points before the grid is won");
+console.log("Grid logic tests passed: evidence, 3x3 generation, random categories, blocked-grid draws, and round scoring.");
