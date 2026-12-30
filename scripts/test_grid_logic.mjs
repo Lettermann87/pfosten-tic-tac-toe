@@ -17,7 +17,7 @@ assert.ok(categoryStart >= 0 && categoryEnd > categoryStart, "category helpers m
 assert.ok(gridStart >= 0 && gridEnd > gridStart, "grid builders must be present");
 
 const players = [];
-const rows = ["Club A", "Club B", "Club C"];
+const rows = ["TSV 1860 München", "Club B", "Club C"];
 const cols = ["Club D", "Club E", "Club F"];
 let serial = 0;
 for (const row of rows) {
@@ -50,6 +50,7 @@ const context = {
   categoryCache: new WeakMap(),
   Math,
   norm: (value) => (value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/[^a-z0-9]/g, ""),
+  gridClubDiversityOk: () => true,
 };
 vm.createContext(context);
 vm.runInContext(inline.slice(categoryStart, categoryEnd) + inline.slice(gridStart, gridEnd), context);
@@ -67,6 +68,8 @@ assert.equal(grid.cols.length, 3);
 assert.equal(new Set(grid.rows).size, 3, "row clubs must be distinct");
 assert.equal(new Set(grid.cols).size, 3, "column clubs must be distinct");
 assert.ok(grid.rows.every((club) => !grid.cols.includes(club)), "row and column clubs must not overlap");
+assert.ok([...grid.rows, ...grid.cols].includes("TSV 1860 München"),
+  "when a valid 1860 grid exists, the club should be preferred rather than left to random chance");
 assert.equal(grid.counts.length, 9);
 assert.ok(grid.counts.every((count) => count >= 2), "all nine cells must meet hard difficulty");
 
