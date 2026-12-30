@@ -111,7 +111,7 @@ details summary{font-weight:800;color:#d9e7f2}
 <div class="row" style="margin-top:10px"><div><label for="gameDifficulty">Schwierigkeit für das nächste Grid</label><select id="gameDifficulty"><option value="easy">Leicht – mindestens 5 Lösungen je Feld</option><option value="medium">Normal – mindestens 3 Lösungen je Feld</option><option value="hard">Knifflig – mindestens 2 Lösungen je Feld</option><option value="expert">Experte – mindestens 1 Lösung je Feld</option></select></div><button class="secondary" id="restartGame" style="max-width:170px">Neustart</button></div>
 <div class="small">Eine geänderte Schwierigkeit wird beim Neustart übernommen. Der Neustart setzt Punkte und Runde zurück.</div>
 <div class="board" id="board"></div>
-<div class="row" style="margin-top:12px"><input id="answer" list="playerOptions" placeholder="Spielername eingeben …" autocomplete="off"><datalist id="playerOptions"></datalist><button id="submit" style="max-width:130px">Antwort prüfen</button></div>
+<div class="row" style="margin-top:12px"><input id="answer" list="playerOptions" placeholder="Spielername eingeben …" autocomplete="off"><datalist id="playerOptions"></datalist><button id="submit" style="max-width:130px">Antwort prüfen</button><button id="skipTurn" class="secondary" style="max-width:125px">Überspringen</button></div>
 <div class="small" id="selectedCell">Wähle zuerst ein freies Feld.</div><div id="status" class="status" aria-live="polite"></div>
 <button class="secondary hidden" id="back">Zurück zur Spielauswahl</button>
 </section>
@@ -294,7 +294,7 @@ function axisHeader(key,value){const h=document.createElement("div");h.className
 function clubLogo(value){for(const p of players){if(p.team?.name===value&&p.team.logo)return p.team.logo;for(const x of (p.league_stats||[])){if(x.team?.name===value&&x.team.logo)return x.team.logo}}return ""}
 function render(){const [a,b]=game.axes;$("scoreboard").innerHTML=game.names.map((name,i)=>'<div class="player '+(i===game.turn?'active':'')+'" style="--pc:var(--p'+i+')"><b><span class="player-dot"></span>'+escapeHtml(name)+'</b><div class="score">'+game.scores[i]+' Punkt(e)</div></div>').join("");
 $("turn").textContent="Am Zug: "+game.names[game.turn];$("board").innerHTML="";
-$("answer").disabled=game.vsComputer&&game.turn===1;$("submit").disabled=game.vsComputer&&game.turn===1;
+$("answer").disabled=game.vsComputer&&game.turn===1;$("submit").disabled=game.vsComputer&&game.turn===1;$("skipTurn").disabled=game.finished||(game.vsComputer&&game.turn===1);
 const corner=document.createElement("div");corner.className="axis-head corner";corner.innerHTML='<span>SPIELFELD</span><span class="axis-name">'+escapeHtml(a)+' × '+escapeHtml(b)+'</span>';$("board").append(corner);
 for(let c=0;c<3;c++)$("board").append(axisHeader(b,game.cols[c]));
 for(let r=0;r<3;r++){$("board").append(axisHeader(a,game.rows[r]));
@@ -315,6 +315,20 @@ if(won||full){game.finished=true;render();$("status").textContent=won?game.names
 game.turn=(owner+1)%game.names.length;render();
 if(game.vsComputer&&game.turn===1){$("status").textContent="Der Computer überlegt …";setTimeout(computerMove,650)}
 else $("status").textContent="Richtig! "+p.name+" passt in dieses Feld."
+}
+function skipTurn(){
+ if(!game||game.finished)return;
+ if(game.vsComputer&&game.turn===1)return;
+ const skippedBy=game.names[game.turn];
+ selected=-1;
+ $("answer").value="";
+ game.turn=(game.turn+1)%game.names.length;
+ render();
+ $("status").textContent=skippedBy+" überspringt den Zug. Das Feld bleibt frei. Jetzt ist "+game.names[game.turn]+" dran.";
+ if(game.vsComputer&&game.turn===1){
+  $("status").textContent+=" Der Computer ist dran …";
+  setTimeout(computerMove,650);
+ }
 }
 function submit(){if(game.finished)return;if(game.vsComputer&&game.turn===1)return;if(selected<0){$("status").textContent="Bitte zuerst ein Feld auswählen.";return}if(game.cells[selected])return;
 const name=$("answer").value.trim(),matches=players.filter(x=>norm(x.name)===norm(name)||norm((x.firstname||"")+" "+(x.lastname||""))===norm(name));
@@ -412,5 +426,5 @@ async function load(){
     $("dbInfo").textContent="Ladefehler: "+(e?.message||String(e));
   }
 }
-$("gridPreset").onchange=()=>{if($("gridPreset").value==="titles-clubs"){$("difficulty").value="expert";$("axisA").value="Verein";$("axisB").value="Titel"}};$("playerCount").onchange=makeNames;$("opponentMode").onchange=()=>{const ai=$("opponentMode").value==="computer";$("playerCount").disabled=ai;$("nameFields").classList.toggle("hidden",ai);$("humanName").parentElement.classList.toggle("hidden",!ai)};$("opponentMode").onchange();$("start").onclick=startGame;$("submit").onclick=submit;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});$("answer").addEventListener("input",()=>{clearTimeout(suggestionTimer);suggestionTimer=setTimeout(updatePlayerOptions,120)});$("newRound").onclick=()=>{round++;newRound();};$("restartGame").onclick=()=>{if(!game)return;const chosen=$("gameDifficulty").value;$("difficulty").value=chosen;game.scores=Array(game.names.length).fill(0);round=1;roundWins=[];newRound();$("status").textContent="Neustart: Punkte zurückgesetzt. Schwierigkeit: "+$("gameDifficulty").selectedOptions[0].textContent;};$("back").onclick=backAction;makeNames();setupAxes();load();
+$("gridPreset").onchange=()=>{if($("gridPreset").value==="titles-clubs"){$("difficulty").value="expert";$("axisA").value="Verein";$("axisB").value="Titel"}};$("playerCount").onchange=makeNames;$("opponentMode").onchange=()=>{const ai=$("opponentMode").value==="computer";$("playerCount").disabled=ai;$("nameFields").classList.toggle("hidden",ai);$("humanName").parentElement.classList.toggle("hidden",!ai)};$("opponentMode").onchange();$("start").onclick=startGame;$("submit").onclick=submit;$("skipTurn").onclick=skipTurn;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});$("answer").addEventListener("input",()=>{clearTimeout(suggestionTimer);suggestionTimer=setTimeout(updatePlayerOptions,120)});$("newRound").onclick=()=>{round++;newRound();};$("restartGame").onclick=()=>{if(!game)return;const chosen=$("gameDifficulty").value;$("difficulty").value=chosen;game.scores=Array(game.names.length).fill(0);round=1;roundWins=[];newRound();$("status").textContent="Neustart: Punkte zurückgesetzt. Schwierigkeit: "+$("gameDifficulty").selectedOptions[0].textContent;};$("back").onclick=backAction;makeNames();setupAxes();load();
 </script></body></html>
