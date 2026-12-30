@@ -331,7 +331,7 @@ function skipTurn(){
  }
 }
 function submit(){if(game.finished)return;if(game.vsComputer&&game.turn===1)return;if(selected<0){$("status").textContent="Bitte zuerst ein Feld auswählen.";return}if(game.cells[selected])return;
-const name=$("answer").value.trim(),matches=players.filter(x=>norm(x.name)===norm(name)||norm((x.firstname||"")+" "+(x.lastname||""))===norm(name));
+const name=$("answer").value.trim(),typed=norm(name),matches=players.filter(x=>norm(x.name)===typed||norm((x.firstname||"")+" "+(x.lastname||""))===typed||norm(x.lastname||"")===typed||norm(String(x.name||"").trim().split(/\s+/).slice(-1)[0])===typed);
 if(!matches.length){wrongAnswer("Spieler nicht in der Datenbank gefunden.");return}
 const r=Math.floor(selected/3),c=selected%3,a=game.axes[0],b=game.axes[1];
 const p=matches.find(x=>!used.has(playerKey(x))&&hasCategory(x,a,game.rows[r])&&hasCategory(x,b,game.cols[c]));
