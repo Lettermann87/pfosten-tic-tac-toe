@@ -221,7 +221,7 @@ def main() -> None:
                     unique_teams[item["team_id"]] = item["team"]
                 league_stats = [{
                     "league": {"id": None, "name": item["competition"], "country": None, "season": item["season"]},
-                    "team": {"id": item["team_id"], "name": item["team"], "logo": None},
+                    "team": {"id": item["team_id"], "name": item["team"], "country": teams.get(item["team_id"], {}).get("country"), "logo": None},
                     "statistics": {"appearances": item["appearances"], "position": None},
                     "season": item["season"], "source": item["source"],
                     "starts": item["starts"], "minutes": item["minutes"], "goals": item["goals"]
