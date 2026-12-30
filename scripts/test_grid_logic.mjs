@@ -44,11 +44,14 @@ players.push({
   squad_memberships: [{ team: "Club A" }, { team: "Club D" }],
 });
 
+let randomCalls = 0;
+const testMath = Object.create(Math);
+testMath.random = () => randomCalls++ === 0 ? 0.1 : 0.5;
 const context = {
   players,
   categories: ["Verein", "Titel", "Nationalität", "Position", "Liga"],
   categoryCache: new WeakMap(),
-  Math,
+  Math: testMath,
   norm: (value) => (value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/[^a-z0-9]/g, ""),
   gridClubDiversityOk: () => true,
 };
