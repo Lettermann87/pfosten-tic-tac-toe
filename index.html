@@ -115,6 +115,18 @@ details summary{font-weight:800;color:#d9e7f2}
 <div class="small" id="selectedCell">Wähle zuerst ein freies Feld.</div><div id="status" class="status" aria-live="polite"></div>
 <button class="secondary hidden" id="back">Zurück zur Spielauswahl</button>
 </section>
+<section class="panel" id="feedbackPanel">
+<h2>💬 Feedback & Fehler melden</h2>
+<p class="small">Ist etwas falsch, hängt das Spiel oder hast du eine Idee? Schick uns direkt aus dem Spiel eine Rückmeldung. Es öffnet sich GitHub mit einem vorbereiteten Bericht; du kannst ihn dort prüfen und absenden.</p>
+<label for="feedbackType">Worum geht es?</label>
+<select id="feedbackType"><option value="Fehler">Fehler im Spiel</option><option value="Falsche Spielerlösung">Spieler / Vereinszuordnung stimmt nicht</option><option value="Verbesserung">Verbesserungsvorschlag</option><option value="Datenbank">Fehlender Spieler / Verein</option></select>
+<label for="feedbackText">Deine Nachricht</label>
+<textarea id="feedbackText" rows="4" maxlength="3000" placeholder="Was ist passiert? Was sollte stattdessen passieren?"></textarea>
+<label for="feedbackPlayer">Betroffener Spieler oder Verein (optional)</label>
+<input id="feedbackPlayer" maxlength="100" placeholder="z. B. Philipp Max, PSV Eindhoven">
+<button id="sendFeedback" type="button">Bericht vorbereiten</button>
+<div class="small" id="feedbackStatus" aria-live="polite"></div>
+</section>
 <section class="panel"><details><summary>Datenbank & Hinweise</summary><p id="dbInfo">Die Spielerdaten werden geladen.</p><p class="small">Spielerdaten und Pflichtspiel-Einsätze: 11footy (CC BY-NC 4.0, nur nicht-kommerzielle Nutzung, Namensnennung erforderlich) plus erhaltener Altbestand. Titel- und historische Vereinsnachweise werden separat mit Quellen aus DFB, UEFA, FIFA und Vereinen geprüft. Kaderzugehörigkeit allein zählt nicht als Einsatz. API-Football wird nicht verwendet. <a href="https://github.com/fm-devlab/11footy-dataset" target="_blank" rel="noopener">11footy-Datenquelle</a>.</p></details></section>
 </main>
 <script>
@@ -453,5 +465,28 @@ async function load(){
     $("dbInfo").textContent="Ladefehler: "+(e?.message||String(e));
   }
 }
-$("gridPreset").onchange=()=>{if($("gridPreset").value==="titles-clubs"){$("difficulty").value="expert";$("axisA").value="Verein";$("axisB").value="Titel"}};$("playerCount").onchange=makeNames;$("opponentMode").onchange=()=>{const ai=$("opponentMode").value==="computer";$("playerCount").disabled=ai;$("nameFields").classList.toggle("hidden",ai);$("humanName").parentElement.classList.toggle("hidden",!ai)};$("opponentMode").onchange();$("start").onclick=startGame;$("submit").onclick=submit;$("skipTurn").onclick=skipTurn;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});$("answer").addEventListener("input",()=>{clearTimeout(suggestionTimer);suggestionTimer=setTimeout(updatePlayerOptions,120)});$("newRound").onclick=()=>{round++;newRound();};$("restartGame").onclick=()=>{if(!game)return;const chosen=$("gameDifficulty").value;$("difficulty").value=chosen;game.scores=Array(game.names.length).fill(0);round=1;roundWins=[];newRound();$("status").textContent="Neustart: Punkte zurückgesetzt. Schwierigkeit: "+$("gameDifficulty").selectedOptions[0].textContent;};$("back").onclick=backAction;makeNames();setupAxes();load();
+$("gridPreset").onchange=()=>{if($("gridPreset").value==="titles-clubs"){$("difficulty").value="expert";$("axisA").value="Verein";$("axisB").value="Titel"}};$("playerCount").onchange=makeNames;$("opponentMode").onchange=()=>{const ai=$("opponentMode").value==="computer";$("playerCount").disabled=ai;$("nameFields").classList.toggle("hidden",ai);$("humanName").parentElement.classList.toggle("hidden",!ai)};$("opponentMode").onchange();$("start").onclick=startGame;$("submit").onclick=submit;$("skipTurn").onclick=skipTurn;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});$("answer").addEventListener("input",()=>{clearTimeout(suggestionTimer);suggestionTimer=setTimeout(updatePlayerOptions,120)});$("newRound").onclick=()=>{round++;newRound();};$("restartGame").onclick=()=>{if(!game)return;const chosen=$("gameDifficulty").value;$("difficulty").value=chosen;game.scores=Array(game.names.length).fill(0);round=1;roundWins=[];newRound();$("status").textContent="Neustart: Punkte zurückgesetzt. Schwierigkeit: "+$("gameDifficulty").selectedOptions[0].textContent;};$("back").onclick=backAction;
+$("sendFeedback").onclick=()=>{
+ const message=$("feedbackText").value.trim();
+ if(!message){$("feedbackStatus").textContent="Bitte beschreibe kurz dein Problem oder deinen Vorschlag.";return}
+ const kind=$("feedbackType").value;
+ const player=$("feedbackPlayer").value.trim();
+ const context=[
+  "Art: "+kind,
+  "Nachricht: "+message,
+  player?"Spieler/Verein: "+player:"",
+  "Spieler in Datenbank: "+players.length,
+  game?"Spielmodus: "+(game.vsComputer?"gegen Computer":"mehrere Spieler"):"Spielmodus: noch nicht gestartet",
+  game?"Schwierigkeit: "+$("difficulty").value:"",
+  game?"Kategorien: "+game.axes.join(" × "):"",
+  game?"Zeilen: "+(game.rows||[]).join(", "):"",
+  game?"Spalten: "+(game.cols||[]).join(", "):"",
+  "Browser: "+navigator.userAgent
+ ].filter(Boolean).join("\n");
+ const title="[Spiel-Feedback] "+kind;
+ const url="https://github.com/Lettermann87/pfosten-tic-tac-toe/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(context);
+ $("feedbackStatus").textContent="GitHub wird geöffnet. Bitte prüfe den Bericht und sende ihn dort ab.";
+ window.open(url,"_blank","noopener");
+};
+makeNames();setupAxes();load();
 </script></body></html>
