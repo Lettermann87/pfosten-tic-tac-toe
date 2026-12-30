@@ -83,8 +83,9 @@ assert.equal(randomGrid.grid.counts.length, 9);
 assert.ok(randomGrid.grid.counts.every((count) => count >= 2),
   "every random grid cell must meet the selected minimum solution count");
 
-assert.match(inline, /if\(won\)game\.scores\[owner\]\+\+/,
+const finishMoveSource = inline.match(/function finishMove\([\s\S]*?\n\}/)?.[0] || "";
+assert.match(finishMoveSource, /if\(won\)game\.scores\[owner\]\+\+/,
   "a point must be awarded only when a grid is won");
-assert.doesNotMatch(inline.match(/function finishMove\([\s\S]*?\n\}/)?.[0] || "", /game\.scores\[owner\]\+\+;/,
-  "correct answers must not award points before the grid is won");
+assert.equal((finishMoveSource.match(/game\.scores\[owner\]\+\+/g) || []).length, 1,
+  "one winning grid must award exactly one point, not one point per correct answer");
 console.log("Grid logic tests passed: evidence, 3x3 generation, random categories, blocked-grid draws, and round scoring.");
