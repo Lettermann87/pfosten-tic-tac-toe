@@ -1,0 +1,28 @@
+{
+  "source": "Manually verified competitive club appearances",
+  "updated_at": "2026-12-30",
+  "attribution": "Official club sources: PSV Eindhoven and Eintracht Frankfurt",
+  "players": [
+    {
+      "name": "Philipp Max",
+      "clubs": [
+        {
+          "club_name": "PSV Eindhoven",
+          "appearance_count": 117,
+          "from": "2020",
+          "to": "2023",
+          "source": "PSV official club profile/transfer announcement",
+          "source_url": "https://www.psv.nl/en/news"
+        },
+        {
+          "club_name": "Eintracht Frankfurt",
+          "appearance_count": 42,
+          "from": "2023",
+          "to": "2024",
+          "source": "Eintracht Frankfurt official transfer announcement",
+          "source_url": "https://www.eintracht.de/news/"
+        }
+      ]
+    }
+  ]
+}
