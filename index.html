@@ -270,9 +270,9 @@ function buildValidGrid(a,b,difficulty,realism=true){
   const adjacent=new Map(),reverse=new Map();
   for(const x of rowValues){adjacent.set(x,new Set());reverse.set(x,new Set())}
   for(const [key,identities] of lookup){if(identities.size<min||identities.size>max)continue;const [x,y]=JSON.parse(key);if(x===y||!adjacent.has(x)||!adjacent.has(y))continue;adjacent.get(x).add(y);reverse.get(y).add(x)}
-  const featured1860=rowValues.find(v=>norm(v)==="tsv1860munchen");
+  const featured1860=rowValues.find(v=>norm(v)==="tsv1860munchen"),prefer1860=!!featured1860&&Math.random()<0.25;
   for(let attempt=0;attempt<5000;attempt++){
-   const first=(featured1860&&attempt<1200)?featured1860:rowValues[Math.floor(Math.random()*rowValues.length)],second=rowValues[Math.floor(Math.random()*rowValues.length)];if(first===second)continue;
+   const first=(prefer1860&&attempt<1200)?featured1860:rowValues[Math.floor(Math.random()*rowValues.length)],second=rowValues[Math.floor(Math.random()*rowValues.length)];if(first===second)continue;
    const common=[...adjacent.get(first)].filter(y=>y!==second&&adjacent.get(second).has(y));if(common.length<3)continue;
    const thirdCounts=new Map();for(const col of common)for(const candidate of reverse.get(col)){if(candidate!==first&&candidate!==second)thirdCounts.set(candidate,(thirdCounts.get(candidate)||0)+1)}
    for(const [third,count] of thirdCounts){if(count<3)continue;const cols=random3(common.filter(y=>adjacent.get(third).has(y)));if(cols.length===3){const rows=[first,second,third];if(!gridClubDiversityOk(rows,cols,a,b))continue;return {rows,cols,counts:rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))?.size||0))}}}
@@ -281,12 +281,13 @@ function buildValidGrid(a,b,difficulty,realism=true){
  // Zufällige Dreiergruppen prüfen, ohne bei hunderten Vereinen alle Kombinationen kubisch zu durchlaufen.
  const featuredRow1860=a==="Verein"?rowValues.find(v=>norm(v)==="tsv1860munchen"):null;
  const featuredCol1860=b==="Verein"?colValues.find(v=>norm(v)==="tsv1860munchen"):null;
+ const preferRow1860=!!featuredRow1860&&Math.random()<0.25,preferCol1860=!!featuredCol1860&&Math.random()<0.25;
  for(let attempt=0;attempt<4000;attempt++){
-  const rows=featuredRow1860&&attempt<1200?[featuredRow1860]:[];
+  const rows=preferRow1860&&attempt<1200?[featuredRow1860]:[];
   while(rows.length<3){const v=rowValues[Math.floor(Math.random()*rowValues.length)];if(!rows.includes(v))rows.push(v)}
   const eligible=colValues.filter(y=>(a!==b||!rows.includes(y))&&rows.every(x=>{const n=lookup.get(JSON.stringify([x,y]))?.size||0;return n>=min&&n<=max}));
   if(eligible.length>=3){
-   const cols=featuredCol1860&&attempt<1200&&eligible.includes(featuredCol1860)
+   const cols=preferCol1860&&attempt<1200&&eligible.includes(featuredCol1860)
     ?[featuredCol1860,...random3(eligible.filter(v=>v!==featuredCol1860)).slice(0,2)]
     :random3(eligible);
    if(!gridClubDiversityOk(rows,cols,a,b))continue;
