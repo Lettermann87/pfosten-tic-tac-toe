@@ -8,6 +8,9 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "manifest.webmanifest"
+      - "service-worker.js"
+      - "icon.svg"
       - "data/players.json"
       - "data/players.json.gz"
       - "data/players-manifest.json"
