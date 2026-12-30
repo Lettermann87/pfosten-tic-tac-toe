@@ -106,7 +106,7 @@ details summary{font-weight:800;color:#d9e7f2}
 <button id="start">Spiel starten</button><div id="setupStatus" class="status" aria-live="polite"></div><div class="small" style="margin-top:9px">Jedes Feld verlangt einen Spieler, der beide angezeigten Kriterien erfüllt. Ein Spieler darf pro Runde nur einmal verwendet werden.</div>
 </section>
 <section class="panel hidden" id="game">
-<div class="players" id="scoreboard"></div>
+<div class="players" id="scoreboard"></div><div class="small">Wertung: Grid-Sieg = 1 Punkt · Unentschieden = 0 Punkte. Ein Grid endet auch, wenn keine Dreierreihe mehr möglich ist.</div>
 <div class="row" style="margin-top:12px"><div><b id="turn"></b><div class="small" id="roundLabel"></div></div><button class="secondary" id="newRound" style="max-width:150px">Neue Runde</button></div>
 <div class="row" style="margin-top:10px"><div><label for="gameDifficulty">Schwierigkeit für das nächste Grid</label><select id="gameDifficulty"><option value="easy">Leicht – mindestens 5 Lösungen je Feld</option><option value="medium">Normal – mindestens 3 Lösungen je Feld</option><option value="hard">Knifflig – mindestens 2 Lösungen je Feld</option><option value="expert">Experte – mindestens 1 Lösung je Feld</option></select></div><button class="secondary" id="restartGame" style="max-width:170px">Neustart</button></div>
 <div class="small">Eine geänderte Schwierigkeit wird beim Neustart übernommen. Der Neustart setzt Punkte und Runde zurück.</div>
@@ -233,7 +233,7 @@ function gridClubDiversityOk(rows,cols,a,b){
 function random3(arr){if(arr.length<3)return arr;const copy=[...arr];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy.slice(0,3)}
 function makeNames(){const n=+$("playerCount").value; $("nameFields").innerHTML="";for(let i=0;i<n;i++){const wrap=document.createElement("div");wrap.innerHTML='<label>Spieler '+(i+1)+'</label><input id="pname'+i+'" value="Spieler '+(i+1)+'" maxlength="24">';$("nameFields").append(wrap)}}
 function setupAxes(){
-const keys=categories;
+const keys=[...categories,"Zufall"];
 for(const id of ["axisA","axisB"]){$(id).innerHTML=keys.map(k=>'<option>'+k+'</option>').join("")}
 $("axisA").value="Verein";
 $("axisB").value="Verein";
@@ -291,9 +291,50 @@ function buildValidGrid(a,b,difficulty,realism=true){
  }
  return null;
 }
+
+function shuffleValues(items){
+ const copy=[...items];
+ for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
+ return copy;
+}
+function buildRandomCategoryGrid(a,b,difficulty){
+ let pairs=[];
+ if(a==="Zufall"&&b==="Zufall"){
+  // Verein × Verein is deliberately weighted most heavily; the other
+  // combinations keep casual friend rounds varied without becoming arbitrary.
+  pairs.push(...Array(12).fill(["Verein","Verein"]));
+  for(let i=0;i<24;i++){
+   const x=categories[Math.floor(Math.random()*categories.length)];
+   const y=categories[Math.floor(Math.random()*categories.length)];
+   pairs.push([x,y]);
+  }
+ }else if(a==="Zufall"){
+  pairs=categories.map(x=>[x,b]);
+ }else if(b==="Zufall"){
+  pairs=categories.map(y=>[a,y]);
+ }else{
+  return null;
+ }
+ pairs=shuffleValues(pairs);
+ for(const relaxed of [false,true]){
+  for(const [x,y] of pairs){
+   const grid=buildValidGrid(x,y,difficulty,!relaxed);
+   if(grid)return {a:x,b:y,grid,relaxed};
+  }
+ }
+ return null;
+}
+function hasPossibleThree(owners,playerCount){
+ const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ for(let owner=0;owner<playerCount;owner++){
+  if(lines.some(line=>line.every(i=>owners[i]===null||owners[i]===owner)))return true;
+ }
+ return false;
+}
+
 function newRound(){selected=-1;used=new Set();$("answer").value="";$("status").textContent="Prüfe ein neues Grid …";$("back").classList.add("hidden");
 if($("gameDifficulty")&&game){$("difficulty").value=$("gameDifficulty").value;}
-let [a,b]=game.axes;const difficulty=$("difficulty").value,fixedRows=["TSV 1860 München","SV Werder Bremen","FC Bayern München"],fixedCols=["Weltmeister","Champions-League-Sieger","WM-Torschützenkönig"];let grid=game.preset==="titles-clubs"?buildFixedGrid(fixedRows,fixedCols,difficulty,true):buildValidGrid(a,b,difficulty,true);let fallbackNote="";if(!grid){grid=game.preset==="titles-clubs"?buildFixedGrid(fixedRows,fixedCols,difficulty,false):buildValidGrid(a,b,difficulty,false);if(grid)fallbackNote="Die Datenlage erlaubt kein ideales Lösungsband für diese Stufe. Das Grid nutzt die nächstpassende gültige Auswahl.";}if(game.preset==="titles-clubs"){a="Verein";b="Titel";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;}
+let [a,b]=game.axes;const difficulty=$("difficulty").value,fixedRows=["TSV 1860 München","SV Werder Bremen","FC Bayern München"],fixedCols=["Weltmeister","Champions-League-Sieger","WM-Torschützenkönig"];let grid=null,fallbackNote="";const randomCategory=a==="Zufall"||b==="Zufall";if(game.preset==="titles-clubs"){grid=buildFixedGrid(fixedRows,fixedCols,difficulty,true)||buildFixedGrid(fixedRows,fixedCols,difficulty,false);if(grid)fallbackNote="Die feste Titel-Vereins-Vorlage wird verwendet.";}else if(randomCategory){const picked=buildRandomCategoryGrid(a,b,difficulty);if(picked){a=picked.a;b=picked.b;grid=picked.grid;game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;if(picked.relaxed)fallbackNote="Zufall: gültiges Grid gefunden; die Lösungszahlen liegen außerhalb des bevorzugten Schwierigkeitsbands.";else fallbackNote="Zufall: neue Kombination "+a+" × "+b+" wurde geprüft."}}else{grid=buildValidGrid(a,b,difficulty,true);if(!grid){grid=buildValidGrid(a,b,difficulty,false);if(grid)fallbackNote="Die Datenlage erlaubt kein ideales Lösungsband für diese Stufe. Das Grid nutzt die nächstpassende gültige Auswahl."}}if(game.preset==="titles-clubs"){a="Verein";b="Titel";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;}
 if(!grid && !(a==="Verein"&&b==="Verein") && a!=="Titel" && b!=="Titel"){
  const alternatives=$("difficulty").value==="easy"?[["Position","Liga"],["Nationalität","Position"],["Verein","Nationalität"]]:[["Nationalität","Position"],["Position","Liga"],["Verein","Nationalität"]];
  for(const pair of alternatives){const candidate=buildValidGrid(pair[0],pair[1],$("difficulty").value);if(candidate){a=pair[0];b=pair[1];grid=candidate;fallbackNote="Für die gewählten Kategorien gab es nicht genügend passende Kombinationen. Das Spiel hat automatisch ein gültiges Grid mit "+a+" × "+b+" erstellt.";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;break}}
@@ -320,10 +361,10 @@ function escapeAttr(s){return escapeHtml(s)}
 function winningLines(){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]}
 function wrongAnswer(message){$("answer").value="";selected=-1;game.turn=(game.turn+1)%game.names.length;render();$("status").textContent=message+" Zug geht an "+game.names[game.turn]+".";if(game.vsComputer&&game.turn===1){$("status").textContent+=" Der Computer ist dran …";setTimeout(computerMove,650)}}
 function finishMove(p,owner,cellIndex){
-game.cells[cellIndex]=p.name;game.cellPhotos[cellIndex]=p.photo||"";game.owners[cellIndex]=owner;used.add(playerKey(p));game.scores[owner]++;
-const won=winningLines().some(line=>line.every(i=>game.owners[i]===owner)),full=game.cells.every(Boolean);
+game.cells[cellIndex]=p.name;game.cellPhotos[cellIndex]=p.photo||"";game.owners[cellIndex]=owner;used.add(playerKey(p));
+const won=winningLines().some(line=>line.every(i=>game.owners[i]===owner)),full=game.cells.every(Boolean),blocked=!won&&!hasPossibleThree(game.owners,game.names.length);
 selected=-1;$("answer").value="";
-if(won||full){game.finished=true;render();$("status").textContent=won?game.names[owner]+" gewinnt mit drei Feldern in einer Reihe!":"Unentschieden – das Spielfeld ist voll.";$("back").classList.remove("hidden");$("back").textContent=game.mode==="series"&&round<3?"Nächste Runde":"Zur Spielauswahl";return}
+if(won||full||blocked){game.finished=true;if(won)game.scores[owner]++;render();$("status").textContent=won?game.names[owner]+" gewinnt das Grid und erhält 1 Punkt!":(blocked?"Unentschieden – keine Dreierreihe ist mehr möglich.":"Unentschieden – das Spielfeld ist voll. Nochmal gibt es keine Punkte.");$("back").classList.remove("hidden");$("back").textContent=game.mode==="series"&&round<3?"Nächste Runde":"Zur Spielauswahl";return}
 game.turn=(owner+1)%game.names.length;render();
 if(game.vsComputer&&game.turn===1){$("status").textContent="Der Computer überlegt …";setTimeout(computerMove,650)}
 else $("status").textContent="Richtig! "+p.name+" passt in dieses Feld."
