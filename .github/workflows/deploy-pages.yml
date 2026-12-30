@@ -11,6 +11,7 @@ on:
       - "manifest.webmanifest"
       - "service-worker.js"
       - "icon.svg"
+      - "icon-180.png"
       - "data/players.json"
       - "data/players.json.gz"
       - "data/players-manifest.json"
