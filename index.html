@@ -382,6 +382,33 @@ async function load(){
     }
     if(players.length!==Number(data.players_count||players.length))throw Error("Datenbank unvollständig: "+players.length+" von "+data.players_count+" Spielern geladen.");
     const playerIndex=new Map(players.map(p=>[norm(p.name),p]));
+    // Small, source-cited corrections for verified career appearances missing
+    // from the bulk datasets. Merge by normalized name; never create duplicates.
+    try{
+      const mr=await fetch("./data/manual-verified-appearances.json",{cache:"no-store"});
+      if(mr.ok){
+        const manual=await mr.json();
+        for(const entry of (manual.players||[])){
+          const key=norm(entry.name);
+          let p=playerIndex.get(key);
+          if(!p){
+            p={id:"manual:"+key,name:entry.name,statistics:{},league_stats:[],club_spells:[]};
+            players.push(p);playerIndex.set(key,p);
+          }
+          p.club_spells=p.club_spells||[];
+          for(const club of (entry.clubs||[])){
+            const exists=p.club_spells.some(x=>norm(x.club_name)===norm(club.club_name)&&x.source==="manual verified official club source");
+            if(!exists)p.club_spells.push({
+              club_name:club.club_name,from:club.from,to:club.to,
+              appearance_count:Number(club.appearance_count),
+              evidence_type:"competitive_appearances",
+              source:"manual verified official club source",verified:true,
+              source_url:club.source_url
+            });
+          }
+        }
+      }
+    }catch(e){console.warn("Manuell belegte Vereinsstationen konnten nicht geladen werden",e)}
     try{
       const ar=await fetch("./data/achievements.json",{cache:"no-store"});
       if(ar.ok){
