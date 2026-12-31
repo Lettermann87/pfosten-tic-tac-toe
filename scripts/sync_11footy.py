@@ -13,6 +13,7 @@ import json
 import lzma
 import sqlite3
 import urllib.request
+import urllib.error
 from pathlib import Path
 
 OUT = Path("data/players.json")
@@ -22,12 +23,21 @@ ASSET_NAME = "11footy.db.xz"
 
 def get_asset_url() -> tuple[str, str]:
     req = urllib.request.Request(RELEASE_API, headers={"Accept": "application/vnd.github+json", "User-Agent": "pfosten-tic-tac-toe"})
-    with urllib.request.urlopen(req, timeout=60) as response:
-        release = json.load(response)
-    asset = next((a for a in release.get("assets", []) if a.get("name") == ASSET_NAME), None)
-    if not asset:
-        raise RuntimeError(f"Latest release has no {ASSET_NAME} asset")
-    return asset["browser_download_url"], release.get("tag_name", "unknown")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as response:
+            release = json.load(response)
+        asset = next((a for a in release.get("assets", []) if a.get("name") == ASSET_NAME), None)
+        if not asset:
+            raise RuntimeError(f"Latest release has no {ASSET_NAME} asset")
+        return asset["browser_download_url"], release.get("tag_name", "unknown")
+    except urllib.error.HTTPError as exc:
+        if exc.code != 403:
+            raise
+        # GitHub's unauthenticated API quota can be exhausted on shared runners.
+        # The releases/latest/download endpoint redirects to the current asset
+        # without requiring the rate-limited REST API.
+        print("GitHub API rate limit reached; using latest-release download redirect.", flush=True)
+        return "https://github.com/fm-devlab/11footy-dataset/releases/latest/download/11footy.db.xz", "latest-release-redirect"
 
 
 def download(url: str, dest: Path) -> None:
