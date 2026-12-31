@@ -118,7 +118,7 @@ def main() -> None:
                     "team": team["name"], "team_id": team_id,
                     "competition": comp["name"], "competition_code": comp["code"],
                     "season": season["name"] or str(season["season"]),
-                    "season_year": season["season"],
+                    "season_year": season["season"], "season_id": int(row["season_id"]),
                     "appearances": appearances, "starts": int(row["starts"] or 0),
                     "minutes": int(row["minutes"] or 0), "goals": int(row["goals"] or 0),
                     "source": "11footy player_season_totals"
