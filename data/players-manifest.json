@@ -1,5 +1,5 @@
 {
-  "source": "Legacy snapshot + Wikidata (CC0)",
+  "source": "Legacy snapshot + Wikidata (CC0) + 11footy (CC BY-NC 4.0)",
   "season": 2024,
   "updated_at": "2026-12-25T23:31:53.996432+00:00",
   "leagues_requested": [
@@ -76,14 +76,15 @@
   "wikidata_career_clubs_added": 0,
   "elevenfooty": {
     "release": "11footy-2026-11-10",
-    "imported_at": "2026-12-30T23:54:26.601362+00:00",
+    "imported_at": "2026-12-31T08:51:46.646283+00:00",
     "players_added": 0,
     "players_updated": 58437,
     "appearance_records": 191093,
+    "match_player_fallback_records": 0,
     "national_tournament_appearance_records": 6075,
     "license": "CC BY-NC 4.0",
     "attribution": "11footy",
-    "coverage_note": "Club and senior national-team World Cup/EURO appearance totals are stored separately; only positive competitive appearances qualify as game answers. Squad memberships do not qualify."
+    "coverage_note": "Club and senior national-team World Cup/EURO appearance totals are stored separately. Positive competitive appearances qualify; match_players fills missing season totals only when minutes_played > 0. Unused bench and squad memberships do not qualify."
   },
   "chunk_count": 30,
   "chunk_size": 2000,
