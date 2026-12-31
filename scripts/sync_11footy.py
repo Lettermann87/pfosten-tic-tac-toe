@@ -259,7 +259,7 @@ def main() -> None:
             for pid, person in players.items():
                 stats = by_player.get(pid, [])
                 member_rows = memberships.get(pid, [])
-                if not stats and not member_rows and not national_by_player.get(pid):
+                if not stats and not national_by_player.get(pid):
                     continue
                 external_id = f"11footy:{pid}"
                 target = (legacy_by_external_id.get(external_id)
