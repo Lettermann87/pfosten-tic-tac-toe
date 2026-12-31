@@ -124,6 +124,52 @@ def main() -> None:
                     "source": "11footy player_season_totals"
                 })
 
+            # Fill gaps in season totals from actual match participation.
+            # A player counts only with positive minutes played; unused bench
+            # entries (on_bench=1, minutes_played=0) are deliberately excluded.
+            # Existing player-season-team totals remain authoritative and are
+            # never double-counted.
+            match_rows = con.execute("""
+                SELECT mp.player_id,mp.team_id,s.season_id,s.season,s.name AS season_name,
+                       c.competition_id,c.code AS competition_code,c.name AS competition_name,
+                       COUNT(DISTINCT mp.match_id) AS appearances,
+                       SUM(COALESCE(mp.minutes_played,0)) AS minutes
+                FROM match_players mp
+                JOIN matches m ON m.match_id=mp.match_id
+                JOIN seasons s ON s.season_id=m.season_id
+                JOIN competitions c ON c.competition_id=s.competition_id
+                WHERE COALESCE(mp.minutes_played,0)>0
+                GROUP BY mp.player_id,mp.team_id,s.season_id,s.season,s.name,
+                         c.competition_id,c.code,c.name
+                ORDER BY mp.player_id,s.season,mp.team_id
+            """).fetchall()
+            match_fallback_records = 0
+            for row in match_rows:
+                pid, tid = int(row["player_id"]), int(row["team_id"])
+                team = teams.get(tid)
+                if not team or team.get("kind") != "club":
+                    continue
+                season_id = int(row["season_id"])
+                already_covered = any(
+                    int(item.get("team_id") or -1) == tid
+                    and str(item.get("season_id")) == str(season_id)
+                    for item in by_player.get(pid, [])
+                )
+                if already_covered:
+                    continue
+                by_player.setdefault(pid, []).append({
+                    "team": team["name"], "team_id": tid,
+                    "competition": row["competition_name"],
+                    "competition_code": row["competition_code"],
+                    "season": row["season_name"] or str(row["season"]),
+                    "season_year": row["season"],
+                    "season_id": season_id,
+                    "appearances": int(row["appearances"] or 0),
+                    "starts": 0, "minutes": int(row["minutes"] or 0), "goals": 0,
+                    "source": "11footy match_players (positive minutes)"
+                })
+                match_fallback_records += 1
+
             # National-team finals: only positive appearances in the
             # FIFA World Cup (WC) and UEFA EURO (EURO) count. Squad membership
             # or unused bench presence is not sufficient.
@@ -354,10 +400,11 @@ def main() -> None:
                 "players_added": len(additions),
                 "players_updated": updated_existing,
                 "appearance_records": sum(len(by_player.get(pid, [])) for pid in players),
+                "match_player_fallback_records": match_fallback_records,
                 "national_tournament_appearance_records": sum(len(national_by_player.get(pid, [])) for pid in players),
                 "license": "CC BY-NC 4.0",
                 "attribution": "11footy",
-                "coverage_note": "Club and senior national-team World Cup/EURO appearance totals are stored separately; only positive competitive appearances qualify as game answers. Squad memberships do not qualify."
+                "coverage_note": "Club and senior national-team World Cup/EURO appearance totals are stored separately. Positive competitive appearances qualify; match_players fills missing season totals only when minutes_played > 0. Unused bench and squad memberships do not qualify."
             }
             old["source"] = old.get("source", "Legacy database") + " + 11footy (CC BY-NC 4.0)"
             limitations = old.setdefault("limitations", [])
