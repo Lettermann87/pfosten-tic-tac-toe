@@ -58,9 +58,9 @@ const context = {
 vm.createContext(context);
 vm.runInContext(inline.slice(categoryStart, categoryEnd) + inline.slice(gridStart, gridEnd), context);
 
-assert.equal(context.playersForCell("Verein", "Club A", "Verein", "Club D").length, 2,
+assert.equal(context.playersForCell("Verein", "TSV 1860 München", "Verein", "Club D").length, 2,
   "duplicate source records must count as two unique players, not four");
-assert.equal(context.playersForCell("Verein", "Club A", "Verein", "Club D")
+assert.equal(context.playersForCell("Verein", "TSV 1860 München", "Verein", "Club D")
   .some((p) => p.name === "Membership Only"), false,
   "squad membership without appearance evidence must not count");
 
