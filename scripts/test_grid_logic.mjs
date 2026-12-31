@@ -44,9 +44,14 @@ players.push({
   squad_memberships: [{ team: "Club A" }, { team: "Club D" }],
 });
 
-let randomCalls = 0;
+let randomState = 123456789;
 const testMath = Object.create(Math);
-testMath.random = () => randomCalls++ === 0 ? 0.1 : 0.5;
+testMath.random = () => {
+  // Deterministic pseudo-random sequence: unlike a constant stub, this still
+  // lets sampling loops select distinct clubs and terminate normally.
+  randomState = (randomState * 48271) % 2147483647;
+  return randomState / 2147483647;
+};
 const context = {
   players,
   categories: ["Verein", "Titel", "Nationalität", "Position", "Liga"],
