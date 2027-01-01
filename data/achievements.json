@@ -14,7 +14,10 @@
         {
           "name": "TSV 1860 München",
           "period": "1999–2003",
-          "verified": true
+          "verified": true,
+          "appearance_count": 133,
+          "evidence_type": "competitive_appearances",
+          "source_url": "https://datencenter.dfb.de/personen/thomas-haessler/spieler/spiele-in-saison/bundesliga/2000-2001/tsv-1860-muenchen"
         }
       ],
       "sources": [
@@ -133,7 +136,10 @@
         {
           "name": "TSV 1860 München",
           "verified": true,
-          "period": "1995–1998"
+          "period": "1995–1998",
+          "appearance_count": 86,
+          "evidence_type": "competitive_appearances",
+          "source_url": "https://datencenter.dfb.de/personen/jens-jeremies/spieler/spiele-in-saison/bundesliga/1997-1998/tsv-1860-muenchen"
         },
         {
           "name": "FC Bayern München",
@@ -176,7 +182,10 @@
         {
           "name": "TSV 1860 München",
           "verified": true,
-          "period": "2001–2003"
+          "period": "2001–2003",
+          "appearance_count": 30,
+          "evidence_type": "competitive_appearances",
+          "source_url": "https://datencenter.dfb.de/datencenter/personen/davor-suker/spieler"
         }
       ],
       "sources": [
@@ -252,7 +261,10 @@
         {
           "name": "TSV 1860 München",
           "verified": true,
-          "period": "1980–1982"
+          "period": "1980–1982",
+          "appearance_count": 74,
+          "evidence_type": "competitive_appearances",
+          "source_url": "https://datencenter.dfb.de/personen/rudi-voeller/spieler/spiele-in-saison/bundesliga/1980-1981/tsv-1860-muenchen"
         },
         {
           "name": "SV Werder Bremen",
