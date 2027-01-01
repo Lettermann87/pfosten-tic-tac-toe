@@ -101,9 +101,9 @@ assert.equal((finishMoveSource.match(/game\.scores\[owner\]\+\+/g) || []).length
   "one winning grid must award exactly one point, not one point per correct answer");
 
 const achievements = JSON.parse(readFileSync(new URL("../data/achievements.json", import.meta.url), "utf8"));
-const 1860Players = achievements.players.filter((p) => (p.clubs || []).some((c) => c.name === "TSV 1860 München"));
-assert.ok(1860Players.length >= 4, "verified 1860 source records must be present");
-for (const p of 1860Players) {
+const players1860 = achievements.players.filter((p) => (p.clubs || []).some((c) => c.name === "TSV 1860 München"));
+assert.ok(players1860.length >= 4, "verified 1860 source records must be present");
+for (const p of players1860) {
   const club = p.clubs.find((c) => c.name === "TSV 1860 München");
   assert.ok(club.verified === true && Number(club.appearance_count) > 0,
     p.name + " must have positive DFB-verified 1860 appearances");
