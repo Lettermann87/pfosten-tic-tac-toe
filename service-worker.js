@@ -1,4 +1,4 @@
-const CACHE_NAME = "pfosten-shell-v2";
+const CACHE_NAME = "pfosten-shell-v3";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-180.png"];
 
 self.addEventListener("install", event => {
