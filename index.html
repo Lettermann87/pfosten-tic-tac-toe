@@ -230,6 +230,29 @@ function gridClubDiversityOk(rows,cols,a,b){
   return country==="germany"||isInternationalTopClub(club);
  });
 }
+const GRID_HISTORY_KEY="pfosten-grid-history-v1";
+function loadGridHistory(){
+ try{const raw=localStorage.getItem(GRID_HISTORY_KEY);const parsed=raw?JSON.parse(raw):[];return Array.isArray(parsed)?parsed.slice(-8):[]}catch{return []}
+}
+let recentGridHistory=loadGridHistory();
+function gridReuseScore(rows,cols,a,b){
+ if(a!=="Verein"&&b!=="Verein")return 0;
+ const clubs=[...(a==="Verein"?rows:[]),...(b==="Verein"?cols:[])];
+ let score=0;
+ for(let i=0;i<recentGridHistory.length;i++){
+  const old=recentGridHistory[recentGridHistory.length-1-i];
+  const weight=Math.max(1,7-i);
+  for(const club of clubs)if((old.clubs||[]).some(x=>norm(x)===norm(club)))score+=weight;
+ }
+ return score;
+}
+function rememberGrid(rows,cols,a,b){
+ if(a!=="Verein"&&b!=="Verein")return;
+ const clubs=[...new Set([...(a==="Verein"?rows:[]),...(b==="Verein"?cols:[])])];
+ recentGridHistory.push({clubs,signature:[...rows,...cols].map(norm).sort().join("|"),at:Date.now()});
+ recentGridHistory=recentGridHistory.slice(-8);
+ try{localStorage.setItem(GRID_HISTORY_KEY,JSON.stringify(recentGridHistory))}catch{}
+}
 function random3(arr){if(arr.length<3)return arr;const copy=[...arr];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy.slice(0,3)}
 function makeNames(){const n=+$("playerCount").value; $("nameFields").innerHTML="";for(let i=0;i<n;i++){const wrap=document.createElement("div");wrap.innerHTML='<label>Spieler '+(i+1)+'</label><input id="pname'+i+'" value="Spieler '+(i+1)+'" maxlength="24">';$("nameFields").append(wrap)}}
 function setupAxes(){
@@ -265,7 +288,7 @@ function buildValidGrid(a,b,difficulty,realism=true,preferredClubs=[]){
   const xs=categoryValues(p,a),ys=categoryValues(p,b);
   for(const x of xs)for(const y of ys){const key=JSON.stringify([x,y]);if(!lookup.has(key))lookup.set(key,new Set());lookup.get(key).add(playerKey(p))}
  }
- // Begrenzte Zufallssuche statt einer unbeschränkten quadratischen Vereinssuche.
+ let bestGrid=null,bestScore=Infinity;\n // Begrenzte Zufallssuche statt einer unbeschränkten quadratischen Vereinssuche.
  if(a===b){
   const adjacent=new Map(),reverse=new Map();
   for(const x of rowValues){adjacent.set(x,new Set());reverse.set(x,new Set())}
@@ -275,10 +298,10 @@ function buildValidGrid(a,b,difficulty,realism=true,preferredClubs=[]){
    const first=(preferredRows.length&&attempt<1200)?preferredRows[0]:rowValues[Math.floor(Math.random()*rowValues.length)],second=(preferredRows.length>1&&attempt<1200)?preferredRows[1]:rowValues[Math.floor(Math.random()*rowValues.length)];if(first===second)continue;
    const common=[...adjacent.get(first)].filter(y=>y!==second&&adjacent.get(second).has(y));if(common.length<3)continue;
    const thirdCounts=new Map();for(const col of common)for(const candidate of reverse.get(col)){if(candidate!==first&&candidate!==second)thirdCounts.set(candidate,(thirdCounts.get(candidate)||0)+1)}
-   for(const [third,count] of thirdCounts){if(count<3)continue;const cols=random3(common.filter(y=>adjacent.get(third).has(y)));if(cols.length===3){const rows=[first,second,third];if(!gridClubDiversityOk(rows,cols,a,b)||!preferredClubs.every(name=>[...rows,...cols].some(v=>norm(v)===norm(name))))continue;return {rows,cols,counts:rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))?.size||0))}}}
+   for(const [third,count] of thirdCounts){if(count<3)continue;const cols=random3(common.filter(y=>adjacent.get(third).has(y)));if(cols.length===3){const rows=[first,second,third];if(!gridClubDiversityOk(rows,cols,a,b)||!preferredClubs.every(name=>[...rows,...cols].some(v=>norm(v)===norm(name))))continue;const candidate={rows,cols,counts:rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))?.size||0))};const score=preferredClubs.length?0:gridReuseScore(rows,cols,a,b);if(score<bestScore){bestGrid=candidate;bestScore=score}if(score===0)return candidate}}
   }
  }
- // Zufällige Dreiergruppen prüfen, ohne bei hunderten Vereinen alle Kombinationen kubisch zu durchlaufen.
+ if(bestGrid&&bestScore===0)return bestGrid;\n // Zufällige Dreiergruppen prüfen, ohne bei hunderten Vereinen alle Kombinationen kubisch zu durchlaufen.
  const preferredRows=preferredClubs.map(name=>rowValues.find(v=>norm(v)===norm(name))).filter(Boolean);
  const preferredCols=preferredClubs.map(name=>colValues.find(v=>norm(v)===norm(name))).filter(Boolean);
  for(let attempt=0;attempt<4000;attempt++){
@@ -291,7 +314,7 @@ function buildValidGrid(a,b,difficulty,realism=true,preferredClubs=[]){
     :random3(eligible);
    if(!gridClubDiversityOk(rows,cols,a,b)||!preferredClubs.every(name=>[...rows,...cols].some(v=>norm(v)===norm(name))))continue;
    const counts=rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))?.size||0));
-   return {rows,cols,counts};
+   const candidate={rows,cols,counts};const score=preferredClubs.length?0:gridReuseScore(rows,cols,a,b);if(score<bestScore){bestGrid=candidate;bestScore=score}if(score===0)return candidate;
   }
  }
  return null;
@@ -345,7 +368,7 @@ if(!grid && !["1860","werder","duel"].includes(game.preset) && !(a==="Verein"&&b
  for(const pair of alternatives){const candidate=buildValidGrid(pair[0],pair[1],$("difficulty").value,true,featured);if(candidate){a=pair[0];b=pair[1];grid=candidate;fallbackNote="Für die gewählten Kategorien gab es nicht genügend passende Kombinationen. Das Spiel hat automatisch ein gültiges Grid mit "+a+" × "+b+" erstellt.";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;break}}
 }
 if(!grid){$("status").textContent=game.preset==="titles-clubs"?"Die feste Titel-Vereins-Vorlage erfüllt die gewählte Mindestzahl noch nicht. Bitte Schwierigkeit „Experte“ wählen oder die Datenbasis erweitern.":(a==="Verein"&&b==="Verein"?"Kein gültiges Verein × Verein-Grid: Für mindestens ein Feld fehlen belegte Spieler mit Einsätzen für beide Vereine. Die Datenbank wird nicht durch andere Kategorien ersetzt. ":"Noch kein gültiges Grid in dieser Schwierigkeit. Bitte wähle Leicht oder ändere die Kategorien.");$("back").classList.remove("hidden");$("back").textContent="Einstellungen ändern";return}
-game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cellCandidates=Array(9).fill(null);game.cells=Array(9).fill(null);game.cellPhotos=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=game.vsComputer?0:(game.startingPlayer||0);if(!game.vsComputer)game.startingPlayer=(game.turn+1)%game.names.length;
+rememberGrid(grid.rows,grid.cols,a,b);game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cellCandidates=Array(9).fill(null);game.cells=Array(9).fill(null);game.cellPhotos=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=game.vsComputer?0:(game.startingPlayer||0);if(!game.vsComputer)game.startingPlayer=(game.turn+1)%game.names.length;
 $("roundLabel").textContent="Runde "+round+(game.mode==="series"?" · Best of 3":"")+" · "+$("difficulty").selectedOptions[0].textContent+" · "+a+" × "+b+(game.preset==="fan-mix"?" · Fan-Abend-Mix":"");
 $("status").textContent=fallbackNote||("Grid geprüft: Alle 9 Felder haben mindestens "+Math.min(...grid.counts)+" passende Spieler.");render();if(fallbackNote)$("status").textContent=fallbackNote}
 function axisHeader(key,value){const h=document.createElement("div");h.className="axis-head";const logo=key==="Verein"?clubLogo(value):"";h.innerHTML=(logo?'<img class="axis-logo" src="'+escapeAttr(logo)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"")+'<span class="axis-name">'+escapeHtml(value)+'</span>';return h}
