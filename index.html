@@ -288,7 +288,8 @@ function buildValidGrid(a,b,difficulty,realism=true,preferredClubs=[]){
   const xs=categoryValues(p,a),ys=categoryValues(p,b);
   for(const x of xs)for(const y of ys){const key=JSON.stringify([x,y]);if(!lookup.has(key))lookup.set(key,new Set());lookup.get(key).add(playerKey(p))}
  }
- let bestGrid=null,bestScore=Infinity;\n // Begrenzte Zufallssuche statt einer unbeschränkten quadratischen Vereinssuche.
+ let bestGrid=null,bestScore=Infinity;
+ // Begrenzte Zufallssuche statt einer unbeschränkten quadratischen Vereinssuche.
  if(a===b){
   const adjacent=new Map(),reverse=new Map();
   for(const x of rowValues){adjacent.set(x,new Set());reverse.set(x,new Set())}
@@ -301,7 +302,8 @@ function buildValidGrid(a,b,difficulty,realism=true,preferredClubs=[]){
    for(const [third,count] of thirdCounts){if(count<3)continue;const cols=random3(common.filter(y=>adjacent.get(third).has(y)));if(cols.length===3){const rows=[first,second,third];if(!gridClubDiversityOk(rows,cols,a,b)||!preferredClubs.every(name=>[...rows,...cols].some(v=>norm(v)===norm(name))))continue;const candidate={rows,cols,counts:rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))?.size||0))};const score=preferredClubs.length?0:gridReuseScore(rows,cols,a,b);if(score<bestScore){bestGrid=candidate;bestScore=score}if(score===0)return candidate}}
   }
  }
- if(bestGrid&&bestScore===0)return bestGrid;\n // Zufällige Dreiergruppen prüfen, ohne bei hunderten Vereinen alle Kombinationen kubisch zu durchlaufen.
+ if(bestGrid&&bestScore===0)return bestGrid;
+ // Zufällige Dreiergruppen prüfen, ohne bei hunderten Vereinen alle Kombinationen kubisch zu durchlaufen.
  const preferredRows=preferredClubs.map(name=>rowValues.find(v=>norm(v)===norm(name))).filter(Boolean);
  const preferredCols=preferredClubs.map(name=>colValues.find(v=>norm(v)===norm(name))).filter(Boolean);
  for(let attempt=0;attempt<4000;attempt++){
@@ -317,7 +319,7 @@ function buildValidGrid(a,b,difficulty,realism=true,preferredClubs=[]){
    const candidate={rows,cols,counts};const score=preferredClubs.length?0:gridReuseScore(rows,cols,a,b);if(score<bestScore){bestGrid=candidate;bestScore=score}if(score===0)return candidate;
   }
  }
- return null;
+ return bestGrid;
 }
 
 function shuffleValues(items){
