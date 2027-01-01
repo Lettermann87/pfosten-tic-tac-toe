@@ -99,4 +99,20 @@ assert.match(finishMoveSource, /if\(won\)game\.scores\[owner\]\+\+/,
   "a point must be awarded only when a grid is won");
 assert.equal((finishMoveSource.match(/game\.scores\[owner\]\+\+/g) || []).length, 1,
   "one winning grid must award exactly one point, not one point per correct answer");
+
+const achievements = JSON.parse(readFileSync(new URL("../data/achievements.json", import.meta.url), "utf8"));
+const 1860Players = achievements.players.filter((p) => (p.clubs || []).some((c) => c.name === "TSV 1860 München"));
+assert.ok(1860Players.length >= 4, "verified 1860 source records must be present");
+for (const p of 1860Players) {
+  const club = p.clubs.find((c) => c.name === "TSV 1860 München");
+  assert.ok(club.verified === true && Number(club.appearance_count) > 0,
+    p.name + " must have positive DFB-verified 1860 appearances");
+  assert.ok(club.source_url && club.source_url.includes("dfb.de"),
+    p.name + " must retain a direct DFB evidence URL");
+  players.push({ id: "verified-1860:" + p.name, name: p.name, statistics: {},
+    league_stats: [], verified_clubs: [club] });
+  assert.equal(context.hasCategory(players.at(-1), "Verein", "TSV 1860 München"), true,
+    p.name + " must qualify for TSV 1860 München in the Verein category");
+}
+
 console.log("Grid logic tests passed: evidence, 3x3 generation, random categories, blocked-grid draws, and round scoring.");
