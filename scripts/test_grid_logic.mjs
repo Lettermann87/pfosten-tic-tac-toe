@@ -17,7 +17,7 @@ assert.ok(categoryStart >= 0 && categoryEnd > categoryStart, "category helpers m
 assert.ok(gridStart >= 0 && gridEnd > gridStart, "grid builders must be present");
 
 const players = [];
-const rows = ["TSV 1860 München", "Club B", "Club C"];
+const rows = ["TSV 1860 München", "SV Werder Bremen", "Club C", "Club B"];
 const cols = ["Club D", "Club E", "Club F"];
 let serial = 0;
 for (const row of rows) {
@@ -80,6 +80,13 @@ const featuredGrid = context.buildValidGrid("Verein", "Verein", "hard", true, tr
 assert.ok(featuredGrid, "a scheduled featured-club grid should be generated when 1860 has enough verified overlaps");
 assert.ok([...featuredGrid.rows, ...featuredGrid.cols].includes("TSV 1860 München"),
   "the scheduled featured-club grid must include TSV 1860 München");
+const werderGrid = context.buildValidGrid("Verein", "Verein", "hard", true, ["SV Werder Bremen"]);
+assert.ok(werderGrid && [...werderGrid.rows, ...werderGrid.cols].includes("SV Werder Bremen"),
+  "Werder edition should include SV Werder Bremen when verified overlaps exist");
+const fanDuelGrid = context.buildValidGrid("Verein", "Verein", "hard", true, ["TSV 1860 München", "SV Werder Bremen"]);
+assert.ok(fanDuelGrid, "fan duel should generate when both clubs have verified overlaps");
+assert.ok([...fanDuelGrid.rows, ...fanDuelGrid.cols].includes("TSV 1860 München"));
+assert.ok([...fanDuelGrid.rows, ...fanDuelGrid.cols].includes("SV Werder Bremen"));
 assert.ok([...grid.rows, ...grid.cols].includes("TSV 1860 München"),
   "when a valid 1860 grid exists, the club should be preferred rather than left to random chance");
 assert.equal(grid.counts.length, 9);
