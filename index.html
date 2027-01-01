@@ -255,7 +255,7 @@ function buildFixedGrid(rows,cols,difficulty,realism=true){
  if(counts.some(n=>n<min)||(realism&&!fitsRealism(counts,difficulty))||!gridClubDiversityOk(rows,cols,"Verein","Titel"))return null;
  return {rows,cols,counts};
 }
-function buildValidGrid(a,b,difficulty,realism=true){
+function buildValidGrid(a,b,difficulty,realism=true,prefer1860=false){
  const min={easy:5,medium:3,hard:2,expert:1}[difficulty]||3;
  const max=realism?({easy:30,medium:18,hard:10,expert:5}[difficulty]||18):Infinity;
  const rowValues=values(a),colValues=values(b);
@@ -270,9 +270,9 @@ function buildValidGrid(a,b,difficulty,realism=true){
   const adjacent=new Map(),reverse=new Map();
   for(const x of rowValues){adjacent.set(x,new Set());reverse.set(x,new Set())}
   for(const [key,identities] of lookup){if(identities.size<min||identities.size>max)continue;const [x,y]=JSON.parse(key);if(x===y||!adjacent.has(x)||!adjacent.has(y))continue;adjacent.get(x).add(y);reverse.get(y).add(x)}
-  const featured1860=rowValues.find(v=>norm(v)==="tsv1860munchen"),prefer1860=!!featured1860&&Math.random()<0.25;
+  const featured1860=rowValues.find(v=>norm(v)==="tsv1860munchen"),preferFeatured1860=!!featured1860&&prefer1860;
   for(let attempt=0;attempt<5000;attempt++){
-   const first=(prefer1860&&attempt<1200)?featured1860:rowValues[Math.floor(Math.random()*rowValues.length)],second=rowValues[Math.floor(Math.random()*rowValues.length)];if(first===second)continue;
+   const first=(preferFeatured1860&&attempt<1200)?featured1860:rowValues[Math.floor(Math.random()*rowValues.length)],second=rowValues[Math.floor(Math.random()*rowValues.length)];if(first===second)continue;
    const common=[...adjacent.get(first)].filter(y=>y!==second&&adjacent.get(second).has(y));if(common.length<3)continue;
    const thirdCounts=new Map();for(const col of common)for(const candidate of reverse.get(col)){if(candidate!==first&&candidate!==second)thirdCounts.set(candidate,(thirdCounts.get(candidate)||0)+1)}
    for(const [third,count] of thirdCounts){if(count<3)continue;const cols=random3(common.filter(y=>adjacent.get(third).has(y)));if(cols.length===3){const rows=[first,second,third];if(!gridClubDiversityOk(rows,cols,a,b))continue;return {rows,cols,counts:rows.flatMap(x=>cols.map(y=>lookup.get(JSON.stringify([x,y]))?.size||0))}}}
@@ -281,7 +281,7 @@ function buildValidGrid(a,b,difficulty,realism=true){
  // Zufällige Dreiergruppen prüfen, ohne bei hunderten Vereinen alle Kombinationen kubisch zu durchlaufen.
  const featuredRow1860=a==="Verein"?rowValues.find(v=>norm(v)==="tsv1860munchen"):null;
  const featuredCol1860=b==="Verein"?colValues.find(v=>norm(v)==="tsv1860munchen"):null;
- const preferRow1860=!!featuredRow1860&&Math.random()<0.25,preferCol1860=!!featuredCol1860&&Math.random()<0.25;
+ const preferRow1860=!!featuredRow1860&&prefer1860,preferCol1860=!!featuredCol1860&&prefer1860&&a!==b;
  for(let attempt=0;attempt<4000;attempt++){
   const rows=preferRow1860&&attempt<1200?[featuredRow1860]:[];
   while(rows.length<3){const v=rowValues[Math.floor(Math.random()*rowValues.length)];if(!rows.includes(v))rows.push(v)}
@@ -303,7 +303,7 @@ function shuffleValues(items){
  for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
  return copy;
 }
-function buildRandomCategoryGrid(a,b,difficulty){
+function buildRandomCategoryGrid(a,b,difficulty,prefer1860=false){
  let pairs=[];
  if(a==="Zufall"&&b==="Zufall"){
   // Verein × Verein is deliberately weighted most heavily; the other
@@ -324,7 +324,7 @@ function buildRandomCategoryGrid(a,b,difficulty){
  pairs=shuffleValues(pairs);
  for(const relaxed of [false,true]){
   for(const [x,y] of pairs){
-   const grid=buildValidGrid(x,y,difficulty,!relaxed);
+   const grid=buildValidGrid(x,y,difficulty,!relaxed,prefer1860);
    if(grid)return {a:x,b:y,grid,relaxed};
   }
  }
@@ -340,10 +340,10 @@ function hasPossibleThree(owners,playerCount){
 
 function newRound(){selected=-1;used=new Set();$("answer").value="";$("status").textContent="Prüfe ein neues Grid …";$("back").classList.add("hidden");
 if($("gameDifficulty")&&game){$("difficulty").value=$("gameDifficulty").value;}
-let [a,b]=game.axes;const difficulty=$("difficulty").value,fixedRows=["TSV 1860 München","SV Werder Bremen","FC Bayern München"],fixedCols=["Weltmeister","Champions-League-Sieger","WM-Torschützenkönig"];let grid=null,fallbackNote="";const randomCategory=a==="Zufall"||b==="Zufall";if(game.preset==="titles-clubs"){grid=buildFixedGrid(fixedRows,fixedCols,difficulty,true)||buildFixedGrid(fixedRows,fixedCols,difficulty,false);if(grid)fallbackNote="Die feste Titel-Vereins-Vorlage wird verwendet.";}else if(randomCategory){const picked=buildRandomCategoryGrid(a,b,difficulty);if(picked){a=picked.a;b=picked.b;grid=picked.grid;game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;if(picked.relaxed)fallbackNote="Zufall: gültiges Grid gefunden; die Lösungszahlen liegen außerhalb des bevorzugten Schwierigkeitsbands.";else fallbackNote="Zufall: neue Kombination "+a+" × "+b+" wurde geprüft."}}else{grid=buildValidGrid(a,b,difficulty,true);if(!grid){grid=buildValidGrid(a,b,difficulty,false);if(grid)fallbackNote="Die Datenlage erlaubt kein ideales Lösungsband für diese Stufe. Das Grid nutzt die nächstpassende gültige Auswahl."}}if(game.preset==="titles-clubs"){a="Verein";b="Titel";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;}
+let [a,b]=game.axes;const difficulty=$("difficulty").value,prefer1860=round%4===0,fixedRows=["TSV 1860 München","SV Werder Bremen","FC Bayern München"],fixedCols=["Weltmeister","Champions-League-Sieger","WM-Torschützenkönig"];let grid=null,fallbackNote="";const randomCategory=a==="Zufall"||b==="Zufall";if(game.preset==="titles-clubs"){grid=buildFixedGrid(fixedRows,fixedCols,difficulty,true)||buildFixedGrid(fixedRows,fixedCols,difficulty,false);if(grid)fallbackNote="Die feste Titel-Vereins-Vorlage wird verwendet.";}else if(randomCategory){const picked=buildRandomCategoryGrid(a,b,difficulty,prefer1860);if(picked){a=picked.a;b=picked.b;grid=picked.grid;game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;if(picked.relaxed)fallbackNote="Zufall: gültiges Grid gefunden; die Lösungszahlen liegen außerhalb des bevorzugten Schwierigkeitsbands.";else fallbackNote="Zufall: neue Kombination "+a+" × "+b+" wurde geprüft."}}else{grid=buildValidGrid(a,b,difficulty,true,prefer1860);if(!grid){grid=buildValidGrid(a,b,difficulty,false,prefer1860);if(grid)fallbackNote="Die Datenlage erlaubt kein ideales Lösungsband für diese Stufe. Das Grid nutzt die nächstpassende gültige Auswahl."}}if(game.preset==="titles-clubs"){a="Verein";b="Titel";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;}
 if(!grid && !(a==="Verein"&&b==="Verein") && a!=="Titel" && b!=="Titel"){
  const alternatives=$("difficulty").value==="easy"?[["Position","Liga"],["Nationalität","Position"],["Verein","Nationalität"]]:[["Nationalität","Position"],["Position","Liga"],["Verein","Nationalität"]];
- for(const pair of alternatives){const candidate=buildValidGrid(pair[0],pair[1],$("difficulty").value);if(candidate){a=pair[0];b=pair[1];grid=candidate;fallbackNote="Für die gewählten Kategorien gab es nicht genügend passende Kombinationen. Das Spiel hat automatisch ein gültiges Grid mit "+a+" × "+b+" erstellt.";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;break}}
+ for(const pair of alternatives){const candidate=buildValidGrid(pair[0],pair[1],$("difficulty").value,true,prefer1860);if(candidate){a=pair[0];b=pair[1];grid=candidate;fallbackNote="Für die gewählten Kategorien gab es nicht genügend passende Kombinationen. Das Spiel hat automatisch ein gültiges Grid mit "+a+" × "+b+" erstellt.";game.axes=[a,b];$("axisA").value=a;$("axisB").value=b;break}}
 }
 if(!grid){$("status").textContent=game.preset==="titles-clubs"?"Die feste Titel-Vereins-Vorlage erfüllt die gewählte Mindestzahl noch nicht. Bitte Schwierigkeit „Experte“ wählen oder die Datenbasis erweitern.":(a==="Verein"&&b==="Verein"?"Kein gültiges Verein × Verein-Grid: Für mindestens ein Feld fehlen belegte Spieler mit Einsätzen für beide Vereine. Die Datenbank wird nicht durch andere Kategorien ersetzt. ":"Noch kein gültiges Grid in dieser Schwierigkeit. Bitte wähle Leicht oder ändere die Kategorien.");$("back").classList.remove("hidden");$("back").textContent="Einstellungen ändern";return}
 game.rows=grid.rows;game.cols=grid.cols;game.validCounts=grid.counts;game.cellCandidates=Array(9).fill(null);game.cells=Array(9).fill(null);game.cellPhotos=Array(9).fill(null);game.owners=Array(9).fill(null);game.finished=false;game.turn=game.vsComputer?0:(game.startingPlayer||0);if(!game.vsComputer)game.startingPlayer=(game.turn+1)%game.names.length;

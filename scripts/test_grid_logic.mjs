@@ -76,6 +76,10 @@ assert.equal(grid.cols.length, 3);
 assert.equal(new Set(grid.rows).size, 3, "row clubs must be distinct");
 assert.equal(new Set(grid.cols).size, 3, "column clubs must be distinct");
 assert.ok(grid.rows.every((club) => !grid.cols.includes(club)), "row and column clubs must not overlap");
+const featuredGrid = context.buildValidGrid("Verein", "Verein", "hard", true, true);
+assert.ok(featuredGrid, "a scheduled featured-club grid should be generated when 1860 has enough verified overlaps");
+assert.ok([...featuredGrid.rows, ...featuredGrid.cols].includes("TSV 1860 München"),
+  "the scheduled featured-club grid must include TSV 1860 München");
 assert.ok([...grid.rows, ...grid.cols].includes("TSV 1860 München"),
   "when a valid 1860 grid exists, the club should be preferred rather than left to random chance");
 assert.equal(grid.counts.length, 9);
