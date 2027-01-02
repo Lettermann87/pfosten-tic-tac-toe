@@ -11,7 +11,7 @@ assert.equal(syntax.status, 0, syntax.stderr || "Application JavaScript syntax c
 
 const categoryStart = inline.indexOf("function categoryValues");
 const categoryEnd = inline.indexOf("function makeNames", categoryStart);
-const gridStart = inline.indexOf("function buildFixedGrid");
+const gridStart = inline.indexOf("const GRID_HISTORY_KEY");
 const gridEnd = inline.indexOf("function newRound", gridStart);
 assert.ok(categoryStart >= 0 && categoryEnd > categoryStart, "category helpers must be present");
 assert.ok(gridStart >= 0 && gridEnd > gridStart, "grid builders must be present");
