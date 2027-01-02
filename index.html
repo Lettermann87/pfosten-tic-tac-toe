@@ -241,7 +241,7 @@ function gridReuseScore(rows,cols,a,b){
  let score=0;
  for(let i=0;i<recentGridHistory.length;i++){
   const old=recentGridHistory[recentGridHistory.length-1-i];
-  const weight=Math.max(1,7-i);
+  const weight=i+1; // newest grid receives the strongest repetition penalty
   for(const club of clubs)if((old.clubs||[]).some(x=>norm(x)===norm(club)))score+=weight;
  }
  return score;
