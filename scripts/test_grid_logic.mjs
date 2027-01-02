@@ -52,7 +52,16 @@ testMath.random = () => {
   randomState = (randomState * 48271) % 2147483647;
   return randomState / 2147483647;
 };
+const storage = new Map([["pfosten-grid-history-v1", JSON.stringify([
+  { clubs: ["Club B"] },
+  { clubs: ["TSV 1860 München"] },
+])]]);
+const localStorage = {
+  getItem: (key) => storage.has(key) ? storage.get(key) : null,
+  setItem: (key, value) => storage.set(key, value),
+};
 const context = {
+  localStorage,
   players,
   categories: ["Verein", "Titel", "Nationalität", "Position", "Liga"],
   categoryCache: new WeakMap(),
@@ -62,6 +71,15 @@ const context = {
 };
 vm.createContext(context);
 vm.runInContext(inline.slice(categoryStart, categoryEnd) + inline.slice(gridStart, gridEnd), context);
+
+assert.ok(
+  context.gridReuseScore(["TSV 1860 München"], [], "Verein", "Titel") >
+  context.gridReuseScore(["Club B"], [], "Verein", "Titel"),
+  "the most recently used grid must receive the strongest repetition penalty"
+);
+context.rememberGrid(["Club C"], ["Club D"], "Verein", "Verein");
+assert.ok(storage.get("pfosten-grid-history-v1").includes("Club C"),
+  "new club grids must be persisted in local history");
 
 assert.equal(context.playersForCell("Verein", "TSV 1860 München", "Verein", "Club D").length, 2,
   "duplicate source records must count as two unique players, not four");
